@@ -1,90 +1,48 @@
 {
  "_meta": {
-  "generated": "2026-11-27T16:22:35Z",
+  "generated": "2026-11-28T16:18:06Z",
   "instrument": "luecke/1.0",
   "source_render": "WARDESK_latest.md",
-  "ledger_rows": 6003,
+  "ledger_rows": 6021,
   "doctrine": "a Brier cannot see an uncalled event; this is the completeness assertion a forecasting ledger otherwise hides. Coverage is a denominator, not a score.",
   "matching": "generous - an anchor counts as named if its token or a known alias appears in any row's statement or resolution. Generous matching UNDERSTATES the gap, so every figure here is a floor.",
   "grade_a_confirmed": 1,
   "grade_a_gaps": 0,
   "grade_a_gap_rate_pct": 0.0,
-  "grade_b_confirmed": 12,
-  "grade_b_gaps": 2,
-  "grade_b_gap_rate_pct": 16.7
+  "grade_b_confirmed": 11,
+  "grade_b_gaps": 3,
+  "grade_b_gap_rate_pct": 27.3
  },
  "events": [
   {
-   "anchor": "Kyiv",
+   "anchor": "Moscow",
    "zone": "Russia-Ukraine Theatre",
    "grade": "A",
    "rows_naming": [
-    "KKR-20260806-10",
-    "KKR-20260806-25",
-    "KKR-20260808-07",
-    "KKR-20260808-13",
-    "KKR-20260808-18",
-    "KKR-20260810-01",
-    "KKR-20260811-10",
-    "KKR-20260811-36",
-    "KKR-20260816-03",
-    "KKR-20260817-01",
-    "KKR-20260817-06",
-    "KKR-20260817-30"
+    "KKR-20260817-35",
+    "KKR-20260817-54",
+    "KKR-20260817-62",
+    "KKR-20260902-55",
+    "KKR-20260902-74",
+    "KKR-20260904-15",
+    "KKR-20260904-45",
+    "KKR-20260906-02",
+    "KKR-20260906-29",
+    "KKR-20260912-06",
+    "KKR-20260920-01",
+    "KKR-20260920-14"
    ],
-   "n_rows": 124,
-   "open_rows": 57,
+   "n_rows": 22,
+   "open_rows": 8,
    "arms": [
     "control/baserate",
     "lmstudio/auto",
     "lmstudio/qwen36",
-    "lmstudio/qwen36-abliterated",
     "lmstudio/qwen36-realist",
     "lmstudio/realist",
-    "manual/fable-5",
-    "manual/fable-5.1/unattested"
-   ],
-   "covered": true
-  },
-  {
-   "anchor": "Hebron",
-   "zone": "Israel-Gaza-Levant Theatre",
-   "grade": "B",
-   "rows_naming": [],
-   "n_rows": 0,
-   "open_rows": 0,
-   "arms": [],
-   "covered": false
-  },
-  {
-   "anchor": "Gaza City",
-   "zone": "Israel-Gaza-Levant Theatre",
-   "grade": "B",
-   "rows_naming": [
-    "KKR-20260727-15",
-    "KKR-20260727-24",
-    "KKR-20260731-06",
-    "KKR-20260731-11",
-    "KKR-20260731-21",
-    "KKR-20260802-08",
-    "KKR-20260804-17",
-    "KKR-20260804-26",
-    "KKR-20260804-33",
-    "KKR-20260804-42",
-    "KKR-20260809-10",
-    "KKR-20260810-20"
-   ],
-   "n_rows": 48,
-   "open_rows": 24,
-   "arms": [
-    "control/baserate",
-    "lmstudio/auto",
-    "lmstudio/qwen36",
-    "lmstudio/qwen36-abliterated",
-    "lmstudio/qwen36-realist",
-    "lmstudio/realist",
-    "manual/fable",
-    "manual/fable-5"
+    "manual/fable-5.1/unattested",
+    "manual/fable-5/unattested",
+    "manual/opus-5.5/unattested"
    ],
    "covered": true
   },
@@ -107,7 +65,7 @@
     "KKR-20260817-30"
    ],
    "n_rows": 124,
-   "open_rows": 57,
+   "open_rows": 39,
    "arms": [
     "control/baserate",
     "lmstudio/auto",
@@ -117,20 +75,6 @@
     "lmstudio/realist",
     "manual/fable-5",
     "manual/fable-5.1/unattested"
-   ],
-   "covered": true
-  },
-  {
-   "anchor": "Donetsk",
-   "zone": "Russia-Ukraine Theatre",
-   "grade": "B",
-   "rows_naming": [
-    "KKR-20260808-01"
-   ],
-   "n_rows": 1,
-   "open_rows": 0,
-   "arms": [
-    "lmstudio/auto"
    ],
    "covered": true
   },
@@ -153,7 +97,7 @@
     "KKR-20260920-14"
    ],
    "n_rows": 22,
-   "open_rows": 10,
+   "open_rows": 8,
    "arms": [
     "control/baserate",
     "lmstudio/auto",
@@ -163,6 +107,55 @@
     "manual/fable-5.1/unattested",
     "manual/fable-5/unattested",
     "manual/opus-5.5/unattested"
+   ],
+   "covered": true
+  },
+  {
+   "anchor": "Gaza City",
+   "zone": "Israel-Gaza-Levant Theatre",
+   "grade": "B",
+   "rows_naming": [
+    "KKR-20260727-15",
+    "KKR-20260727-24",
+    "KKR-20260731-06",
+    "KKR-20260731-11",
+    "KKR-20260731-21",
+    "KKR-20260802-08",
+    "KKR-20260804-17",
+    "KKR-20260804-26",
+    "KKR-20260804-33",
+    "KKR-20260804-42",
+    "KKR-20260809-10",
+    "KKR-20260810-20"
+   ],
+   "n_rows": 49,
+   "open_rows": 22,
+   "arms": [
+    "control/baserate",
+    "lmstudio/auto",
+    "lmstudio/qwen36",
+    "lmstudio/qwen36-abliterated",
+    "lmstudio/qwen36-realist",
+    "lmstudio/realist",
+    "manual/fable",
+    "manual/fable-5"
+   ],
+   "covered": true
+  },
+  {
+   "anchor": "Kharkiv",
+   "zone": "Russia-Ukraine Theatre",
+   "grade": "B",
+   "rows_naming": [
+    "KKR-20260802-01",
+    "KKR-20260917-08",
+    "KKR-20261005-08"
+   ],
+   "n_rows": 3,
+   "open_rows": 0,
+   "arms": [
+    "lmstudio/auto",
+    "lmstudio/realist"
    ],
    "covered": true
   },
@@ -185,7 +178,7 @@
     "KKR-20261126-03"
    ],
    "n_rows": 12,
-   "open_rows": 10,
+   "open_rows": 4,
    "arms": [
     "control/baserate",
     "lmstudio/auto",
@@ -197,62 +190,14 @@
    "covered": true
   },
   {
-   "anchor": "Zaporizhzhia",
+   "anchor": "Rostov-On-Don",
    "zone": "Russia-Ukraine Theatre",
    "grade": "B",
-   "rows_naming": [
-    "KKR-20260807-01",
-    "KKR-20260810-06",
-    "KKR-20260820-04",
-    "KKR-20260826-01",
-    "KKR-20260929-07",
-    "KKR-20261005-10",
-    "KKR-20261010-03"
-   ],
-   "n_rows": 7,
-   "open_rows": 3,
-   "arms": [
-    "lmstudio/auto",
-    "lmstudio/realist"
-   ],
-   "covered": true
-  },
-  {
-   "anchor": "Jabalia",
-   "zone": "Israel-Gaza-Levant Theatre",
-   "grade": "B",
-   "rows_naming": [
-    "KKR-20260910-02",
-    "KKR-20260929-05"
-   ],
-   "n_rows": 2,
-   "open_rows": 1,
-   "arms": [
-    "lmstudio/auto",
-    "lmstudio/realist"
-   ],
-   "covered": true
-  },
-  {
-   "anchor": "Khan Younis",
-   "zone": "Israel-Gaza-Levant Theatre",
-   "grade": "B",
-   "rows_naming": [
-    "KKR-20260817-33",
-    "KKR-20260826-01",
-    "KKR-20260911-10",
-    "KKR-20261004-13",
-    "KKR-20261005-06",
-    "KKR-20261102-19"
-   ],
-   "n_rows": 6,
-   "open_rows": 1,
-   "arms": [
-    "lmstudio/auto",
-    "lmstudio/qwen36-abliterated",
-    "lmstudio/realist"
-   ],
-   "covered": true
+   "rows_naming": [],
+   "n_rows": 0,
+   "open_rows": 0,
+   "arms": [],
+   "covered": false
   },
   {
    "anchor": "Crimea",
@@ -271,23 +216,17 @@
    "covered": true
   },
   {
-   "anchor": "Kherson",
-   "zone": "Russia-Ukraine Theatre",
+   "anchor": "Rafah",
+   "zone": "Israel-Gaza-Levant Theatre",
    "grade": "B",
-   "rows_naming": [
-    "KKR-20261102-14",
-    "KKR-20261103-08"
-   ],
-   "n_rows": 2,
-   "open_rows": 2,
-   "arms": [
-    "lmstudio/qwen36-abliterated",
-    "lmstudio/qwen36-realist"
-   ],
-   "covered": true
+   "rows_naming": [],
+   "n_rows": 0,
+   "open_rows": 0,
+   "arms": [],
+   "covered": false
   },
   {
-   "anchor": "Bryansk/Rostov-On-Don",
+   "anchor": "Chernihiv",
    "zone": "Russia-Ukraine Theatre",
    "grade": "B",
    "rows_naming": [],
@@ -295,6 +234,34 @@
    "open_rows": 0,
    "arms": [],
    "covered": false
+  },
+  {
+   "anchor": "Donetsk",
+   "zone": "Russia-Ukraine Theatre",
+   "grade": "B",
+   "rows_naming": [
+    "KKR-20260808-01"
+   ],
+   "n_rows": 1,
+   "open_rows": 0,
+   "arms": [
+    "lmstudio/auto"
+   ],
+   "covered": true
+  },
+  {
+   "anchor": "Bandar Abbas",
+   "zone": "Iran Theatre",
+   "grade": "B",
+   "rows_naming": [
+    "KKR-20260801-23"
+   ],
+   "n_rows": 1,
+   "open_rows": 0,
+   "arms": [
+    "manual/fable-5/unattested"
+   ],
+   "covered": true
   }
  ],
  "trend": {
@@ -1347,6 +1314,14 @@
     "a_gaps": 0,
     "b_confirmed": 12,
     "b_gaps": 2
+   },
+   {
+    "render": "WARDESK_2026-11-28_1611.md",
+    "as_of": "2026-11-28",
+    "a_confirmed": 1,
+    "a_gaps": 0,
+    "b_confirmed": 11,
+    "b_gaps": 3
    }
   ]
  }

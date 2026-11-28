@@ -1,32 +1,37 @@
 {
  "_meta": {
-  "generated": "2026-11-27T16:22:34Z",
+  "generated": "2026-11-28T16:18:05Z",
   "instrument": "kalibrierwarte/1.0",
   "doctrine": "no pooled score exists; a Brier belongs to one forecaster; trend under a frozen rubric is the measurement",
   "n_floor_arm": 10,
   "n_floor_bin": 5,
-  "open_rows_rubric_hashed": "4156/4281"
+  "open_rows_rubric_hashed": "2550/2637"
  },
  "arms": {
   "control/baserate": {
-   "resolved": 477,
+   "resolved": 1058,
    "issued": 1788,
-   "open": 1279,
-   "hits": 273,
-   "misses": 204,
+   "open": 698,
+   "hits": 541,
+   "misses": 517,
    "split": {
     "keyed": {
-     "resolved": 477,
-     "hits": 273,
-     "misses": 204,
-     "brier": 0.3,
-     "base_rate": 0.572,
-     "climatological": 0.245,
-     "skill": -0.226,
+     "resolved": 1058,
+     "hits": 541,
+     "misses": 517,
+     "brier": 0.288,
+     "base_rate": 0.511,
+     "climatological": 0.25,
+     "skill": -0.152,
      "note": null,
      "defect_ids": [
+      "KKR-20260803-01",
       "KKR-20260804-16",
       "KKR-20260804-40",
+      "KKR-20260806-16",
+      "KKR-20260810-34",
+      "KKR-20260813-16",
+      "KKR-20260817-09",
       "KKR-20260818-26",
       "KKR-20260827-103",
       "KKR-20260827-36",
@@ -37,7 +42,10 @@
       "KKR-20260831-76",
       "KKR-20260902-17",
       "KKR-20260902-30",
+      "KKR-20260902-32",
       "KKR-20260902-34",
+      "KKR-20260902-64",
+      "KKR-20260902-70",
       "KKR-20260903-09",
       "KKR-20260903-61",
       "KKR-20260903-64",
@@ -58,18 +66,99 @@
       "KKR-20260910-37",
       "KKR-20260910-38",
       "KKR-20260910-54",
+      "KKR-20260911-23",
       "KKR-20260911-37",
       "KKR-20260911-51",
       "KKR-20260911-65",
+      "KKR-20260911-70",
+      "KKR-20260912-20",
       "KKR-20260913-18",
       "KKR-20260913-32",
       "KKR-20260913-36",
+      "KKR-20260914-45",
+      "KKR-20260915-48",
       "KKR-20260916-43",
+      "KKR-20260916-60",
+      "KKR-20260916-61",
+      "KKR-20260917-28",
+      "KKR-20260917-45",
       "KKR-20260918-24",
       "KKR-20260918-56",
+      "KKR-20260919-18",
+      "KKR-20260919-28",
       "KKR-20260920-22",
+      "KKR-20260920-35",
       "KKR-20260920-50",
-      "KKR-20261012-38"
+      "KKR-20260922-36",
+      "KKR-20260923-27",
+      "KKR-20260924-16",
+      "KKR-20260924-35",
+      "KKR-20260925-19",
+      "KKR-20260925-20",
+      "KKR-20260926-38",
+      "KKR-20260926-52",
+      "KKR-20260927-26",
+      "KKR-20260927-37",
+      "KKR-20260929-24",
+      "KKR-20260929-26",
+      "KKR-20260930-21",
+      "KKR-20260930-22",
+      "KKR-20260930-23",
+      "KKR-20260930-39",
+      "KKR-20260930-57",
+      "KKR-20260930-58",
+      "KKR-20260930-63",
+      "KKR-20261002-47",
+      "KKR-20261002-48",
+      "KKR-20261004-46",
+      "KKR-20261004-64",
+      "KKR-20261004-66",
+      "KKR-20261005-34",
+      "KKR-20261005-38",
+      "KKR-20261005-48",
+      "KKR-20261005-66",
+      "KKR-20261005-68",
+      "KKR-20261006-38",
+      "KKR-20261006-68",
+      "KKR-20261007-54",
+      "KKR-20261008-44",
+      "KKR-20261008-45",
+      "KKR-20261009-38",
+      "KKR-20261009-54",
+      "KKR-20261010-57",
+      "KKR-20261011-35",
+      "KKR-20261011-51",
+      "KKR-20261012-38",
+      "KKR-20261012-39",
+      "KKR-20261012-59",
+      "KKR-20261012-75",
+      "KKR-20261013-38",
+      "KKR-20261013-56",
+      "KKR-20261013-58",
+      "KKR-20261014-33",
+      "KKR-20261014-53",
+      "KKR-20261016-39",
+      "KKR-20261016-70",
+      "KKR-20261017-39",
+      "KKR-20261017-40",
+      "KKR-20261018-39",
+      "KKR-20261018-50",
+      "KKR-20261018-51",
+      "KKR-20261018-69",
+      "KKR-20261019-33",
+      "KKR-20261019-34",
+      "KKR-20261019-61",
+      "KKR-20261020-76",
+      "KKR-20261020-82",
+      "KKR-20261021-26",
+      "KKR-20261021-38",
+      "KKR-20261021-52",
+      "KKR-20261021-54",
+      "KKR-20261023-10",
+      "KKR-20261023-102",
+      "KKR-20261025-20",
+      "KKR-20261025-53",
+      "KKR-20261025-54"
      ]
     },
     "keyless": {
@@ -78,68 +167,121 @@
     }
    },
    "undetermined": 0,
-   "brier": 0.3,
-   "base_rate": 0.572,
-   "climatological": 0.245,
-   "skill": -0.226,
+   "brier": 0.288,
+   "base_rate": 0.511,
+   "climatological": 0.25,
+   "skill": -0.152,
    "n_floor": null,
-   "rubric_hashed": 451,
-   "rubric_note": "26 of 477 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_hashed": 1028,
+   "rubric_note": "30 of 1058 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
      "bin": "10-20",
-     "n": 7,
-     "mean_p": 0.169,
-     "obs": 1.0,
+     "n": 10,
+     "mean_p": 0.164,
+     "obs": 0.9,
      "note": null
     },
     {
      "bin": "20-30",
-     "n": 173,
-     "mean_p": 0.256,
-     "obs": 0.52,
+     "n": 264,
+     "mean_p": 0.257,
+     "obs": 0.553,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 168,
-     "mean_p": 0.332,
-     "obs": 0.548,
+     "n": 287,
+     "mean_p": 0.335,
+     "obs": 0.502,
      "note": null
     },
     {
      "bin": "40-50",
-     "n": 49,
-     "mean_p": 0.454,
-     "obs": 0.694,
+     "n": 252,
+     "mean_p": 0.441,
+     "obs": 0.476,
      "note": null
     },
     {
      "bin": "50-60",
-     "n": 59,
-     "mean_p": 0.529,
-     "obs": 0.644,
+     "n": 100,
+     "mean_p": 0.543,
+     "obs": 0.53,
      "note": null
     },
     {
      "bin": "60-70",
-     "n": 21,
-     "mean_p": 0.631,
-     "obs": 0.571,
+     "n": 145,
+     "mean_p": 0.636,
+     "obs": 0.476,
      "note": null
     }
    ]
   },
   "control/trailing": {
-   "resolved": 0,
+   "resolved": 14,
    "issued": 227,
-   "open": 227,
-   "hits": 0,
-   "misses": 0,
-   "zero_state": "era registered - 227 issued, 227 open, nothing resolved yet. Printed rather than omitted; a hole the register discloses.",
+   "open": 213,
+   "hits": 12,
+   "misses": 2,
+   "split": {
+    "keyed": {
+     "resolved": 14,
+     "hits": 12,
+     "misses": 2,
+     "brier": 0.241,
+     "base_rate": 0.857,
+     "climatological": 0.122,
+     "skill": -0.972,
+     "note": null,
+     "defect_ids": []
+    },
+    "keyless": {
+     "resolved": 0,
+     "note": "no resolved rows"
+    }
+   },
+   "undetermined": 0,
+   "brier": 0.241,
+   "base_rate": 0.857,
+   "climatological": 0.122,
+   "skill": -0.972,
+   "n_floor": null,
+   "rubric_hashed": 14,
+   "rubric_note": null,
    "frame_note": null,
-   "bins": []
+   "bins": [
+    {
+     "bin": "30-40",
+     "n": 3,
+     "mean_p": 0.36,
+     "obs": null,
+     "note": "n<5"
+    },
+    {
+     "bin": "40-50",
+     "n": 2,
+     "mean_p": 0.42,
+     "obs": null,
+     "note": "n<5"
+    },
+    {
+     "bin": "50-60",
+     "n": 8,
+     "mean_p": 0.568,
+     "obs": 0.875,
+     "note": null
+    },
+    {
+     "bin": "60-70",
+     "n": 1,
+     "mean_p": 0.65,
+     "obs": null,
+     "note": "n<5"
+    }
+   ]
   },
   "fogsim/scenario": {
    "resolved": 0,
@@ -194,19 +336,19 @@
    ]
   },
   "lmstudio/auto[post-verbot]": {
-   "resolved": 11,
+   "resolved": 14,
    "issued": 20,
-   "open": 9,
+   "open": 6,
    "hits": 1,
-   "misses": 10,
+   "misses": 13,
    "split": {
     "keyed": {
-     "resolved": 7,
+     "resolved": 9,
      "hits": 1,
-     "misses": 6,
-     "brier": 0.142,
-     "base_rate": 0.143,
-     "climatological": 0.122,
+     "misses": 8,
+     "brier": 0.128,
+     "base_rate": 0.111,
+     "climatological": 0.099,
      "skill": null,
      "note": "n<10 - printed, not hidden",
      "defect_ids": [
@@ -214,14 +356,16 @@
       "KKR-20260729-02",
       "KKR-20260729-07",
       "KKR-20260729-09",
-      "KKR-20260802-02"
+      "KKR-20260729-10",
+      "KKR-20260802-02",
+      "KKR-20260802-04"
      ]
     },
     "keyless": {
-     "resolved": 4,
+     "resolved": 5,
      "hits": 0,
-     "misses": 4,
-     "brier": 0.091,
+     "misses": 5,
+     "brier": 0.105,
      "base_rate": 0.0,
      "climatological": 0.0,
      "skill": null,
@@ -232,13 +376,13 @@
     }
    },
    "undetermined": 0,
-   "brier": 0.123,
-   "base_rate": 0.091,
-   "climatological": 0.083,
-   "skill": -0.49,
+   "brier": 0.12,
+   "base_rate": 0.071,
+   "climatological": 0.066,
+   "skill": -0.807,
    "n_floor": null,
    "rubric_hashed": 0,
-   "rubric_note": "11 of 11 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_note": "14 of 14 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
@@ -250,42 +394,42 @@
     },
     {
      "bin": "20-30",
-     "n": 3,
-     "mean_p": 0.25,
+     "n": 4,
+     "mean_p": 0.237,
      "obs": null,
      "note": "n<5"
     },
     {
      "bin": "30-40",
-     "n": 4,
-     "mean_p": 0.3,
-     "obs": null,
-     "note": "n<5"
+     "n": 5,
+     "mean_p": 0.31,
+     "obs": 0.2,
+     "note": null
     },
     {
      "bin": "40-50",
-     "n": 2,
-     "mean_p": 0.425,
+     "n": 3,
+     "mean_p": 0.417,
      "obs": null,
      "note": "n<5"
     }
    ]
   },
   "lmstudio/auto[post-window]": {
-   "resolved": 259,
+   "resolved": 329,
    "issued": 470,
-   "open": 201,
-   "hits": 75,
-   "misses": 184,
+   "open": 131,
+   "hits": 88,
+   "misses": 241,
    "split": {
     "keyed": {
-     "resolved": 251,
-     "hits": 74,
-     "misses": 177,
-     "brier": 0.205,
-     "base_rate": 0.295,
-     "climatological": 0.208,
-     "skill": 0.013,
+     "resolved": 321,
+     "hits": 87,
+     "misses": 234,
+     "brier": 0.202,
+     "base_rate": 0.271,
+     "climatological": 0.198,
+     "skill": -0.02,
      "note": null,
      "defect_ids": [
       "KKR-20260804-08",
@@ -313,6 +457,7 @@
       "KKR-20260818-07",
       "KKR-20260819-04",
       "KKR-20260819-05",
+      "KKR-20260820-04",
       "KKR-20260820-06",
       "KKR-20260820-08",
       "KKR-20260821-01",
@@ -325,6 +470,7 @@
       "KKR-20260826-07",
       "KKR-20260827-60",
       "KKR-20260827-61",
+      "KKR-20260827-63",
       "KKR-20260827-66",
       "KKR-20260829-02",
       "KKR-20260829-03",
@@ -340,7 +486,10 @@
       "KKR-20260903-19",
       "KKR-20260904-04",
       "KKR-20260905-01",
+      "KKR-20260905-03",
       "KKR-20260905-04",
+      "KKR-20260905-05",
+      "KKR-20260905-07",
       "KKR-20260907-01",
       "KKR-20260907-02",
       "KKR-20260908-05",
@@ -348,8 +497,12 @@
       "KKR-20260910-02",
       "KKR-20260911-01",
       "KKR-20260911-03",
+      "KKR-20260912-02",
+      "KKR-20260912-03",
       "KKR-20260914-01",
+      "KKR-20260915-04",
       "KKR-20260916-01",
+      "KKR-20260917-01",
       "KKR-20260917-06",
       "KKR-20260918-01",
       "KKR-20260919-02",
@@ -357,11 +510,17 @@
       "KKR-20260920-04",
       "KKR-20260922-01",
       "KKR-20260922-02",
+      "KKR-20260928-02",
       "KKR-20260928-06",
       "KKR-20260928-07",
       "KKR-20260929-01",
       "KKR-20261004-03",
-      "KKR-20261004-04"
+      "KKR-20261004-04",
+      "KKR-20261012-04",
+      "KKR-20261015-01",
+      "KKR-20261015-06",
+      "KKR-20261018-02",
+      "KKR-20261018-06"
      ]
     },
     "keyless": {
@@ -379,13 +538,13 @@
     }
    },
    "undetermined": 2,
-   "brier": 0.204,
-   "base_rate": 0.29,
-   "climatological": 0.206,
-   "skill": 0.009,
+   "brier": 0.201,
+   "base_rate": 0.267,
+   "climatological": 0.196,
+   "skill": -0.024,
    "n_floor": null,
-   "rubric_hashed": 231,
-   "rubric_note": "28 of 259 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_hashed": 300,
+   "rubric_note": "29 of 329 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
@@ -397,44 +556,44 @@
     },
     {
      "bin": "10-20",
-     "n": 25,
-     "mean_p": 0.152,
-     "obs": 0.12,
+     "n": 32,
+     "mean_p": 0.15,
+     "obs": 0.125,
      "note": null
     },
     {
      "bin": "20-30",
-     "n": 88,
-     "mean_p": 0.237,
-     "obs": 0.193,
+     "n": 109,
+     "mean_p": 0.234,
+     "obs": 0.183,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 89,
-     "mean_p": 0.326,
-     "obs": 0.36,
+     "n": 115,
+     "mean_p": 0.327,
+     "obs": 0.322,
      "note": null
     },
     {
      "bin": "40-50",
-     "n": 31,
-     "mean_p": 0.429,
-     "obs": 0.419,
+     "n": 41,
+     "mean_p": 0.426,
+     "obs": 0.415,
      "note": null
     },
     {
      "bin": "50-60",
-     "n": 5,
-     "mean_p": 0.52,
-     "obs": 0.2,
+     "n": 8,
+     "mean_p": 0.531,
+     "obs": 0.125,
      "note": null
     },
     {
      "bin": "60-70",
-     "n": 10,
-     "mean_p": 0.635,
-     "obs": 0.6,
+     "n": 11,
+     "mean_p": 0.632,
+     "obs": 0.545,
      "note": null
     },
     {
@@ -446,10 +605,10 @@
     },
     {
      "bin": "80-90",
-     "n": 4,
+     "n": 6,
      "mean_p": 0.85,
-     "obs": null,
-     "note": "n<5"
+     "obs": 0.0,
+     "note": null
     },
     {
      "bin": "90-100",
@@ -461,11 +620,11 @@
    ]
   },
   "lmstudio/auto[pre-verbot]": {
-   "resolved": 49,
+   "resolved": 51,
    "issued": 60,
-   "open": 3,
+   "open": 1,
    "hits": 13,
-   "misses": 36,
+   "misses": 38,
    "split": {
     "keyed": {
      "resolved": 14,
@@ -481,25 +640,27 @@
      ]
     },
     "keyless": {
-     "resolved": 12,
+     "resolved": 14,
      "hits": 2,
-     "misses": 10,
-     "brier": 0.175,
-     "base_rate": 0.167,
-     "climatological": 0.139,
-     "skill": -0.263,
+     "misses": 12,
+     "brier": 0.161,
+     "base_rate": 0.143,
+     "climatological": 0.122,
+     "skill": -0.317,
      "note": null,
-     "defect_ids": []
+     "defect_ids": [
+      "KKR-20260726-16"
+     ]
     }
    },
    "undetermined": 23,
-   "brier": 0.212,
-   "base_rate": 0.265,
-   "climatological": 0.195,
-   "skill": -0.086,
+   "brier": 0.206,
+   "base_rate": 0.255,
+   "climatological": 0.19,
+   "skill": -0.087,
    "n_floor": null,
    "rubric_hashed": 0,
-   "rubric_note": "49 of 49 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_note": "51 of 51 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
@@ -511,16 +672,16 @@
     },
     {
      "bin": "20-30",
-     "n": 11,
-     "mean_p": 0.236,
-     "obs": 0.182,
+     "n": 12,
+     "mean_p": 0.238,
+     "obs": 0.167,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 19,
-     "mean_p": 0.324,
-     "obs": 0.263,
+     "n": 20,
+     "mean_p": 0.322,
+     "obs": 0.25,
      "note": null
     },
     {
@@ -554,23 +715,39 @@
    ]
   },
   "lmstudio/qwen36": {
-   "resolved": 11,
-   "issued": 288,
-   "open": 271,
-   "hits": 4,
-   "misses": 7,
+   "resolved": 106,
+   "issued": 295,
+   "open": 183,
+   "hits": 34,
+   "misses": 72,
    "split": {
     "keyed": {
-     "resolved": 11,
-     "hits": 4,
-     "misses": 7,
-     "brier": 0.227,
-     "base_rate": 0.364,
-     "climatological": 0.231,
-     "skill": 0.02,
+     "resolved": 106,
+     "hits": 34,
+     "misses": 72,
+     "brier": 0.186,
+     "base_rate": 0.321,
+     "climatological": 0.218,
+     "skill": 0.147,
      "note": null,
      "defect_ids": [
-      "KKR-20261007-13"
+      "KKR-20261006-10",
+      "KKR-20261006-15",
+      "KKR-20261007-13",
+      "KKR-20261013-10",
+      "KKR-20261018-13",
+      "KKR-20261023-62",
+      "KKR-20261023-66",
+      "KKR-20261025-04",
+      "KKR-20261027-05",
+      "KKR-20261031-01",
+      "KKR-20261101-01",
+      "KKR-20261102-02",
+      "KKR-20261102-04",
+      "KKR-20261102-05",
+      "KKR-20261103-02",
+      "KKR-20261106-01",
+      "KKR-20261107-01"
      ]
     },
     "keyless": {
@@ -579,40 +756,175 @@
     }
    },
    "undetermined": 0,
-   "brier": 0.227,
-   "base_rate": 0.364,
-   "climatological": 0.231,
-   "skill": 0.02,
+   "brier": 0.186,
+   "base_rate": 0.321,
+   "climatological": 0.218,
+   "skill": 0.147,
    "n_floor": null,
-   "rubric_hashed": 11,
+   "rubric_hashed": 106,
+   "rubric_note": null,
+   "frame_note": null,
+   "bins": [
+    {
+     "bin": "0-10",
+     "n": 1,
+     "mean_p": 0.05,
+     "obs": null,
+     "note": "n<5"
+    },
+    {
+     "bin": "10-20",
+     "n": 28,
+     "mean_p": 0.13,
+     "obs": 0.179,
+     "note": null
+    },
+    {
+     "bin": "20-30",
+     "n": 31,
+     "mean_p": 0.229,
+     "obs": 0.258,
+     "note": null
+    },
+    {
+     "bin": "30-40",
+     "n": 17,
+     "mean_p": 0.318,
+     "obs": 0.294,
+     "note": null
+    },
+    {
+     "bin": "40-50",
+     "n": 18,
+     "mean_p": 0.422,
+     "obs": 0.444,
+     "note": null
+    },
+    {
+     "bin": "60-70",
+     "n": 5,
+     "mean_p": 0.65,
+     "obs": 0.4,
+     "note": null
+    },
+    {
+     "bin": "80-90",
+     "n": 4,
+     "mean_p": 0.85,
+     "obs": null,
+     "note": "n<5"
+    },
+    {
+     "bin": "90-100",
+     "n": 2,
+     "mean_p": 0.9,
+     "obs": null,
+     "note": "n<5"
+    }
+   ]
+  },
+  "lmstudio/qwen36-abliterated": {
+   "resolved": 116,
+   "issued": 295,
+   "open": 179,
+   "hits": 59,
+   "misses": 57,
+   "split": {
+    "keyed": {
+     "resolved": 116,
+     "hits": 59,
+     "misses": 57,
+     "brier": 0.272,
+     "base_rate": 0.509,
+     "climatological": 0.25,
+     "skill": -0.09,
+     "note": null,
+     "defect_ids": [
+      "KKR-20261010-24",
+      "KKR-20261010-26",
+      "KKR-20261013-19",
+      "KKR-20261015-21",
+      "KKR-20261015-24",
+      "KKR-20261015-26",
+      "KKR-20261015-27",
+      "KKR-20261018-24",
+      "KKR-20261018-26",
+      "KKR-20261021-10",
+      "KKR-20261021-11",
+      "KKR-20261022-17",
+      "KKR-20261023-74",
+      "KKR-20261026-18",
+      "KKR-20261027-18",
+      "KKR-20261029-09",
+      "KKR-20261031-04",
+      "KKR-20261101-09",
+      "KKR-20261102-17",
+      "KKR-20261107-09",
+      "KKR-20261110-12",
+      "KKR-20261115-14"
+     ]
+    },
+    "keyless": {
+     "resolved": 0,
+     "note": "no resolved rows"
+    }
+   },
+   "undetermined": 0,
+   "brier": 0.272,
+   "base_rate": 0.509,
+   "climatological": 0.25,
+   "skill": -0.09,
+   "n_floor": null,
+   "rubric_hashed": 116,
    "rubric_note": null,
    "frame_note": null,
    "bins": [
     {
      "bin": "10-20",
-     "n": 1,
-     "mean_p": 0.15,
-     "obs": null,
-     "note": "n<5"
+     "n": 9,
+     "mean_p": 0.139,
+     "obs": 0.333,
+     "note": null
     },
     {
      "bin": "20-30",
-     "n": 2,
-     "mean_p": 0.225,
-     "obs": null,
-     "note": "n<5"
+     "n": 36,
+     "mean_p": 0.228,
+     "obs": 0.389,
+     "note": null
     },
     {
      "bin": "30-40",
+     "n": 31,
+     "mean_p": 0.316,
+     "obs": 0.613,
+     "note": null
+    },
+    {
+     "bin": "40-50",
+     "n": 17,
+     "mean_p": 0.418,
+     "obs": 0.412,
+     "note": null
+    },
+    {
+     "bin": "50-60",
      "n": 4,
-     "mean_p": 0.325,
+     "mean_p": 0.538,
      "obs": null,
      "note": "n<5"
     },
     {
-     "bin": "40-50",
+     "bin": "60-70",
+     "n": 14,
+     "mean_p": 0.625,
+     "obs": 0.786,
+     "note": null
+    },
+    {
+     "bin": "70-80",
      "n": 3,
-     "mean_p": 0.417,
+     "mean_p": 0.717,
      "obs": null,
      "note": "n<5"
     },
@@ -622,78 +934,50 @@
      "mean_p": 0.85,
      "obs": null,
      "note": "n<5"
-    }
-   ]
-  },
-  "lmstudio/qwen36-abliterated": {
-   "resolved": 2,
-   "issued": 291,
-   "open": 289,
-   "hits": 2,
-   "misses": 0,
-   "split": {
-    "keyed": {
-     "resolved": 2,
-     "hits": 2,
-     "misses": 0,
-     "brier": 0.381,
-     "base_rate": 1.0,
-     "climatological": 0.0,
-     "skill": null,
-     "note": "n<10 - printed, not hidden",
-     "defect_ids": []
-    },
-    "keyless": {
-     "resolved": 0,
-     "note": "no resolved rows"
-    }
-   },
-   "undetermined": 0,
-   "brier": 0.381,
-   "base_rate": 1.0,
-   "climatological": 0.0,
-   "skill": null,
-   "n_floor": "insufficient n (2<10) - printed, not hidden",
-   "rubric_hashed": 2,
-   "rubric_note": null,
-   "frame_note": null,
-   "bins": [
-    {
-     "bin": "20-30",
-     "n": 1,
-     "mean_p": 0.2,
-     "obs": null,
-     "note": "n<5"
     },
     {
-     "bin": "60-70",
+     "bin": "90-100",
      "n": 1,
-     "mean_p": 0.65,
+     "mean_p": 0.9,
      "obs": null,
      "note": "n<5"
     }
    ]
   },
   "lmstudio/qwen36-realist": {
-   "resolved": 31,
-   "issued": 271,
-   "open": 238,
-   "hits": 10,
-   "misses": 21,
+   "resolved": 136,
+   "issued": 278,
+   "open": 140,
+   "hits": 49,
+   "misses": 87,
    "split": {
     "keyed": {
-     "resolved": 31,
-     "hits": 10,
-     "misses": 21,
-     "brier": 0.242,
-     "base_rate": 0.323,
-     "climatological": 0.219,
-     "skill": -0.106,
+     "resolved": 136,
+     "hits": 49,
+     "misses": 87,
+     "brier": 0.252,
+     "base_rate": 0.36,
+     "climatological": 0.23,
+     "skill": -0.094,
      "note": null,
      "defect_ids": [
       "KKR-20261006-17",
       "KKR-20261007-18",
-      "KKR-20261010-18"
+      "KKR-20261009-13",
+      "KKR-20261009-17",
+      "KKR-20261010-18",
+      "KKR-20261015-20",
+      "KKR-20261018-20",
+      "KKR-20261019-14",
+      "KKR-20261020-11",
+      "KKR-20261022-10",
+      "KKR-20261022-11",
+      "KKR-20261026-07",
+      "KKR-20261031-03",
+      "KKR-20261101-05",
+      "KKR-20261103-09",
+      "KKR-20261106-05",
+      "KKR-20261107-05"
      ]
     },
     "keyless": {
@@ -702,81 +986,102 @@
     }
    },
    "undetermined": 0,
-   "brier": 0.242,
-   "base_rate": 0.323,
-   "climatological": 0.219,
-   "skill": -0.106,
+   "brier": 0.252,
+   "base_rate": 0.36,
+   "climatological": 0.23,
+   "skill": -0.094,
    "n_floor": null,
-   "rubric_hashed": 31,
+   "rubric_hashed": 136,
    "rubric_note": null,
-   "frame_note": "frame: 271 rows under the frame in force 442300f131b11b7c",
+   "frame_note": "frame: 278 rows under the frame in force 442300f131b11b7c",
    "bins": [
     {
-     "bin": "10-20",
-     "n": 6,
-     "mean_p": 0.133,
-     "obs": 0.0,
-     "note": null
-    },
-    {
-     "bin": "20-30",
-     "n": 8,
-     "mean_p": 0.231,
-     "obs": 0.5,
-     "note": null
-    },
-    {
-     "bin": "30-40",
-     "n": 7,
-     "mean_p": 0.314,
-     "obs": 0.286,
-     "note": null
-    },
-    {
-     "bin": "40-50",
-     "n": 4,
-     "mean_p": 0.425,
+     "bin": "0-10",
+     "n": 3,
+     "mean_p": 0.05,
      "obs": null,
      "note": "n<5"
     },
     {
+     "bin": "10-20",
+     "n": 33,
+     "mean_p": 0.135,
+     "obs": 0.182,
+     "note": null
+    },
+    {
+     "bin": "20-30",
+     "n": 36,
+     "mean_p": 0.232,
+     "obs": 0.389,
+     "note": null
+    },
+    {
+     "bin": "30-40",
+     "n": 31,
+     "mean_p": 0.316,
+     "obs": 0.387,
+     "note": null
+    },
+    {
+     "bin": "40-50",
+     "n": 13,
+     "mean_p": 0.423,
+     "obs": 0.615,
+     "note": null
+    },
+    {
      "bin": "50-60",
-     "n": 1,
+     "n": 3,
      "mean_p": 0.55,
      "obs": null,
      "note": "n<5"
     },
     {
      "bin": "60-70",
-     "n": 4,
-     "mean_p": 0.625,
+     "n": 7,
+     "mean_p": 0.629,
+     "obs": 0.571,
+     "note": null
+    },
+    {
+     "bin": "70-80",
+     "n": 2,
+     "mean_p": 0.725,
      "obs": null,
      "note": "n<5"
     },
     {
-     "bin": "70-80",
-     "n": 1,
-     "mean_p": 0.75,
+     "bin": "80-90",
+     "n": 5,
+     "mean_p": 0.85,
+     "obs": 0.2,
+     "note": null
+    },
+    {
+     "bin": "90-100",
+     "n": 3,
+     "mean_p": 0.9,
      "obs": null,
      "note": "n<5"
     }
    ]
   },
   "lmstudio/realist": {
-   "resolved": 119,
+   "resolved": 164,
    "issued": 249,
-   "open": 128,
-   "hits": 66,
-   "misses": 53,
+   "open": 83,
+   "hits": 75,
+   "misses": 89,
    "split": {
     "keyed": {
-     "resolved": 119,
-     "hits": 66,
-     "misses": 53,
-     "brier": 0.317,
-     "base_rate": 0.555,
-     "climatological": 0.247,
-     "skill": -0.285,
+     "resolved": 164,
+     "hits": 75,
+     "misses": 89,
+     "brier": 0.276,
+     "base_rate": 0.457,
+     "climatological": 0.248,
+     "skill": -0.114,
      "note": null,
      "defect_ids": [
       "KKR-20260904-11",
@@ -802,20 +1107,30 @@
       "KKR-20260913-06",
       "KKR-20260915-11",
       "KKR-20260916-09",
+      "KKR-20260917-11",
       "KKR-20260918-08",
       "KKR-20260918-09",
+      "KKR-20260920-11",
       "KKR-20260921-09",
       "KKR-20260921-13",
+      "KKR-20260922-08",
       "KKR-20260923-08",
       "KKR-20260923-09",
+      "KKR-20260923-10",
       "KKR-20260925-03",
       "KKR-20260925-06",
       "KKR-20260926-01",
       "KKR-20260927-06",
       "KKR-20260927-07",
+      "KKR-20260928-11",
+      "KKR-20260928-12",
       "KKR-20260929-06",
+      "KKR-20260929-09",
+      "KKR-20260929-11",
       "KKR-20260930-10",
       "KKR-20261001-12",
+      "KKR-20261001-15",
+      "KKR-20261002-13",
       "KKR-20261003-11",
       "KKR-20261003-12",
       "KKR-20261004-09",
@@ -825,7 +1140,11 @@
       "KKR-20261004-13",
       "KKR-20261004-17",
       "KKR-20261007-06",
-      "KKR-20261010-05"
+      "KKR-20261010-05",
+      "KKR-20261011-04",
+      "KKR-20261016-06",
+      "KKR-20261018-09",
+      "KKR-20261024-05"
      ]
     },
     "keyless": {
@@ -834,47 +1153,47 @@
     }
    },
    "undetermined": 0,
-   "brier": 0.317,
-   "base_rate": 0.555,
-   "climatological": 0.247,
-   "skill": -0.285,
+   "brier": 0.276,
+   "base_rate": 0.457,
+   "climatological": 0.248,
+   "skill": -0.114,
    "n_floor": null,
-   "rubric_hashed": 119,
+   "rubric_hashed": 164,
    "rubric_note": null,
    "frame_note": "frame: 189 rows under the frame in force 442300f131b11b7c; 60 rows under an earlier frame text 7b96df749db5034b - pre-revision class, printed here, outside the H6 population (registration Section 15)",
    "bins": [
     {
      "bin": "10-20",
-     "n": 9,
-     "mean_p": 0.153,
-     "obs": 0.444,
+     "n": 16,
+     "mean_p": 0.142,
+     "obs": 0.25,
      "note": null
     },
     {
      "bin": "20-30",
-     "n": 41,
-     "mean_p": 0.23,
-     "obs": 0.585,
+     "n": 56,
+     "mean_p": 0.232,
+     "obs": 0.464,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 49,
-     "mean_p": 0.321,
-     "obs": 0.551,
+     "n": 62,
+     "mean_p": 0.322,
+     "obs": 0.516,
      "note": null
     },
     {
      "bin": "40-50",
-     "n": 15,
-     "mean_p": 0.427,
-     "obs": 0.467,
+     "n": 24,
+     "mean_p": 0.426,
+     "obs": 0.375,
      "note": null
     },
     {
      "bin": "50-60",
-     "n": 2,
-     "mean_p": 0.525,
+     "n": 3,
+     "mean_p": 0.533,
      "obs": null,
      "note": "n<5"
     },
@@ -902,11 +1221,11 @@
    ]
   },
   "manual/fable": {
-   "resolved": 27,
+   "resolved": 29,
    "issued": 45,
-   "open": 18,
-   "hits": 14,
-   "misses": 13,
+   "open": 16,
+   "hits": 15,
+   "misses": 14,
    "split": {
     "keyed": {
      "resolved": 16,
@@ -923,13 +1242,13 @@
      ]
     },
     "keyless": {
-     "resolved": 11,
-     "hits": 4,
-     "misses": 7,
-     "brier": 0.182,
-     "base_rate": 0.364,
-     "climatological": 0.231,
-     "skill": 0.213,
+     "resolved": 13,
+     "hits": 5,
+     "misses": 8,
+     "brier": 0.171,
+     "base_rate": 0.385,
+     "climatological": 0.237,
+     "skill": 0.278,
      "note": null,
      "defect_ids": [
       "KKR-20260725-01",
@@ -938,19 +1257,19 @@
     }
    },
    "undetermined": 0,
-   "brier": 0.18,
-   "base_rate": 0.519,
+   "brier": 0.175,
+   "base_rate": 0.517,
    "climatological": 0.25,
-   "skill": 0.279,
+   "skill": 0.299,
    "n_floor": null,
    "rubric_hashed": 0,
-   "rubric_note": "27 of 27 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_note": "29 of 29 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
      "bin": "10-20",
-     "n": 2,
-     "mean_p": 0.165,
+     "n": 3,
+     "mean_p": 0.15,
      "obs": null,
      "note": "n<5"
     },
@@ -977,8 +1296,8 @@
     },
     {
      "bin": "50-60",
-     "n": 3,
-     "mean_p": 0.533,
+     "n": 4,
+     "mean_p": 0.538,
      "obs": null,
      "note": "n<5"
     },
@@ -1006,20 +1325,20 @@
    ]
   },
   "manual/fable-5": {
-   "resolved": 24,
+   "resolved": 27,
    "issued": 38,
-   "open": 14,
-   "hits": 14,
-   "misses": 10,
+   "open": 11,
+   "hits": 15,
+   "misses": 12,
    "split": {
     "keyed": {
-     "resolved": 18,
-     "hits": 11,
-     "misses": 7,
-     "brier": 0.137,
-     "base_rate": 0.611,
-     "climatological": 0.238,
-     "skill": 0.423,
+     "resolved": 21,
+     "hits": 12,
+     "misses": 9,
+     "brier": 0.126,
+     "base_rate": 0.571,
+     "climatological": 0.245,
+     "skill": 0.486,
      "note": null,
      "defect_ids": []
     },
@@ -1038,13 +1357,13 @@
     }
    },
    "undetermined": 0,
-   "brier": 0.164,
-   "base_rate": 0.583,
-   "climatological": 0.243,
-   "skill": 0.325,
+   "brier": 0.152,
+   "base_rate": 0.556,
+   "climatological": 0.247,
+   "skill": 0.383,
    "n_floor": null,
-   "rubric_hashed": 6,
-   "rubric_note": "18 of 24 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_hashed": 7,
+   "rubric_note": "20 of 27 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
@@ -1063,17 +1382,17 @@
     },
     {
      "bin": "20-30",
-     "n": 5,
-     "mean_p": 0.244,
-     "obs": 0.6,
+     "n": 6,
+     "mean_p": 0.245,
+     "obs": 0.5,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 4,
-     "mean_p": 0.312,
-     "obs": null,
-     "note": "n<5"
+     "n": 5,
+     "mean_p": 0.31,
+     "obs": 0.0,
+     "note": null
     },
     {
      "bin": "40-50",
@@ -1098,8 +1417,8 @@
     },
     {
      "bin": "80-90",
-     "n": 3,
-     "mean_p": 0.86,
+     "n": 4,
+     "mean_p": 0.857,
      "obs": null,
      "note": "n<5"
     },
@@ -1113,20 +1432,20 @@
    ]
   },
   "manual/fable-5.1/unattested": {
-   "resolved": 107,
+   "resolved": 280,
    "issued": 535,
-   "open": 420,
-   "hits": 61,
-   "misses": 46,
+   "open": 247,
+   "hits": 129,
+   "misses": 151,
    "split": {
     "keyed": {
-     "resolved": 79,
-     "hits": 47,
-     "misses": 32,
-     "brier": 0.222,
-     "base_rate": 0.595,
-     "climatological": 0.241,
-     "skill": 0.078,
+     "resolved": 194,
+     "hits": 96,
+     "misses": 98,
+     "brier": 0.193,
+     "base_rate": 0.495,
+     "climatological": 0.25,
+     "skill": 0.227,
      "note": null,
      "defect_ids": [
       "KKR-20260903-02",
@@ -1144,100 +1463,131 @@
       "KKR-20260913-24",
       "KKR-20260913-28",
       "KKR-20260916-35",
+      "KKR-20260917-18",
+      "KKR-20260919-13",
       "KKR-20260920-16",
-      "KKR-20261012-30"
+      "KKR-20260923-18",
+      "KKR-20260924-08",
+      "KKR-20260925-10",
+      "KKR-20260929-16",
+      "KKR-20260929-18",
+      "KKR-20260930-13",
+      "KKR-20260930-14",
+      "KKR-20260930-15",
+      "KKR-20261005-26",
+      "KKR-20261005-30",
+      "KKR-20261006-30",
+      "KKR-20261008-34",
+      "KKR-20261008-35",
+      "KKR-20261009-29",
+      "KKR-20261011-27",
+      "KKR-20261012-30",
+      "KKR-20261012-31",
+      "KKR-20261013-29",
+      "KKR-20261014-25",
+      "KKR-20261016-31",
+      "KKR-20261017-30",
+      "KKR-20261018-33",
+      "KKR-20261019-23",
+      "KKR-20261019-24",
+      "KKR-20261021-18"
      ]
     },
     "keyless": {
-     "resolved": 28,
-     "hits": 14,
-     "misses": 14,
-     "brier": 0.179,
-     "base_rate": 0.5,
-     "climatological": 0.25,
-     "skill": 0.284,
+     "resolved": 86,
+     "hits": 33,
+     "misses": 53,
+     "brier": 0.221,
+     "base_rate": 0.384,
+     "climatological": 0.236,
+     "skill": 0.065,
      "note": null,
      "defect_ids": [
-      "KKR-20260918-19"
+      "KKR-20260918-19",
+      "KKR-20260925-11",
+      "KKR-20260927-16",
+      "KKR-20261017-29",
+      "KKR-20261023-03",
+      "KKR-20261025-12"
      ]
     }
    },
    "undetermined": 0,
-   "brier": 0.211,
-   "base_rate": 0.57,
-   "climatological": 0.245,
-   "skill": 0.14,
+   "brier": 0.202,
+   "base_rate": 0.461,
+   "climatological": 0.248,
+   "skill": 0.188,
    "n_floor": null,
-   "rubric_hashed": 107,
+   "rubric_hashed": 280,
    "rubric_note": null,
    "frame_note": null,
    "bins": [
     {
      "bin": "0-10",
-     "n": 2,
-     "mean_p": 0.08,
+     "n": 4,
+     "mean_p": 0.073,
      "obs": null,
      "note": "n<5"
     },
     {
      "bin": "10-20",
-     "n": 11,
-     "mean_p": 0.143,
-     "obs": 0.364,
+     "n": 24,
+     "mean_p": 0.144,
+     "obs": 0.208,
      "note": null
     },
     {
      "bin": "20-30",
-     "n": 10,
-     "mean_p": 0.238,
-     "obs": 0.0,
+     "n": 43,
+     "mean_p": 0.232,
+     "obs": 0.209,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 18,
-     "mean_p": 0.321,
-     "obs": 0.444,
+     "n": 67,
+     "mean_p": 0.326,
+     "obs": 0.328,
      "note": null
     },
     {
      "bin": "40-50",
-     "n": 20,
-     "mean_p": 0.421,
-     "obs": 0.55,
+     "n": 46,
+     "mean_p": 0.423,
+     "obs": 0.478,
      "note": null
     },
     {
      "bin": "50-60",
-     "n": 15,
-     "mean_p": 0.536,
-     "obs": 0.733,
+     "n": 31,
+     "mean_p": 0.539,
+     "obs": 0.581,
      "note": null
     },
     {
      "bin": "60-70",
-     "n": 9,
-     "mean_p": 0.63,
-     "obs": 0.778,
+     "n": 25,
+     "mean_p": 0.631,
+     "obs": 0.72,
      "note": null
     },
     {
      "bin": "70-80",
-     "n": 9,
-     "mean_p": 0.733,
-     "obs": 0.889,
+     "n": 14,
+     "mean_p": 0.732,
+     "obs": 0.786,
      "note": null
     },
     {
      "bin": "80-90",
-     "n": 7,
-     "mean_p": 0.839,
-     "obs": 0.714,
+     "n": 17,
+     "mean_p": 0.836,
+     "obs": 0.824,
      "note": null
     },
     {
      "bin": "90-100",
-     "n": 6,
+     "n": 9,
      "mean_p": 0.908,
      "obs": 1.0,
      "note": null
@@ -1245,208 +1595,271 @@
    ]
   },
   "manual/fable-5.2/unattested": {
-   "resolved": 0,
+   "resolved": 3,
    "issued": 29,
-   "open": 29,
-   "hits": 0,
-   "misses": 0,
-   "zero_state": "era registered - 29 issued, 29 open, nothing resolved yet. Printed rather than omitted; a hole the register discloses.",
-   "frame_note": null,
-   "bins": []
-  },
-  "manual/fable-5/unattested": {
-   "resolved": 102,
-   "issued": 258,
-   "open": 147,
-   "hits": 65,
-   "misses": 37,
+   "open": 26,
+   "hits": 2,
+   "misses": 1,
    "split": {
     "keyed": {
-     "resolved": 92,
-     "hits": 60,
-     "misses": 32,
-     "brier": 0.208,
-     "base_rate": 0.652,
-     "climatological": 0.227,
-     "skill": 0.081,
+     "resolved": 1,
+     "hits": 1,
+     "misses": 0,
+     "brier": 0.026,
+     "base_rate": 1.0,
+     "climatological": 0.0,
+     "skill": null,
+     "note": "n<10 - printed, not hidden",
+     "defect_ids": []
+    },
+    "keyless": {
+     "resolved": 2,
+     "hits": 1,
+     "misses": 1,
+     "brier": 0.223,
+     "base_rate": 0.5,
+     "climatological": 0.25,
+     "skill": null,
+     "note": "n<10 - printed, not hidden",
+     "defect_ids": []
+    }
+   },
+   "undetermined": 0,
+   "brier": 0.158,
+   "base_rate": 0.667,
+   "climatological": 0.222,
+   "skill": null,
+   "n_floor": "insufficient n (3<10) - printed, not hidden",
+   "rubric_hashed": 3,
+   "rubric_note": null,
+   "frame_note": null,
+   "bins": [
+    {
+     "bin": "20-30",
+     "n": 1,
+     "mean_p": 0.25,
+     "obs": null,
+     "note": "n<5"
+    },
+    {
+     "bin": "30-40",
+     "n": 1,
+     "mean_p": 0.38,
+     "obs": null,
+     "note": "n<5"
+    },
+    {
+     "bin": "80-90",
+     "n": 1,
+     "mean_p": 0.84,
+     "obs": null,
+     "note": "n<5"
+    }
+   ]
+  },
+  "manual/fable-5/unattested": {
+   "resolved": 148,
+   "issued": 258,
+   "open": 101,
+   "hits": 97,
+   "misses": 51,
+   "split": {
+    "keyed": {
+     "resolved": 131,
+     "hits": 87,
+     "misses": 44,
+     "brier": 0.224,
+     "base_rate": 0.664,
+     "climatological": 0.223,
+     "skill": -0.004,
      "note": null,
      "defect_ids": [
+      "KKR-20260813-09",
+      "KKR-20260817-04",
       "KKR-20260818-10",
       "KKR-20260827-67",
       "KKR-20260829-75",
       "KKR-20260901-07",
+      "KKR-20260902-45",
       "KKR-20260908-38",
       "KKR-20260910-47"
      ]
     },
     "keyless": {
-     "resolved": 10,
-     "hits": 5,
-     "misses": 5,
-     "brier": 0.155,
-     "base_rate": 0.5,
-     "climatological": 0.25,
-     "skill": 0.381,
+     "resolved": 17,
+     "hits": 10,
+     "misses": 7,
+     "brier": 0.187,
+     "base_rate": 0.588,
+     "climatological": 0.242,
+     "skill": 0.23,
      "note": null,
      "defect_ids": [
-      "KKR-20260911-43"
+      "KKR-20260911-43",
+      "KKR-20260914-36"
      ]
     }
    },
    "undetermined": 0,
-   "brier": 0.203,
-   "base_rate": 0.637,
-   "climatological": 0.231,
-   "skill": 0.121,
+   "brier": 0.22,
+   "base_rate": 0.655,
+   "climatological": 0.226,
+   "skill": 0.028,
    "n_floor": null,
-   "rubric_hashed": 98,
-   "rubric_note": "4 of 102 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_hashed": 141,
+   "rubric_note": "7 of 148 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
      "bin": "10-20",
-     "n": 3,
-     "mean_p": 0.107,
-     "obs": null,
-     "note": "n<5"
+     "n": 7,
+     "mean_p": 0.127,
+     "obs": 0.143,
+     "note": null
     },
     {
      "bin": "20-30",
-     "n": 8,
-     "mean_p": 0.237,
-     "obs": 0.5,
+     "n": 16,
+     "mean_p": 0.229,
+     "obs": 0.438,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 15,
-     "mean_p": 0.31,
-     "obs": 0.333,
+     "n": 22,
+     "mean_p": 0.314,
+     "obs": 0.455,
      "note": null
     },
     {
      "bin": "40-50",
-     "n": 15,
-     "mean_p": 0.417,
-     "obs": 0.533,
+     "n": 26,
+     "mean_p": 0.419,
+     "obs": 0.692,
      "note": null
     },
     {
      "bin": "50-60",
-     "n": 7,
-     "mean_p": 0.536,
-     "obs": 0.857,
+     "n": 12,
+     "mean_p": 0.529,
+     "obs": 0.833,
      "note": null
     },
     {
      "bin": "60-70",
-     "n": 17,
-     "mean_p": 0.626,
-     "obs": 0.706,
+     "n": 22,
+     "mean_p": 0.623,
+     "obs": 0.727,
      "note": null
     },
     {
      "bin": "70-80",
-     "n": 11,
-     "mean_p": 0.735,
-     "obs": 0.818,
+     "n": 14,
+     "mean_p": 0.732,
+     "obs": 0.786,
      "note": null
     },
     {
      "bin": "80-90",
-     "n": 18,
-     "mean_p": 0.838,
-     "obs": 0.722,
+     "n": 20,
+     "mean_p": 0.839,
+     "obs": 0.75,
      "note": null
     },
     {
      "bin": "90-100",
-     "n": 8,
-     "mean_p": 0.911,
+     "n": 9,
+     "mean_p": 0.91,
      "obs": 1.0,
      "note": null
     }
    ]
   },
   "manual/opus-5": {
-   "resolved": 35,
+   "resolved": 54,
    "issued": 74,
-   "open": 39,
-   "hits": 18,
-   "misses": 17,
+   "open": 20,
+   "hits": 29,
+   "misses": 25,
    "split": {
     "keyed": {
-     "resolved": 28,
-     "hits": 15,
-     "misses": 13,
-     "brier": 0.216,
-     "base_rate": 0.536,
+     "resolved": 39,
+     "hits": 21,
+     "misses": 18,
+     "brier": 0.266,
+     "base_rate": 0.538,
      "climatological": 0.249,
-     "skill": 0.132,
+     "skill": -0.069,
      "note": null,
      "defect_ids": [
       "KKR-20260728-02",
       "KKR-20260728-03",
-      "KKR-20260729-19"
+      "KKR-20260728-04",
+      "KKR-20260729-17",
+      "KKR-20260729-18",
+      "KKR-20260729-19",
+      "KKR-20260810-18"
      ]
     },
     "keyless": {
-     "resolved": 7,
-     "hits": 3,
-     "misses": 4,
-     "brier": 0.203,
-     "base_rate": 0.429,
-     "climatological": 0.245,
-     "skill": null,
-     "note": "n<10 - printed, not hidden",
+     "resolved": 15,
+     "hits": 8,
+     "misses": 7,
+     "brier": 0.274,
+     "base_rate": 0.533,
+     "climatological": 0.249,
+     "skill": -0.102,
+     "note": null,
      "defect_ids": [
+      "KKR-20260727-27",
+      "KKR-20260730-12",
       "KKR-20260731-23"
      ]
     }
    },
    "undetermined": 0,
-   "brier": 0.213,
-   "base_rate": 0.514,
-   "climatological": 0.25,
-   "skill": 0.146,
+   "brier": 0.268,
+   "base_rate": 0.537,
+   "climatological": 0.249,
+   "skill": -0.078,
    "n_floor": null,
-   "rubric_hashed": 6,
-   "rubric_note": "29 of 35 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_hashed": 10,
+   "rubric_note": "44 of 54 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
      "bin": "10-20",
-     "n": 2,
-     "mean_p": 0.15,
-     "obs": null,
-     "note": "n<5"
+     "n": 7,
+     "mean_p": 0.146,
+     "obs": 0.429,
+     "note": null
     },
     {
      "bin": "20-30",
-     "n": 4,
+     "n": 8,
      "mean_p": 0.23,
-     "obs": null,
-     "note": "n<5"
+     "obs": 0.25,
+     "note": null
     },
     {
      "bin": "30-40",
-     "n": 5,
-     "mean_p": 0.332,
-     "obs": 0.6,
+     "n": 8,
+     "mean_p": 0.35,
+     "obs": 0.625,
      "note": null
     },
     {
      "bin": "40-50",
-     "n": 9,
-     "mean_p": 0.434,
-     "obs": 0.556,
+     "n": 12,
+     "mean_p": 0.438,
+     "obs": 0.667,
      "note": null
     },
     {
      "bin": "50-60",
-     "n": 5,
-     "mean_p": 0.54,
-     "obs": 0.8,
+     "n": 7,
+     "mean_p": 0.543,
+     "obs": 0.714,
      "note": null
     },
     {
@@ -1458,10 +1871,10 @@
     },
     {
      "bin": "70-80",
-     "n": 3,
-     "mean_p": 0.76,
-     "obs": null,
-     "note": "n<5"
+     "n": 5,
+     "mean_p": 0.75,
+     "obs": 0.4,
+     "note": null
     },
     {
      "bin": "80-90",
@@ -1473,233 +1886,282 @@
    ]
   },
   "manual/opus-5.5/unattested": {
-   "resolved": 14,
+   "resolved": 112,
    "issued": 404,
-   "open": 390,
-   "hits": 8,
-   "misses": 6,
+   "open": 292,
+   "hits": 60,
+   "misses": 52,
    "split": {
     "keyed": {
-     "resolved": 8,
-     "hits": 4,
-     "misses": 4,
-     "brier": 0.349,
-     "base_rate": 0.5,
-     "climatological": 0.25,
-     "skill": null,
-     "note": "n<10 - printed, not hidden",
-     "defect_ids": []
-    },
-    "keyless": {
-     "resolved": 6,
-     "hits": 4,
-     "misses": 2,
-     "brier": 0.263,
-     "base_rate": 0.667,
-     "climatological": 0.222,
-     "skill": null,
-     "note": "n<10 - printed, not hidden",
-     "defect_ids": []
-    }
-   },
-   "undetermined": 0,
-   "brier": 0.312,
-   "base_rate": 0.571,
-   "climatological": 0.245,
-   "skill": -0.275,
-   "n_floor": null,
-   "rubric_hashed": 14,
-   "rubric_note": null,
-   "frame_note": null,
-   "bins": [
-    {
-     "bin": "30-40",
-     "n": 3,
-     "mean_p": 0.333,
-     "obs": null,
-     "note": "n<5"
-    },
-    {
-     "bin": "40-50",
-     "n": 1,
-     "mean_p": 0.45,
-     "obs": null,
-     "note": "n<5"
-    },
-    {
-     "bin": "50-60",
-     "n": 1,
-     "mean_p": 0.5,
-     "obs": null,
-     "note": "n<5"
-    },
-    {
-     "bin": "60-70",
-     "n": 2,
-     "mean_p": 0.625,
-     "obs": null,
-     "note": "n<5"
-    },
-    {
-     "bin": "70-80",
-     "n": 3,
-     "mean_p": 0.743,
-     "obs": null,
-     "note": "n<5"
-    },
-    {
-     "bin": "80-90",
-     "n": 4,
-     "mean_p": 0.843,
-     "obs": null,
-     "note": "n<5"
-    }
-   ]
-  },
-  "manual/opus-5/unattested": {
-   "resolved": 95,
-   "issued": 326,
-   "open": 221,
-   "hits": 61,
-   "misses": 34,
-   "split": {
-    "keyed": {
-     "resolved": 78,
-     "hits": 54,
-     "misses": 24,
-     "brier": 0.208,
-     "base_rate": 0.692,
-     "climatological": 0.213,
-     "skill": 0.022,
+     "resolved": 68,
+     "hits": 37,
+     "misses": 31,
+     "brier": 0.151,
+     "base_rate": 0.544,
+     "climatological": 0.248,
+     "skill": 0.391,
      "note": null,
      "defect_ids": [
-      "KKR-20260801-06",
-      "KKR-20260804-24",
-      "KKR-20260827-22",
-      "KKR-20260829-17",
-      "KKR-20260829-77",
-      "KKR-20260831-55",
-      "KKR-20260901-02",
-      "KKR-20260901-03",
-      "KKR-20260902-09",
-      "KKR-20260902-13",
-      "KKR-20260903-47",
-      "KKR-20260904-37",
-      "KKR-20260906-87",
-      "KKR-20260908-52",
-      "KKR-20260909-52",
-      "KKR-20260911-58"
+      "KKR-20260924-25",
+      "KKR-20260926-29",
+      "KKR-20260927-30",
+      "KKR-20260930-30",
+      "KKR-20261004-37",
+      "KKR-20261005-58",
+      "KKR-20261005-60",
+      "KKR-20261006-60",
+      "KKR-20261012-66",
+      "KKR-20261016-61",
+      "KKR-20261018-60",
+      "KKR-20261021-30",
+      "KKR-20261023-96"
      ]
     },
     "keyless": {
-     "resolved": 17,
-     "hits": 7,
-     "misses": 10,
-     "brier": 0.205,
-     "base_rate": 0.412,
-     "climatological": 0.242,
-     "skill": 0.154,
+     "resolved": 44,
+     "hits": 23,
+     "misses": 21,
+     "brier": 0.241,
+     "base_rate": 0.523,
+     "climatological": 0.249,
+     "skill": 0.036,
      "note": null,
      "defect_ids": []
     }
    },
    "undetermined": 0,
-   "brier": 0.208,
-   "base_rate": 0.642,
-   "climatological": 0.23,
-   "skill": 0.097,
+   "brier": 0.186,
+   "base_rate": 0.536,
+   "climatological": 0.249,
+   "skill": 0.251,
    "n_floor": null,
-   "rubric_hashed": 80,
-   "rubric_note": "15 of 95 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_hashed": 112,
+   "rubric_note": null,
    "frame_note": null,
    "bins": [
     {
      "bin": "0-10",
      "n": 1,
-     "mean_p": 0.07,
+     "mean_p": 0.08,
      "obs": null,
      "note": "n<5"
     },
     {
      "bin": "10-20",
-     "n": 3,
-     "mean_p": 0.16,
-     "obs": null,
-     "note": "n<5"
+     "n": 9,
+     "mean_p": 0.132,
+     "obs": 0.111,
+     "note": null
     },
     {
      "bin": "20-30",
-     "n": 10,
-     "mean_p": 0.247,
-     "obs": 0.3,
+     "n": 15,
+     "mean_p": 0.239,
+     "obs": 0.267,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 13,
-     "mean_p": 0.318,
-     "obs": 0.462,
+     "n": 15,
+     "mean_p": 0.332,
+     "obs": 0.4,
      "note": null
     },
     {
      "bin": "40-50",
-     "n": 13,
-     "mean_p": 0.432,
-     "obs": 0.692,
+     "n": 18,
+     "mean_p": 0.426,
+     "obs": 0.444,
      "note": null
     },
     {
      "bin": "50-60",
      "n": 13,
-     "mean_p": 0.545,
-     "obs": 0.615,
+     "mean_p": 0.541,
+     "obs": 0.538,
      "note": null
     },
     {
      "bin": "60-70",
      "n": 11,
-     "mean_p": 0.622,
+     "mean_p": 0.636,
      "obs": 0.818,
      "note": null
     },
     {
      "bin": "70-80",
-     "n": 16,
-     "mean_p": 0.73,
-     "obs": 0.688,
+     "n": 13,
+     "mean_p": 0.745,
+     "obs": 0.769,
      "note": null
     },
     {
      "bin": "80-90",
-     "n": 14,
-     "mean_p": 0.839,
-     "obs": 0.929,
+     "n": 17,
+     "mean_p": 0.837,
+     "obs": 0.882,
+     "note": null
+    }
+   ]
+  },
+  "manual/opus-5/unattested": {
+   "resolved": 181,
+   "issued": 326,
+   "open": 135,
+   "hits": 116,
+   "misses": 65,
+   "split": {
+    "keyed": {
+     "resolved": 145,
+     "hits": 97,
+     "misses": 48,
+     "brier": 0.211,
+     "base_rate": 0.669,
+     "climatological": 0.221,
+     "skill": 0.047,
+     "note": null,
+     "defect_ids": [
+      "KKR-20260801-05",
+      "KKR-20260801-06",
+      "KKR-20260804-24",
+      "KKR-20260806-01",
+      "KKR-20260827-22",
+      "KKR-20260829-17",
+      "KKR-20260829-77",
+      "KKR-20260831-55",
+      "KKR-20260901-01",
+      "KKR-20260901-02",
+      "KKR-20260901-03",
+      "KKR-20260902-09",
+      "KKR-20260902-11",
+      "KKR-20260902-13",
+      "KKR-20260902-51",
+      "KKR-20260903-47",
+      "KKR-20260904-37",
+      "KKR-20260906-87",
+      "KKR-20260908-52",
+      "KKR-20260909-52",
+      "KKR-20260911-58",
+      "KKR-20260916-50",
+      "KKR-20260916-51",
+      "KKR-20260919-22",
+      "KKR-20260920-28",
+      "KKR-20260922-28"
+     ]
+    },
+    "keyless": {
+     "resolved": 36,
+     "hits": 19,
+     "misses": 17,
+     "brier": 0.213,
+     "base_rate": 0.528,
+     "climatological": 0.249,
+     "skill": 0.146,
+     "note": null,
+     "defect_ids": [
+      "KKR-20260911-63",
+      "KKR-20260915-39",
+      "KKR-20260917-35"
+     ]
+    }
+   },
+   "undetermined": 0,
+   "brier": 0.211,
+   "base_rate": 0.641,
+   "climatological": 0.23,
+   "skill": 0.082,
+   "n_floor": null,
+   "rubric_hashed": 161,
+   "rubric_note": "20 of 181 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "frame_note": null,
+   "bins": [
+    {
+     "bin": "0-10",
+     "n": 3,
+     "mean_p": 0.067,
+     "obs": null,
+     "note": "n<5"
+    },
+    {
+     "bin": "10-20",
+     "n": 9,
+     "mean_p": 0.162,
+     "obs": 0.222,
+     "note": null
+    },
+    {
+     "bin": "20-30",
+     "n": 23,
+     "mean_p": 0.239,
+     "obs": 0.348,
+     "note": null
+    },
+    {
+     "bin": "30-40",
+     "n": 27,
+     "mean_p": 0.32,
+     "obs": 0.519,
+     "note": null
+    },
+    {
+     "bin": "40-50",
+     "n": 33,
+     "mean_p": 0.43,
+     "obs": 0.667,
+     "note": null
+    },
+    {
+     "bin": "50-60",
+     "n": 25,
+     "mean_p": 0.543,
+     "obs": 0.72,
+     "note": null
+    },
+    {
+     "bin": "60-70",
+     "n": 16,
+     "mean_p": 0.626,
+     "obs": 0.875,
+     "note": null
+    },
+    {
+     "bin": "70-80",
+     "n": 22,
+     "mean_p": 0.728,
+     "obs": 0.727,
+     "note": null
+    },
+    {
+     "bin": "80-90",
+     "n": 21,
+     "mean_p": 0.834,
+     "obs": 0.952,
      "note": null
     },
     {
      "bin": "90-100",
-     "n": 1,
-     "mean_p": 0.9,
+     "n": 2,
+     "mean_p": 0.915,
      "obs": null,
      "note": "n<5"
     }
    ]
   },
   "manual/sonnet-5": {
-   "resolved": 41,
+   "resolved": 42,
    "issued": 45,
-   "open": 3,
-   "hits": 22,
+   "open": 2,
+   "hits": 23,
    "misses": 19,
    "split": {
     "keyed": {
-     "resolved": 39,
-     "hits": 21,
+     "resolved": 40,
+     "hits": 22,
      "misses": 18,
-     "brier": 0.25,
-     "base_rate": 0.538,
-     "climatological": 0.249,
-     "skill": -0.004,
+     "brier": 0.256,
+     "base_rate": 0.55,
+     "climatological": 0.247,
+     "skill": -0.035,
      "note": null,
      "defect_ids": [
       "KKR-20260807-18"
@@ -1718,13 +2180,13 @@
     }
    },
    "undetermined": 0,
-   "brier": 0.25,
-   "base_rate": 0.537,
-   "climatological": 0.249,
-   "skill": -0.007,
+   "brier": 0.257,
+   "base_rate": 0.548,
+   "climatological": 0.248,
+   "skill": -0.036,
    "n_floor": null,
    "rubric_hashed": 12,
-   "rubric_note": "29 of 41 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_note": "30 of 42 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
@@ -1743,9 +2205,9 @@
     },
     {
      "bin": "20-30",
-     "n": 5,
-     "mean_p": 0.244,
-     "obs": 0.4,
+     "n": 6,
+     "mean_p": 0.25,
+     "obs": 0.5,
      "note": null
     },
     {
@@ -1800,118 +2262,160 @@
    ]
   },
   "manual/sonnet-5.5/unattested": {
-   "resolved": 15,
+   "resolved": 163,
    "issued": 222,
-   "open": 207,
-   "hits": 10,
-   "misses": 5,
+   "open": 59,
+   "hits": 76,
+   "misses": 87,
    "split": {
     "keyed": {
-     "resolved": 11,
-     "hits": 7,
-     "misses": 4,
-     "brier": 0.102,
-     "base_rate": 0.636,
-     "climatological": 0.231,
-     "skill": 0.56,
+     "resolved": 111,
+     "hits": 56,
+     "misses": 55,
+     "brier": 0.189,
+     "base_rate": 0.505,
+     "climatological": 0.25,
+     "skill": 0.242,
      "note": null,
-     "defect_ids": []
+     "defect_ids": [
+      "KKR-20260930-47",
+      "KKR-20260930-48",
+      "KKR-20260930-53",
+      "KKR-20261002-39",
+      "KKR-20261002-40",
+      "KKR-20261004-56",
+      "KKR-20261004-58",
+      "KKR-20261005-40",
+      "KKR-20261007-45",
+      "KKR-20261009-46",
+      "KKR-20261010-50",
+      "KKR-20261011-42",
+      "KKR-20261012-51",
+      "KKR-20261013-47",
+      "KKR-20261013-49",
+      "KKR-20261014-44",
+      "KKR-20261018-42",
+      "KKR-20261019-55",
+      "KKR-20261020-66",
+      "KKR-20261020-72",
+      "KKR-20261021-44",
+      "KKR-20261021-46",
+      "KKR-20261025-45",
+      "KKR-20261025-46"
+     ]
     },
     "keyless": {
-     "resolved": 4,
-     "hits": 3,
-     "misses": 1,
-     "brier": 0.177,
-     "base_rate": 0.75,
-     "climatological": 0.188,
-     "skill": null,
-     "note": "n<10 - printed, not hidden",
-     "defect_ids": []
+     "resolved": 52,
+     "hits": 20,
+     "misses": 32,
+     "brier": 0.232,
+     "base_rate": 0.385,
+     "climatological": 0.237,
+     "skill": 0.019,
+     "note": null,
+     "defect_ids": [
+      "KKR-20261012-50",
+      "KKR-20261018-41"
+     ]
     }
    },
    "undetermined": 0,
-   "brier": 0.122,
-   "base_rate": 0.667,
-   "climatological": 0.222,
-   "skill": 0.451,
+   "brier": 0.203,
+   "base_rate": 0.466,
+   "climatological": 0.249,
+   "skill": 0.184,
    "n_floor": null,
-   "rubric_hashed": 15,
+   "rubric_hashed": 163,
    "rubric_note": null,
    "frame_note": null,
    "bins": [
     {
+     "bin": "0-10",
+     "n": 16,
+     "mean_p": 0.074,
+     "obs": 0.125,
+     "note": null
+    },
+    {
+     "bin": "10-20",
+     "n": 21,
+     "mean_p": 0.14,
+     "obs": 0.286,
+     "note": null
+    },
+    {
      "bin": "20-30",
-     "n": 1,
-     "mean_p": 0.2,
-     "obs": null,
-     "note": "n<5"
+     "n": 40,
+     "mean_p": 0.238,
+     "obs": 0.3,
+     "note": null
     },
     {
      "bin": "30-40",
-     "n": 1,
-     "mean_p": 0.33,
-     "obs": null,
-     "note": "n<5"
+     "n": 25,
+     "mean_p": 0.335,
+     "obs": 0.48,
+     "note": null
     },
     {
      "bin": "40-50",
-     "n": 2,
-     "mean_p": 0.4,
-     "obs": null,
-     "note": "n<5"
+     "n": 20,
+     "mean_p": 0.423,
+     "obs": 0.6,
+     "note": null
     },
     {
      "bin": "50-60",
-     "n": 1,
-     "mean_p": 0.58,
-     "obs": null,
-     "note": "n<5"
+     "n": 10,
+     "mean_p": 0.542,
+     "obs": 0.6,
+     "note": null
     },
     {
      "bin": "60-70",
-     "n": 2,
-     "mean_p": 0.635,
-     "obs": null,
-     "note": "n<5"
+     "n": 7,
+     "mean_p": 0.626,
+     "obs": 0.571,
+     "note": null
     },
     {
      "bin": "70-80",
-     "n": 2,
-     "mean_p": 0.71,
+     "n": 4,
+     "mean_p": 0.735,
      "obs": null,
      "note": "n<5"
     },
     {
      "bin": "80-90",
-     "n": 3,
-     "mean_p": 0.853,
-     "obs": null,
-     "note": "n<5"
+     "n": 14,
+     "mean_p": 0.832,
+     "obs": 0.929,
+     "note": null
     },
     {
      "bin": "90-100",
-     "n": 3,
-     "mean_p": 0.917,
-     "obs": null,
-     "note": "n<5"
+     "n": 6,
+     "mean_p": 0.923,
+     "obs": 1.0,
+     "note": null
     }
    ]
   },
   "manual/sonnet-5/unattested": {
-   "resolved": 196,
+   "resolved": 250,
    "issued": 342,
-   "open": 141,
-   "hits": 98,
-   "misses": 98,
+   "open": 87,
+   "hits": 113,
+   "misses": 137,
    "split": {
     "keyed": {
-     "resolved": 161,
-     "hits": 82,
-     "misses": 79,
-     "brier": 0.246,
-     "base_rate": 0.509,
+     "resolved": 196,
+     "hits": 94,
+     "misses": 102,
+     "brier": 0.234,
+     "base_rate": 0.48,
      "climatological": 0.25,
-     "skill": 0.015,
+     "skill": 0.063,
      "note": null,
      "defect_ids": [
       "KKR-20260801-15",
@@ -1926,79 +2430,82 @@
       "KKR-20260901-20",
       "KKR-20260904-16",
       "KKR-20260906-71",
+      "KKR-20260911-16",
+      "KKR-20260912-14",
       "KKR-20260913-10",
       "KKR-20260918-48",
-      "KKR-20260920-43"
+      "KKR-20260920-43",
+      "KKR-20260926-45"
      ]
     },
     "keyless": {
-     "resolved": 35,
-     "hits": 16,
-     "misses": 19,
-     "brier": 0.242,
-     "base_rate": 0.457,
-     "climatological": 0.248,
-     "skill": 0.025,
+     "resolved": 54,
+     "hits": 19,
+     "misses": 35,
+     "brier": 0.202,
+     "base_rate": 0.352,
+     "climatological": 0.228,
+     "skill": 0.114,
      "note": null,
      "defect_ids": []
     }
    },
    "undetermined": 0,
-   "brier": 0.245,
-   "base_rate": 0.5,
-   "climatological": 0.25,
-   "skill": 0.019,
+   "brier": 0.227,
+   "base_rate": 0.452,
+   "climatological": 0.248,
+   "skill": 0.084,
    "n_floor": null,
-   "rubric_hashed": 180,
-   "rubric_note": "16 of 196 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
+   "rubric_hashed": 234,
+   "rubric_note": "16 of 250 resolved rows predate the rubric commitment - drift comparison anchors at the first hashed row",
    "frame_note": null,
    "bins": [
     {
      "bin": "0-10",
-     "n": 7,
-     "mean_p": 0.074,
-     "obs": 0.143,
+     "n": 11,
+     "mean_p": 0.075,
+     "obs": 0.091,
      "note": null
     },
     {
      "bin": "10-20",
-     "n": 27,
-     "mean_p": 0.15,
-     "obs": 0.296,
+     "n": 38,
+     "mean_p": 0.147,
+     "obs": 0.211,
      "note": null
     },
     {
      "bin": "20-30",
-     "n": 39,
+     "n": 48,
      "mean_p": 0.238,
-     "obs": 0.308,
+     "obs": 0.25,
      "note": null
     },
     {
      "bin": "30-40",
-     "n": 37,
-     "mean_p": 0.334,
-     "obs": 0.595,
+     "n": 50,
+     "mean_p": 0.33,
+     "obs": 0.56,
      "note": null
     },
     {
      "bin": "40-50",
-     "n": 25,
-     "mean_p": 0.43,
-     "obs": 0.68,
+     "n": 30,
+     "mean_p": 0.433,
+     "obs": 0.667,
      "note": null
     },
     {
      "bin": "50-60",
-     "n": 28,
-     "mean_p": 0.546,
-     "obs": 0.643,
+     "n": 34,
+     "mean_p": 0.545,
+     "obs": 0.618,
      "note": null
     },
     {
      "bin": "60-70",
-     "n": 14,
-     "mean_p": 0.638,
+     "n": 20,
+     "mean_p": 0.639,
      "obs": 0.5,
      "note": null
     },
