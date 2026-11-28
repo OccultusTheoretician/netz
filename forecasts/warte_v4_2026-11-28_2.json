@@ -1,0 +1,179 @@
+{
+ "_meta": {
+  "generated": "2026-11-28T18:54:26Z",
+  "instrument": "warte_v4/1.1",
+  "registration": "docs/KALIBRIERWARTE_REGISTERED_REPORT_v4.md",
+  "registration_sha16_lf": "cf7b1418d471d131",
+  "self_sha256_lf": "17491697788f1cdbb35377724e3a479cdb4d0b582dfb97dcead6ca9be3194e3d",
+  "self_sha256_raw": "cc735e15e15d51e9398650c7ab52b568216405d4d036db5902efe5391898c604",
+  "warte_report_sha16_lf": "fa560fe3a58570bb",
+  "adoption": {
+   "commit": "a257f2c879dad31ba0c4b6a2a3e8917dba705129",
+   "utc": "2026-10-27T19:55:42+00:00"
+  },
+  "ledger_as_of": "2026-11-28T16:15:26Z",
+  "ledger_rows": 6021,
+  "cohort": {
+   "prefix": "bbdc7791",
+   "hash": "bbdc779152ddea3a83ff3fa3e44d3d3c841a87649386f1269b34bee1ca3af05e"
+  },
+  "bootstrap": {
+   "reps": 2000,
+   "seed": 26,
+   "unit": "pair (V1, V3, e'); row (V2)",
+   "interval": "percentile 2.5-97.5, linear interpolation"
+  },
+  "floors": {
+   "checkpoint_pairs": 50,
+   "interim_pairs": 30,
+   "bin": 5,
+   "same_run_minutes": 360
+  },
+  "doctrine": "no pooled score exists; a Brier belongs to one forecaster; nothing is claimed below the floors; misses printed at full size"
+ },
+ "arms": {
+  "manual/fable-5.1/unattested": {
+   "arm": "manual/fable-5.1/unattested",
+   "registered": true,
+   "registry_status": "retired",
+   "rows_all_time": 535,
+   "population": 80,
+   "in_cohort": 80,
+   "open": 76,
+   "resolved_rows": 4,
+   "void_rows": 0,
+   "pairs_formed": 80,
+   "pairs_resolved": 4,
+   "pairs_out_void": 0,
+   "pairs_outcome_differs": 0,
+   "gaps": [],
+   "hand_seat_out": [],
+   "cold_order_out": [],
+   "stage": "counts-only",
+   "priors": {
+    "V1": "yes",
+    "V2": "no"
+   },
+   "note": "under 30 resolved pairs - counts only"
+  },
+  "manual/opus-5.5/unattested": {
+   "arm": "manual/opus-5.5/unattested",
+   "registered": true,
+   "registry_status": "active",
+   "rows_all_time": 404,
+   "population": 118,
+   "in_cohort": 118,
+   "open": 111,
+   "resolved_rows": 7,
+   "void_rows": 0,
+   "pairs_formed": 118,
+   "pairs_resolved": 7,
+   "pairs_out_void": 0,
+   "pairs_outcome_differs": 0,
+   "gaps": [],
+   "hand_seat_out": [],
+   "cold_order_out": [],
+   "stage": "counts-only",
+   "priors": {
+    "V1": "yes",
+    "V2": "no"
+   },
+   "note": "under 30 resolved pairs - counts only"
+  },
+  "manual/fable-5.2/unattested": {
+   "arm": "manual/fable-5.2/unattested",
+   "registered": true,
+   "registry_status": "active",
+   "rows_all_time": 29,
+   "population": 29,
+   "in_cohort": 29,
+   "open": 26,
+   "resolved_rows": 3,
+   "void_rows": 0,
+   "pairs_formed": 29,
+   "pairs_resolved": 3,
+   "pairs_out_void": 0,
+   "pairs_outcome_differs": 0,
+   "gaps": [],
+   "hand_seat_out": [],
+   "cold_order_out": [],
+   "stage": "counts-only",
+   "priors": {
+    "V1": "not stated",
+    "V2": "not stated"
+   },
+   "note": "under 30 resolved pairs - counts only"
+  },
+  "operator/cold": {
+   "arm": "operator/cold",
+   "registered": true,
+   "registry_status": "active",
+   "rows_all_time": 0,
+   "population": 0,
+   "in_cohort": 0,
+   "open": 0,
+   "resolved_rows": 0,
+   "void_rows": 0,
+   "pairs_formed": 0,
+   "pairs_resolved": 0,
+   "pairs_out_void": 0,
+   "pairs_outcome_differs": 0,
+   "gaps": [],
+   "hand_seat_out": [],
+   "cold_order_out": [],
+   "stage": "counts-only",
+   "priors": {
+    "V1": "no",
+    "V2": "yes"
+   },
+   "note": "under 30 resolved pairs - counts only"
+  },
+  "operator/advised": {
+   "arm": "operator/advised",
+   "registered": true,
+   "registry_status": "active",
+   "rows_all_time": 0,
+   "population": 0,
+   "in_cohort": 0,
+   "open": 0,
+   "resolved_rows": 0,
+   "void_rows": 0,
+   "pairs_formed": 0,
+   "pairs_resolved": 0,
+   "pairs_out_void": 0,
+   "pairs_outcome_differs": 0,
+   "gaps": [],
+   "hand_seat_out": [],
+   "cold_order_out": [],
+   "stage": "counts-only",
+   "priors": {
+    "V1": "not stated",
+    "V2": "not stated"
+   },
+   "note": "under 30 resolved pairs - counts only"
+  }
+ },
+ "V3": [
+  {
+   "operator": "operator/cold",
+   "frontier": "manual/fable-5.1/unattested",
+   "two_sided": true,
+   "note": "each forecaster is measured against its own climatology on its own claims; this is not a same-claims test",
+   "result": "WAITS - V3 needs both arms read at their first checkpoints"
+  },
+  {
+   "operator": "operator/cold",
+   "frontier": "manual/opus-5.5/unattested",
+   "two_sided": true,
+   "note": "each forecaster is measured against its own climatology on its own claims; this is not a same-claims test",
+   "result": "WAITS - V3 needs both arms read at their first checkpoints"
+  },
+  {
+   "operator": "operator/cold",
+   "frontier": "manual/fable-5.2/unattested",
+   "two_sided": true,
+   "note": "each forecaster is measured against its own climatology on its own claims; this is not a same-claims test",
+   "result": "WAITS - V3 needs both arms read at their first checkpoints"
+  }
+ ]
+}
