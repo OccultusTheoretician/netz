@@ -1,6 +1,6 @@
 # CITATION INTEGRITY AUDIT
 
-Generated 2026-11-27T15:34:29Z · ledger `ledger.json` · 5921 rows in scope
+Generated 2026-11-28T14:31:01Z · ledger `ledger.json` · 6003 rows in scope
 
 Read-only. Sealed rows are never edited; a defect found after sealing is a printed finding, not a substitution.
 
@@ -12,12 +12,12 @@ Read-only. Sealed rows are never edited; a defect found after sealing is a print
 
 ## Result
 
-- rows audited: **5920**
+- rows audited: **6002**
 - scope limitation (no resolvable source report): **1**
-- defective: **928** (15.7% of audited)
-- rows whose citation number does not identify a unique item: **440** (max candidates behind one number: 8)
-  - UNSUPPORTED: 652
-  - AMBIGUOUS_REF: 440
+- defective: **935** (15.6% of audited)
+- rows whose citation number does not identify a unique item: **441** (max candidates behind one number: 8)
+  - UNSUPPORTED: 659
+  - AMBIGUOUS_REF: 441
   - DEADWEIGHT: 263
   - SHOTGUN: 56
   - NO_CITES: 24
@@ -25,8 +25,8 @@ Read-only. Sealed rows are never edited; a defect found after sealing is a print
 
 ## The number that matters
 
-Rows determined **KEYLESS**: 329
-Of those, citations defective: **20** (6.1%)
+Rows determined **KEYLESS**: 458
+Of those, citations defective: **30** (6.6%)
 
 A keyless determination says the claim went beyond its declared priors. Where the priors are unreadable, that determination was made against nothing. These rows are listed so the keyless count can be stated with its defect rate attached rather than as a clean integer.
 
@@ -42,14 +42,24 @@ A keyless determination says the claim went beyond its declared priors. Where th
 - `KKR-20260802-01` · lmstudio/auto · 2026-08-02 · UNSUPPORTED/AMBIGUOUS_REF · 1 cites (0 strong, 0 weak, 1 none)
 - `KKR-20260808-05` · lmstudio/auto · 2026-08-08 · UNSUPPORTED · 2 cites (0 strong, 0 weak, 2 none)
 - `KKR-20260911-43` · manual/fable-5/unattested · 2026-09-11 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20260911-63` · manual/opus-5/unattested · 2026-09-11 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 - `KKR-20260914-36` · manual/fable-5/unattested · 2026-09-14 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 - `KKR-20260915-38` · manual/opus-5/unattested · 2026-09-15 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 - `KKR-20260915-39` · manual/opus-5/unattested · 2026-09-15 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 - `KKR-20260917-35` · manual/opus-5/unattested · 2026-09-17 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 - `KKR-20260918-19` · manual/fable-5.1/unattested · 2026-09-18 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20260918-29` · manual/opus-5/unattested · 2026-09-18 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20260922-30` · manual/opus-5/unattested · 2026-09-22 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 - `KKR-20260925-11` · manual/fable-5.1/unattested · 2026-09-25 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 - `KKR-20260927-16` · manual/fable-5.1/unattested · 2026-09-27 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20261012-50` · manual/sonnet-5.5/unattested · 2026-10-12 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20261017-29` · manual/fable-5.1/unattested · 2026-10-17 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 - `KKR-20261018-41` · manual/sonnet-5.5/unattested · 2026-10-18 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20261018-65` · manual/opus-5.5/unattested · 2026-10-18 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20261023-03` · manual/fable-5.1/unattested · 2026-10-23 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20261024-23` · manual/fable-5.1/unattested · 2026-10-24 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
+- `KKR-20261025-12` · manual/fable-5.1/unattested · 2026-10-25 · UNSUPPORTED · 3 cites (0 strong, 0 weak, 3 none)
+- `KKR-20261029-19` · manual/fable-5.1/unattested · 2026-10-29 · DEADWEIGHT · 3 cites (1 strong, 0 weak, 2 none)
 
 ## By arm
 
@@ -62,12 +72,12 @@ A keyless determination says the claim went beyond its declared priors. Where th
 | manual/fable-5.1/unattested | 535 | 91 | 17% |
 | lmstudio/realist | 249 | 82 | 33% |
 | manual/opus-5.5/unattested | 404 | 72 | 18% |
-| lmstudio/qwen36-abliterated | 260 | 49 | 19% |
+| lmstudio/qwen36-abliterated | 291 | 51 | 18% |
 | manual/opus-5/unattested | 326 | 46 | 14% |
 | control/trailing | 227 | 43 | 19% |
-| lmstudio/qwen36 | 261 | 38 | 15% |
+| lmstudio/qwen36 | 288 | 42 | 15% |
 | manual/sonnet-5.5/unattested | 222 | 32 | 14% |
-| lmstudio/qwen36-realist | 247 | 31 | 13% |
+| lmstudio/qwen36-realist | 271 | 32 | 12% |
 | manual/fable-5/unattested | 258 | 28 | 11% |
 | manual/sonnet-5/unattested | 342 | 19 | 6% |
 | manual/opus-5 | 74 | 12 | 16% |
