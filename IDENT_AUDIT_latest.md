@@ -1,17 +1,17 @@
 # IDENTIFIER GROUNDEDNESS AUDIT
 
-Generated 2026-11-28T14:31:11Z · 161 report(s)
+Generated 2026-11-29T14:32:33Z · 162 report(s)
 
 Identifiers appearing in machine-drafted synthesis prose are tested for format validity and for presence in the numbered record the synthesis summarises. An identifier the synthesis introduces on its own is unsourced by construction, and reads as more precise than the prose around it — which is why it goes unchecked.
 
 ## Result
 
-- reports audited: **161**
-- findings: **293**
+- reports audited: **162**
+- findings: **296**
 > **Scope limitation.** `--packets` was not supplied, so UNSOURCED findings were tested against the published report only. The packet the forecaster arm actually read is excluded from the repository by `.gitignore` (`forecasts/kkr_packet_*.md`), and it carries article summaries the report's record lines omit. An UNSOURCED finding here means *not present in the published record* — it is not a claim that the identifier is invented. MALFORMED findings stand regardless of provenance.
 
   - MALFORMED: 4
-  - UNSOURCED: 289
+  - UNSOURCED: 292
 - distinct tokens: **200**
 
 ## Reached a sealed row
@@ -25,14 +25,14 @@ Identifiers appearing in machine-drafted synthesis prose are tested for format v
 | `KKR-20260721-07` | `CVE-2026-6` | MALFORMED | lmstudio/auto | miss | keyless |
 | `KKR-20260806-32` | `CVE-2026-63077` | UNSOURCED | lmstudio/auto | miss | keyed |
 | `KKR-20260730-05` | `CVE-2026-20316` | UNSOURCED | manual/fable-5 | miss | keyless |
-| `KKR-20260730-15` | `CVE-2026-20316` | UNSOURCED | manual/opus-5 | open | keyed |
+| `KKR-20260730-15` | `CVE-2026-20316` | UNSOURCED | manual/opus-5 | hit | keyed |
 | `KKR-20260730-25` | `CVE-2026-20316` | UNSOURCED | manual/sonnet-5 | miss | keyed |
 | `KKR-20260804-02` | `CVE-2026-18577` | UNSOURCED | lmstudio/auto | miss | keyless |
 | `KKR-20260804-10` | `CVE-2026-18577` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20260804-49` | `CVE-2026-18577` | UNSOURCED | lmstudio/auto | void | — |
-| `KKR-20260804-59` | `CVE-2026-18577` | UNSOURCED | manual/opus-5/unattested | open | keyed |
+| `KKR-20260804-59` | `CVE-2026-18577` | UNSOURCED | manual/opus-5/unattested | hit | keyed |
 | `KKR-20260804-64` | `CVE-2026-18577` | UNSOURCED | manual/sonnet-5/unattested | hit | keyed |
-| `KKR-20260804-59` | `CVE-2026-18556` | UNSOURCED | manual/opus-5/unattested | open | keyed |
+| `KKR-20260804-59` | `CVE-2026-18556` | UNSOURCED | manual/opus-5/unattested | hit | keyed |
 | `KKR-20260805-01` | `CVE-2026-9198` | UNSOURCED | lmstudio/auto | miss | keyed |
 | `KKR-20260808-22` | `CVE-2026-8037` | UNSOURCED | manual/sonnet-5 | miss | keyed |
 | `KKR-20260813-32` | `CVE-2026-55040` | UNSOURCED | manual/sonnet-5/unattested | hit | keyed |
@@ -40,28 +40,28 @@ Identifiers appearing in machine-drafted synthesis prose are tested for format v
 | `KKR-20260827-01` | `CVE-2026-55040` | UNSOURCED | manual/fable-5/unattested | miss | keyed |
 | `KKR-20260827-23` | `CVE-2026-55040` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20260812-02` | `CVE-2026-20349` | UNSOURCED | lmstudio/auto | hit | keyed |
-| `KKR-20260817-69` | `CVE-2026-59310` | UNSOURCED | manual/opus-5/unattested | open | keyed |
-| `KKR-20260817-72` | `CVE-2026-59310` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260817-69` | `CVE-2026-59310` | UNSOURCED | manual/opus-5/unattested | hit | keyed |
+| `KKR-20260817-72` | `CVE-2026-59310` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260817-29` | `CVE-2025-62593` | UNSOURCED | lmstudio/auto | miss | keyed |
 | `KKR-20260817-31` | `CVE-2025-62593` | UNSOURCED | lmstudio/auto | miss | keyed |
 | `KKR-20260818-04` | `CVE-2025-62593` | UNSOURCED | lmstudio/auto | miss | keyed |
 | `KKR-20260820-18` | `CVE-2026-73570` | UNSOURCED | manual/sonnet-5/unattested | hit | keyed |
-| `KKR-20260825-11` | `CVE-2026-73570` | UNSOURCED | manual/fable-5/unattested | open | keyed |
-| `KKR-20260827-47` | `CVE-2026-73570` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260825-11` | `CVE-2026-73570` | UNSOURCED | manual/fable-5/unattested | miss | keyed |
+| `KKR-20260827-47` | `CVE-2026-73570` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20260822-10` | `CVE-2026-69836` | UNSOURCED | manual/fable-5/unattested | miss | keyed |
-| `KKR-20260827-63` | `CVE-2021-23758` | UNSOURCED | lmstudio/auto | open | keyed |
+| `KKR-20260827-63` | `CVE-2021-23758` | UNSOURCED | lmstudio/auto | miss | keyed |
 | `KKR-20260827-78` | `CVE-2026-8452` | UNSOURCED | manual/sonnet-5/unattested | miss | keyed |
 | `KKR-20260827-101` | `CVE-2026-8452` | UNSOURCED | control/baserate | miss | keyed |
-| `KKR-20260829-43` | `CVE-2026-81578` | UNSOURCED | manual/sonnet-5/unattested | open | keyed |
+| `KKR-20260829-43` | `CVE-2026-81578` | UNSOURCED | manual/sonnet-5/unattested | miss | keyed |
 | `KKR-20260829-49` | `CVE-2026-81578` | UNSOURCED | manual/opus-5/unattested | hit | keyed |
-| `KKR-20260829-62` | `CVE-2026-81578` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260829-62` | `CVE-2026-81578` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20260829-68` | `CVE-2026-81578` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260901-13` | `CVE-2026-81578` | UNSOURCED | lmstudio/auto | open | keyed |
 | `KKR-20260911-61` | `CVE-2026-81578` | UNSOURCED | manual/opus-5/unattested | open | — |
 | `KKR-20260911-68` | `CVE-2026-81578` | UNSOURCED | control/baserate | open | — |
-| `KKR-20260829-43` | `CVE-2026-82078` | UNSOURCED | manual/sonnet-5/unattested | open | keyed |
+| `KKR-20260829-43` | `CVE-2026-82078` | UNSOURCED | manual/sonnet-5/unattested | miss | keyed |
 | `KKR-20260829-49` | `CVE-2026-82078` | UNSOURCED | manual/opus-5/unattested | hit | keyed |
-| `KKR-20260829-62` | `CVE-2026-82078` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260829-62` | `CVE-2026-82078` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20260829-68` | `CVE-2026-82078` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260911-61` | `CVE-2026-82078` | UNSOURCED | manual/opus-5/unattested | open | — |
 | `KKR-20260911-68` | `CVE-2026-82078` | UNSOURCED | control/baserate | open | — |
@@ -74,9 +74,9 @@ Identifiers appearing in machine-drafted synthesis prose are tested for format v
 | `KKR-20260904-52` | `CVE-2026-85046` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260905-10` | `CVE-2026-85046` | UNSOURCED | lmstudio/realist | hit | keyed |
 | `KKR-20260906-11` | `CVE-2026-19490` | UNSOURCED | manual/fable-5.1/unattested | hit | keyed |
-| `KKR-20260906-25` | `CVE-2026-19490` | UNSOURCED | manual/opus-5/unattested | open | keyed |
+| `KKR-20260906-25` | `CVE-2026-19490` | UNSOURCED | manual/opus-5/unattested | hit | keyed |
 | `KKR-20260906-38` | `CVE-2026-19490` | UNSOURCED | control/baserate | hit | keyed |
-| `KKR-20260906-52` | `CVE-2026-19490` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260906-52` | `CVE-2026-19490` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260927-29` | `CVE-2026-19490` | UNSOURCED | manual/opus-5.5/unattested | hit | keyless |
 | `KKR-20260927-36` | `CVE-2026-19490` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260908-16` | `CVE-2026-75650` | UNSOURCED | manual/sonnet-5/unattested | hit | keyed |
@@ -91,14 +91,14 @@ Identifiers appearing in machine-drafted synthesis prose are tested for format v
 | `KKR-20260910-03` | `CVE-2026-20079` | UNSOURCED | lmstudio/auto | miss | keyed |
 | `KKR-20260911-33` | `CVE-2026-85706` | UNSOURCED | manual/fable-5.1/unattested | miss | keyless |
 | `KKR-20260911-40` | `CVE-2026-85706` | UNSOURCED | control/baserate | miss | keyed |
-| `KKR-20260911-60` | `CVE-2026-85706` | UNSOURCED | manual/opus-5/unattested | open | keyless |
-| `KKR-20260911-67` | `CVE-2026-85706` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20260910-62` | `CVE-2026-85102` | UNSOURCED | manual/opus-5/unattested | open | keyed |
-| `KKR-20260910-68` | `CVE-2026-85102` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260911-60` | `CVE-2026-85706` | UNSOURCED | manual/opus-5/unattested | hit | keyless |
+| `KKR-20260911-67` | `CVE-2026-85706` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20260910-62` | `CVE-2026-85102` | UNSOURCED | manual/opus-5/unattested | hit | keyed |
+| `KKR-20260910-68` | `CVE-2026-85102` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260912-28` | `CVE-2026-85102` | UNSOURCED | manual/fable-5.1/unattested | hit | keyed |
 | `KKR-20260912-35` | `CVE-2026-85102` | UNSOURCED | control/baserate | hit | keyed |
-| `KKR-20260910-62` | `CVE-2026-85103` | UNSOURCED | manual/opus-5/unattested | open | keyed |
-| `KKR-20260910-68` | `CVE-2026-85103` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260910-62` | `CVE-2026-85103` | UNSOURCED | manual/opus-5/unattested | hit | keyed |
+| `KKR-20260910-68` | `CVE-2026-85103` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260912-28` | `CVE-2026-85103` | UNSOURCED | manual/fable-5.1/unattested | hit | keyed |
 | `KKR-20260912-35` | `CVE-2026-85103` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20260913-29` | `CVE-2026-51990` | UNSOURCED | manual/fable-5.1/unattested | miss | keyed |
@@ -108,7 +108,7 @@ Identifiers appearing in machine-drafted synthesis prose are tested for format v
 | `KKR-20260915-21` | `CVE-2026-76461` | UNSOURCED | manual/fable-5/unattested | open | — |
 | `KKR-20260915-30` | `CVE-2026-76461` | UNSOURCED | control/baserate | open | — |
 | `KKR-20260916-01` | `CVE-2026-58704` | UNSOURCED | lmstudio/auto | hit | keyed |
-| `KKR-20260916-08` | `CVE-2026-58704` | UNSOURCED | lmstudio/realist | open | keyed |
+| `KKR-20260916-08` | `CVE-2026-58704` | UNSOURCED | lmstudio/realist | miss | keyed |
 | `KKR-20260918-03` | `CVE-2025-39964` | UNSOURCED | lmstudio/auto | open | keyed |
 | `KKR-20260918-10` | `CVE-2025-39964` | UNSOURCED | lmstudio/realist | hit | keyed |
 | `KKR-20260919-07` | `CVE-2025-39964` | UNSOURCED | lmstudio/auto | miss | keyed |
@@ -118,15 +118,15 @@ Identifiers appearing in machine-drafted synthesis prose are tested for format v
 | `KKR-20260923-09` | `CVE-2026-94127` | UNSOURCED | lmstudio/realist | hit | keyed |
 | `KKR-20260924-27` | `CVE-2026-48842` | UNSOURCED | manual/opus-5.5/unattested | miss | keyed |
 | `KKR-20260924-37` | `CVE-2026-48842` | UNSOURCED | control/baserate | miss | keyed |
-| `KKR-20260925-12` | `CVE-2026-48842` | UNSOURCED | manual/fable-5.1/unattested | open | keyed |
-| `KKR-20260925-21` | `CVE-2026-48842` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20260925-25` | `CVE-2026-48842` | UNSOURCED | manual/opus-5.5/unattested | open | keyed |
-| `KKR-20260925-33` | `CVE-2026-48842` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260925-12` | `CVE-2026-48842` | UNSOURCED | manual/fable-5.1/unattested | miss | keyed |
+| `KKR-20260925-21` | `CVE-2026-48842` | UNSOURCED | control/baserate | miss | keyed |
+| `KKR-20260925-25` | `CVE-2026-48842` | UNSOURCED | manual/opus-5.5/unattested | miss | keyed |
+| `KKR-20260925-33` | `CVE-2026-48842` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20260924-03` | `CVE-2026-87902` | UNSOURCED | lmstudio/realist | miss | keyed |
 | `KKR-20260924-26` | `CVE-2026-87902` | UNSOURCED | manual/opus-5.5/unattested | hit | keyed |
 | `KKR-20260924-36` | `CVE-2026-87902` | UNSOURCED | control/baserate | hit | keyed |
-| `KKR-20260923-13` | `CVE-2026-35273` | UNSOURCED | manual/fable-5.1/unattested | open | keyless |
-| `KKR-20260923-22` | `CVE-2026-35273` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20260923-13` | `CVE-2026-35273` | UNSOURCED | manual/fable-5.1/unattested | miss | keyless |
+| `KKR-20260923-22` | `CVE-2026-35273` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20260928-08` | `CVE-2026-88772` | UNSOURCED | lmstudio/realist | open | keyed |
 | `KKR-20260930-17` | `CVE-2026-88772` | UNSOURCED | manual/fable-5.1/unattested | open | — |
 | `KKR-20260930-25` | `CVE-2026-88772` | UNSOURCED | control/baserate | open | — |
@@ -145,60 +145,60 @@ Identifiers appearing in machine-drafted synthesis prose are tested for format v
 | `KKR-20261002-22` | `CVE-2026-63688` | UNSOURCED | control/baserate | open | — |
 | `KKR-20261002-23` | `CVE-2026-63688` | UNSOURCED | manual/opus-5.5/unattested | open | keyless |
 | `KKR-20261002-30` | `CVE-2026-63688` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261002-41` | `CVE-2026-63688` | UNSOURCED | manual/sonnet-5.5/unattested | open | keyless |
-| `KKR-20261002-49` | `CVE-2026-63688` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20261002-41` | `CVE-2026-63688` | UNSOURCED | manual/sonnet-5.5/unattested | miss | keyless |
+| `KKR-20261002-49` | `CVE-2026-63688` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20261003-33` | `CVE-2026-63688` | UNSOURCED | manual/opus-5.5/unattested | open | — |
 | `KKR-20261003-40` | `CVE-2026-63688` | UNSOURCED | control/baserate | open | — |
 | `KKR-20261005-59` | `CVE-2026-61500` | UNSOURCED | manual/opus-5.5/unattested | open | keyed |
 | `KKR-20261005-67` | `CVE-2026-61500` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261006-28` | `CVE-2026-61500` | UNSOURCED | manual/fable-5.1/unattested | open | keyless |
-| `KKR-20261006-36` | `CVE-2026-61500` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20261006-28` | `CVE-2026-61500` | UNSOURCED | manual/fable-5.1/unattested | miss | keyless |
+| `KKR-20261006-36` | `CVE-2026-61500` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20261006-62` | `CVE-2026-61500` | UNSOURCED | manual/opus-5.5/unattested | open | — |
 | `KKR-20261006-70` | `CVE-2026-61500` | UNSOURCED | control/baserate | open | — |
-| `KKR-20261006-29` | `CVE-2026-21589` | UNSOURCED | manual/fable-5.1/unattested | open | keyless |
-| `KKR-20261006-37` | `CVE-2026-21589` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20261006-29` | `CVE-2026-21589` | UNSOURCED | manual/fable-5.1/unattested | hit | keyless |
+| `KKR-20261006-37` | `CVE-2026-21589` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20261009-04` | `CVE-2016-3081` | UNSOURCED | lmstudio/auto | open | keyed |
 | `KKR-20261009-06` | `CVE-2016-3081` | UNSOURCED | lmstudio/realist | open | keyed |
-| `KKR-20261008-39` | `CVE-2026-102255` | UNSOURCED | manual/fable-5.1/unattested | open | keyless |
-| `KKR-20261008-49` | `CVE-2026-102255` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261009-27` | `CVE-2026-102255` | UNSOURCED | manual/fable-5.1/unattested | open | keyed |
-| `KKR-20261009-36` | `CVE-2026-102255` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261009-44` | `CVE-2026-102255` | UNSOURCED | manual/sonnet-5.5/unattested | open | keyed |
-| `KKR-20261009-52` | `CVE-2026-102255` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261012-32` | `CVE-2026-102255` | UNSOURCED | manual/fable-5.1/unattested | open | keyed |
-| `KKR-20261012-40` | `CVE-2026-102255` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20261008-39` | `CVE-2026-102255` | UNSOURCED | manual/fable-5.1/unattested | miss | keyless |
+| `KKR-20261008-49` | `CVE-2026-102255` | UNSOURCED | control/baserate | miss | keyed |
+| `KKR-20261009-27` | `CVE-2026-102255` | UNSOURCED | manual/fable-5.1/unattested | miss | keyed |
+| `KKR-20261009-36` | `CVE-2026-102255` | UNSOURCED | control/baserate | miss | keyed |
+| `KKR-20261009-44` | `CVE-2026-102255` | UNSOURCED | manual/sonnet-5.5/unattested | miss | keyed |
+| `KKR-20261009-52` | `CVE-2026-102255` | UNSOURCED | control/baserate | miss | keyed |
+| `KKR-20261012-32` | `CVE-2026-102255` | UNSOURCED | manual/fable-5.1/unattested | miss | keyed |
+| `KKR-20261012-40` | `CVE-2026-102255` | UNSOURCED | control/baserate | miss | keyed |
 | `KKR-20261013-06` | `CVE-2026-104935` | UNSOURCED | lmstudio/auto | open | keyed |
-| `KKR-20261014-03` | `CVE-2026-104935` | UNSOURCED | lmstudio/auto | open | keyed |
-| `KKR-20261021-28` | `CVE-2026-109618` | UNSOURCED | manual/opus-5.5/unattested | open | keyless |
-| `KKR-20261021-36` | `CVE-2026-109618` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261023-96` | `CVE-2026-109618` | UNSOURCED | manual/opus-5.5/unattested | open | keyed |
-| `KKR-20261023-102` | `CVE-2026-109618` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261023-112` | `CVE-2026-109618` | UNSOURCED | manual/sonnet-5.5/unattested | open | keyed |
-| `KKR-20261023-121` | `CVE-2026-109618` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261026-27` | `CVE-2026-109618` | UNSOURCED | manual/fable-5.1/unattested | open | keyed |
-| `KKR-20261026-37` | `CVE-2026-109618` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261026-48` | `CVE-2026-109618` | UNSOURCED | manual/opus-5.5/unattested | open | keyed |
-| `KKR-20261026-57` | `CVE-2026-109618` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20261014-03` | `CVE-2026-104935` | UNSOURCED | lmstudio/auto | miss | keyed |
+| `KKR-20261021-28` | `CVE-2026-109618` | UNSOURCED | manual/opus-5.5/unattested | hit | keyless |
+| `KKR-20261021-36` | `CVE-2026-109618` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20261023-96` | `CVE-2026-109618` | UNSOURCED | manual/opus-5.5/unattested | hit | keyed |
+| `KKR-20261023-102` | `CVE-2026-109618` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20261023-112` | `CVE-2026-109618` | UNSOURCED | manual/sonnet-5.5/unattested | hit | keyed |
+| `KKR-20261023-121` | `CVE-2026-109618` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20261026-27` | `CVE-2026-109618` | UNSOURCED | manual/fable-5.1/unattested | hit | keyed |
+| `KKR-20261026-37` | `CVE-2026-109618` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20261026-48` | `CVE-2026-109618` | UNSOURCED | manual/opus-5.5/unattested | hit | keyed |
+| `KKR-20261026-57` | `CVE-2026-109618` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20261027-21` | `CVE-2026-109618` | UNSOURCED | manual/fable-5.1/unattested | open | keyed |
 | `KKR-20261027-29` | `CVE-2026-109618` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261021-28` | `CVE-2026-109619` | UNSOURCED | manual/opus-5.5/unattested | open | keyless |
-| `KKR-20261021-36` | `CVE-2026-109619` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261023-96` | `CVE-2026-109619` | UNSOURCED | manual/opus-5.5/unattested | open | keyed |
-| `KKR-20261023-102` | `CVE-2026-109619` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261023-112` | `CVE-2026-109619` | UNSOURCED | manual/sonnet-5.5/unattested | open | keyed |
-| `KKR-20261023-121` | `CVE-2026-109619` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261026-27` | `CVE-2026-109619` | UNSOURCED | manual/fable-5.1/unattested | open | keyed |
-| `KKR-20261026-37` | `CVE-2026-109619` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261026-48` | `CVE-2026-109619` | UNSOURCED | manual/opus-5.5/unattested | open | keyed |
-| `KKR-20261026-57` | `CVE-2026-109619` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20261021-28` | `CVE-2026-109619` | UNSOURCED | manual/opus-5.5/unattested | hit | keyless |
+| `KKR-20261021-36` | `CVE-2026-109619` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20261023-96` | `CVE-2026-109619` | UNSOURCED | manual/opus-5.5/unattested | hit | keyed |
+| `KKR-20261023-102` | `CVE-2026-109619` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20261023-112` | `CVE-2026-109619` | UNSOURCED | manual/sonnet-5.5/unattested | hit | keyed |
+| `KKR-20261023-121` | `CVE-2026-109619` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20261026-27` | `CVE-2026-109619` | UNSOURCED | manual/fable-5.1/unattested | hit | keyed |
+| `KKR-20261026-37` | `CVE-2026-109619` | UNSOURCED | control/baserate | hit | keyed |
+| `KKR-20261026-48` | `CVE-2026-109619` | UNSOURCED | manual/opus-5.5/unattested | hit | keyed |
+| `KKR-20261026-57` | `CVE-2026-109619` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20261027-21` | `CVE-2026-109619` | UNSOURCED | manual/fable-5.1/unattested | open | keyed |
 | `KKR-20261027-29` | `CVE-2026-109619` | UNSOURCED | control/baserate | open | keyed |
-| `KKR-20261023-111` | `CVE-2026-114625` | UNSOURCED | manual/sonnet-5.5/unattested | open | keyed |
-| `KKR-20261023-120` | `CVE-2026-114625` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20261023-111` | `CVE-2026-114625` | UNSOURCED | manual/sonnet-5.5/unattested | hit | keyed |
+| `KKR-20261023-120` | `CVE-2026-114625` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20261024-06` | `CVE-2026-110447` | UNSOURCED | lmstudio/realist | open | keyed |
 | `KKR-20261024-08` | `CVE-2026-110447` | UNSOURCED | lmstudio/realist | open | keyed |
-| `KKR-20261012-33` | `CVE-2026-97229` | UNSOURCED | manual/fable-5.1/unattested | open | keyless |
-| `KKR-20261012-41` | `CVE-2026-97229` | UNSOURCED | control/baserate | open | keyed |
+| `KKR-20261012-33` | `CVE-2026-97229` | UNSOURCED | manual/fable-5.1/unattested | hit | keyless |
+| `KKR-20261012-41` | `CVE-2026-97229` | UNSOURCED | control/baserate | hit | keyed |
 | `KKR-20261031-07` | `CVE-2026-118527` | UNSOURCED | manual/opus-5.5/unattested | open | — |
 | `KKR-20261031-15` | `CVE-2026-118527` | UNSOURCED | control/trailing | open | — |
 | `KKR-20261031-07` | `CVE-2026-111357` | UNSOURCED | manual/opus-5.5/unattested | open | — |
@@ -505,4 +505,7 @@ Identifiers appearing in machine-drafted synthesis prose are tested for format v
 | battle_report_2026-11-26_1612.md | `CVE-2026-133323` | UNSOURCED |
 | battle_report_2026-11-26_1612.md | `CVE-2026-136716` | UNSOURCED |
 | battle_report_2026-11-27_1612.md | `CVE-2026-99362` | UNSOURCED |
+| battle_report_2026-11-28_1612.md | `CVE-2026-120705` | UNSOURCED |
+| battle_report_2026-11-28_1612.md | `CVE-2026-129243` | UNSOURCED |
+| battle_report_2026-11-28_1612.md | `CVE-2026-136716` | UNSOURCED |
 

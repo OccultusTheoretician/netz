@@ -1,6 +1,6 @@
 # CITATION INTEGRITY AUDIT
 
-Generated 2026-11-28T14:31:01Z · ledger `ledger.json` · 6003 rows in scope
+Generated 2026-11-29T14:32:23Z · ledger `ledger.json` · 6021 rows in scope
 
 Read-only. Sealed rows are never edited; a defect found after sealing is a printed finding, not a substitution.
 
@@ -12,13 +12,13 @@ Read-only. Sealed rows are never edited; a defect found after sealing is a print
 
 ## Result
 
-- rows audited: **6002**
+- rows audited: **6020**
 - scope limitation (no resolvable source report): **1**
-- defective: **935** (15.6% of audited)
+- defective: **940** (15.6% of audited)
 - rows whose citation number does not identify a unique item: **441** (max candidates behind one number: 8)
-  - UNSUPPORTED: 659
+  - UNSUPPORTED: 662
   - AMBIGUOUS_REF: 441
-  - DEADWEIGHT: 263
+  - DEADWEIGHT: 265
   - SHOTGUN: 56
   - NO_CITES: 24
   - THIN: 3
@@ -72,12 +72,12 @@ A keyless determination says the claim went beyond its declared priors. Where th
 | manual/fable-5.1/unattested | 535 | 91 | 17% |
 | lmstudio/realist | 249 | 82 | 33% |
 | manual/opus-5.5/unattested | 404 | 72 | 18% |
-| lmstudio/qwen36-abliterated | 291 | 51 | 18% |
+| lmstudio/qwen36-abliterated | 295 | 51 | 17% |
 | manual/opus-5/unattested | 326 | 46 | 14% |
+| lmstudio/qwen36 | 295 | 44 | 15% |
 | control/trailing | 227 | 43 | 19% |
-| lmstudio/qwen36 | 288 | 42 | 15% |
+| lmstudio/qwen36-realist | 278 | 35 | 13% |
 | manual/sonnet-5.5/unattested | 222 | 32 | 14% |
-| lmstudio/qwen36-realist | 271 | 32 | 12% |
 | manual/fable-5/unattested | 258 | 28 | 11% |
 | manual/sonnet-5/unattested | 342 | 19 | 6% |
 | manual/opus-5 | 74 | 12 | 16% |
