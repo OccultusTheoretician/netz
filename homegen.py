@@ -24,6 +24,8 @@ WHAT IT READS
                          forecaster table, the latest verdicts, the seal
     nav_manifest.json    through navgen.render_nav(), so the front page carries
     docs/health.json     the same header as every stamped page
+    docs/findings.html   the count of findings, the three latest and the
+                         page's own opening line (omitted if unreadable)
     docs/fonts/fonts.css and the three icon files, for the ?v= each link to
                          them carries (navgen.asset_version)
 
@@ -54,12 +56,23 @@ and their date sit in the first screen, each beside the mark the chart draws it
 with), set in Inter Tight; data stays IBM Plex Mono. The public-test line sits
 under the two buttons at every width, and on a touch screen a day's figures
 stay on screen after the tap.
+
+HOME-2026-12-10c (stage 7): the audit in front. The headline is the line that
+the operator's ("Audit the Future"), with the mechanism
+under it; the first-screen count is the audit's own (sealed,
+adjudicated with its hits and misses, open, void, forecasters and how many are
+baselines by rule, findings printed against the desk); the sentence on how
+prediction claims are usually told moves up as a statement of its own; the
+latest findings are listed on the page, read at build from docs/findings.html.
+Every sentence was already on the site; only labels are new. One load sequence,
+hover and focus transitions; all motion sits under prefers-reduced-motion.
 """
 
 import argparse
 import hashlib
 import html
 import json
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -182,6 +195,36 @@ def read_record():
     return {"rows": rows, "seal": seal, "as_of": str(data.get("as_of") or "")}
 
 
+FINDINGS = DOCS / "findings.html"
+_FSEC = re.compile(r'<section id="(f\d+)">\s*<div class="wrap">\s*<h2>(.*?)</h2>\s*'
+                   r'<div class="meta">(.*?)</div>', re.S)
+
+
+def _plain(x):
+    return html.unescape(re.sub(r"<[^>]+>", "", x)).strip()
+
+
+def read_findings():
+    """The findings register as the page prints it: how many, the three latest
+    (id, number, title, date), and the page's opening line. Fail-soft: None."""
+    try:
+        t = FINDINGS.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+        out = []
+        for fid, h2, meta in _FSEC.findall(t):
+            head = _plain(h2)
+            num_, _, title = head.partition(" \u2014 ")
+            d = re.search(r"DATED\s*<b>\s*(\d{4}-\d{2}-\d{2})", meta)
+            if not title or not d:
+                return None
+            out.append({"id": fid, "n": num_, "title": title, "date": d.group(1)})
+        dek = re.search(r'<p class="dek">(.*?)</p>', t, re.S)
+        if not out or not dek:
+            return None
+        return {"n": len(out), "latest": out[::-1][:3], "dek": _plain(dek.group(1))}
+    except Exception:
+        return None
+
+
 def compute(rec):
     R = rec["rows"]
     asof = rec["as_of"]
@@ -245,6 +288,8 @@ def compute(rec):
             "n": len(R), "n_days": n_days, "d0": d0, "D": D,
             "late": late, "soon": soon, "docket": docket,
             "top": top, "under": under, "n_forecasters": len(allf),
+            "n_baselines": sum(1 for a in allf if a["tag"].split("/")[0] == "control"),
+            "findings": read_findings(),
             "verdicts": res, "seal": rec["seal"]}
 
 
@@ -292,7 +337,7 @@ def chart(m):
 # the page
 # --------------------------------------------------------------------------
 CSS = r"""
-:root{color-scheme:dark;--ink:#fff;--mist:#c4c7cc;--slate:#8d929b;--rule:rgba(255,255,255,.14);--rule2:rgba(255,255,255,.24)}
+:root{color-scheme:dark;--ink:#fff;--mist:#c4c7cc;--slate:#8d929b;--rule:rgba(255,255,255,.14);--rule2:rgba(255,255,255,.24);--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#000;color:var(--ink);font:400 17px/1.55 'Inter Tight','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -313,17 +358,23 @@ ol,ul{list-style:none}
 .btn.solid:hover{background:#000;color:#fff}
 
 /* statement */
-.hero{padding:clamp(36px,4cqi,56px) 0 0}
+.hero{padding:clamp(32px,3.4cqi,48px) 0 0}
 .hsplit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0 clamp(32px,5cqi,80px);align-items:end}
 .name{font-size:17px;font-weight:500;line-height:1.3;color:#fff}
 .name sup{font-size:.62em;line-height:0}
-.lede{max-width:12em;margin-top:20px;font-size:clamp(34px,4.5cqi,64px);font-weight:600;line-height:1;letter-spacing:-.034em;text-wrap:balance}
+.lede{margin-top:20px;font-size:clamp(46px,6.5cqi,94px);font-weight:600;line-height:.98;letter-spacing:-.04em;text-wrap:balance}
+.dek{max-width:27em;margin-top:clamp(20px,2.2cqi,30px);font-size:clamp(18px,1.65cqi,22px);line-height:1.42;color:var(--mist);text-wrap:pretty}
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:clamp(28px,3.4cqi,44px)}
 /* the count: the five figures and their date, each beside the mark the chart draws it with */
 .count>p{padding-bottom:12px;font-size:14.5px;line-height:1.4;color:var(--mist);border-bottom:1px solid rgba(255,255,255,.34);text-wrap:balance}
-.count dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}
-.count dt{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mist)}
-.count dt svg{flex:none;width:14px;height:16px}
+.count dl>div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:54px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.count dt{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.3;color:var(--mist)}
+.count dt>svg,.count dt>i{margin-top:2px}
+.count dt svg,.count dt i{flex:none;width:14px;height:16px}
+.count dt span{display:block}
+.count dt small{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:13px;line-height:1.3;color:var(--slate)}
+.count dt small svg{width:10px;height:12px;opacity:.8}
+.count dt small svg + svg,.count dt small svg:nth-of-type(2){margin-left:8px}
 .count dd{font-size:clamp(26px,2.9cqi,40px);font-weight:500;line-height:1.05;letter-spacing:-.03em}
 .test{flex-basis:100%;font-size:14.5px;color:var(--slate)}
 
@@ -344,9 +395,13 @@ ol,ul{list-style:none}
 .readout b{margin-right:.7em;font-weight:500;color:#fff}
 .cap{max-width:46em;margin-top:10px;padding-top:16px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.55;color:var(--slate)}
 
+/* the statement */
+.band{padding:clamp(56px,8.5cqi,120px) 0 clamp(8px,1.5cqi,20px)}
+.claim{max-width:21em;font-size:clamp(25px,3.25cqi,46px);font-weight:500;line-height:1.14;letter-spacing:-.026em;text-wrap:balance}
+
 /* sections */
 .sec{padding:clamp(60px,9cqi,128px) 0;border-top:1px solid var(--rule)}
-.strip + .sec,.hero + .sec{border-top:0}
+.strip + .sec,.hero + .sec,.band + .sec{border-top:0}
 .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px 56px}
 .sec h2{font-size:clamp(28px,3.4cqi,44px);font-weight:600;line-height:1.04;letter-spacing:-.032em}
 .rail p{max-width:22em;margin-top:18px;font-size:16px;color:var(--mist)}
@@ -354,17 +409,20 @@ ol,ul{list-style:none}
 .more{margin-top:26px;font-size:15.5px}
 
 /* start here */
-.what{font-size:clamp(20px,2.1cqi,26px);line-height:1.36;font-weight:500;letter-spacing:-.012em;max-width:30em}
+.what{align-self:end;font-size:clamp(20px,2.1cqi,26px);line-height:1.36;font-weight:500;letter-spacing:-.012em;max-width:30em}
 .what + .what{margin-top:.8em;color:var(--mist)}
-.doors{margin-top:44px;border-top:1px solid var(--rule2)}
-.door{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);text-decoration:none}
-.door b{font-size:21px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
-.door span{font-size:16px;color:var(--mist)}
-.door:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px;margin-top:clamp(36px,4.4cqi,60px)}
+.door{display:block;padding:22px 0 8px;border-top:1px solid var(--rule2);text-decoration:none}
+.door b{display:block;font-size:21px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
+.door span{display:block;margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--mist)}
+.door:hover{border-top-color:#fff}
+.door:hover span{color:#fff}
 
 /* method */
 .rules{counter-reset:r;border-top:1px solid var(--rule2)}
-.rules li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
+.rules li{counter-increment:r;display:grid;grid-template-columns:2.4em minmax(0,5fr) minmax(0,7fr);gap:4px 0;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
+.rules li::before{content:counter(r);font:400 13.5px/1 'IBM Plex Mono',ui-monospace,monospace;color:var(--slate)}
+.rules h3{padding-right:32px}
 .rules h3{font-size:21px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
 .rules p{font-size:16px;color:var(--mist)}
 
@@ -392,6 +450,15 @@ td{padding:22px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
 .chip.hit{background:#fff;color:#000}
 .verd p{margin-top:14px;font-size:15.5px;line-height:1.5;color:var(--mist)}
 .verd .mono{display:block;margin-top:10px;font-size:12.5px;color:var(--slate)}
+
+/* findings */
+.fd{border-top:1px solid var(--rule2)}
+.fd a{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.fd .fn{font-size:14.5px;color:var(--slate)}
+.fd b{font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.32;text-wrap:pretty}
+.fd time{font-size:14.5px;color:var(--slate);white-space:nowrap}
+.fd a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.fc tbody tr:hover td{background:rgba(255,255,255,.04)}
 
 /* check */
 .seal{padding:26px 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule)}
@@ -433,7 +500,9 @@ pre{margin-top:12px;padding:16px 18px;border:1px solid var(--rule2);white-space:
 .rail p{max-width:34em}
 .plot svg{aspect-ratio:auto;height:clamp(210px,62cqi,330px)}
 .hsplit{grid-template-columns:minmax(0,1fr)}
-.lede{max-width:17em}
+.lede{font-size:clamp(40px,12.4cqi,84px)}
+.doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+.what{align-self:auto}
 .count{margin-top:36px}
 .months .m0{display:none}
 .verd{grid-template-columns:minmax(0,1fr)}
@@ -441,7 +510,11 @@ pre{margin-top:12px;padding:16px 18px;border:1px solid var(--rule2);white-space:
 .map{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @container (max-width:620px){
-.door,.rules li,.part li{grid-template-columns:minmax(0,1fr)}
+.rules li,.part li{grid-template-columns:minmax(0,1fr)}
+.rules li::before{margin-bottom:6px}
+.doors{grid-template-columns:minmax(0,1fr)}
+.fd a{grid-template-columns:minmax(0,1fr) auto}
+.fd b{grid-column:1/-1;grid-row:2}
 .btn{flex:1 1 auto}
 .dk thead{display:none}
 .dk tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:20px 0;border-bottom:1px solid var(--rule)}
@@ -460,6 +533,19 @@ pre{margin-top:12px;padding:16px 18px;border:1px solid var(--rule2);white-space:
 .fc td.b{grid-column:3;grid-row:1/3;align-self:center}
 .fc th.r,.fc td.r,.fc th.b,.fc td.b{width:auto}
 .fc .tag{white-space:normal;overflow-wrap:anywhere}
+}
+a,.btn,.door,.door span,.fd b,.tl,td{transition:color .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease),text-decoration-color .16s var(--ease)}
+@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.sec,.band{scroll-margin-top:12px}
+.hero .name,.hero .lede,.hero .dek,.hero .acts,.count{animation:rise .6s var(--ease) both}
+.hero .lede{animation-delay:.05s}
+.hero .dek{animation-delay:.11s}
+.hero .acts{animation-delay:.17s}
+.count{animation-delay:.2s}
+.plot svg{animation:wipe 1.15s var(--ease) .28s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(-60% 102% -60% -2%)}to{clip-path:inset(-60% -2% -60% -2%)}}
 }
 @media print{.btn,.cursor,#seal-btn{display:none}body{background:#fff;color:#000}}
 """
@@ -559,11 +645,39 @@ def render(m, nav_html, adopted):
         for k, (i, name) in enumerate(ch["months"]))
     day_data = json.dumps({"first": m["first"], "days": m["D"]}, separators=(",", ":"))
 
+    fd = m["findings"]
+    small_hm = (f'<small>{key_mark("hit")}{num(c["hit"])} hit{key_mark("miss")}{num(c["miss"])} miss</small>')
+    crow = [
+        (key_mark("sealed"), "Forecasts sealed", "", m["n"]),
+        ("<i></i>", "Adjudicated", small_hm, c["hit"] + c["miss"]),
+        (key_mark("open"), "Still open", "", c["open"]),
+        (key_mark("void"), "Voided", "", c["void"]),
+        ("<i></i>", "Forecasters on record",
+         f'<small>{num(m["n_baselines"])} {"control arm" if m["n_baselines"] == 1 else "control arms"}</small>'
+         if m["n_baselines"] else "", m["n_forecasters"]),
+    ]
+    if fd:
+        crow.append(("<i></i>", "Findings issued", "<small>against the desk itself</small>", fd["n"]))
     count = "".join(
-        f'<div><dt>{key_mark(k)}{lab}</dt><dd class="num">{num(v)}</dd></div>'
-        for k, lab, v in (("sealed", "Sealed", m["n"]), ("hit", "Hits", c["hit"]),
-                          ("miss", "Misses", c["miss"]), ("open", "Open", c["open"]),
-                          ("void", "Void", c["void"])))
+        f'<div><dt>{mk}<span>{lab}{sm}</span></dt><dd class="num">{num(v)}</dd></div>'
+        for mk, lab, sm, v in crow)
+
+    fd_sec = ""
+    if fd:
+        items = "".join(
+            f'<li><a href="findings.html#{esc(x["id"])}"><span class="fn">{esc(x["n"])}</span>'
+            f'<b>{esc(x["title"])}</b><time datetime="{esc(x["date"])}">{dmy(x["date"])}</time></a></li>'
+            for x in fd["latest"])
+        fd_sec = f"""<section class="sec" id="findings">
+<div class="wrap grid">
+<div class="rail"><h2>The findings</h2>
+<p>{esc(fd["dek"])}</p>
+<a class="tl" href="findings.html">All {num(fd["n"])} findings</a></div>
+<ol class="fd">{items}</ol>
+</div>
+</section>
+
+"""
 
     dk = "".join(
         f'<tr><td class="due num">{dm(r["dl"])}</td>'
@@ -606,7 +720,7 @@ def render(m, nav_html, adopted):
 
     crow_big = navgen.CROW.replace(' class="ng-crow"', "")
     head = f"""<!doctype html>
-<!-- HOME-2026-12-10b. This page is a build product: homegen.py writes it at every publish from docs/ledger.json, the same file whose seal it prints. No figure on it waits for a script. Layout and the lines new to the page were drafted by the desk's assistant (claude-fable-5-2) under the operator's direction on 2026-12-10; {adopted} -->
+<!-- HOME-2026-12-10c. This page is a build product: homegen.py writes it at every publish from docs/ledger.json, the same file whose seal it prints. No figure on it waits for a script. Layout and the lines new to the page were drafted by the desk's assistant (claude-fable-5-2) under the operator's direction on 2026-12-10; {adopted} -->
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -636,7 +750,8 @@ def render(m, nav_html, adopted):
 <div class="wrap hsplit">
 <div>
 <h1 class="name">Retro-Prescient Audit<sup>&trade;</sup></h1>
-<p class="lede">Forecasts sealed before their outcomes, adjudicated blind, and scored on a record that keeps its own misses.</p>
+<p class="lede">Audit the Future</p>
+<p class="dek">Forecasts sealed before their outcomes, adjudicated blind, and scored on a record that keeps its own misses.</p>
 <div class="acts"><a class="btn solid" href="ledger.html">Read the record</a><a class="btn" href="verify.html">Run the check</a><span class="test">Under public test, not a validated instrument.</span></div>
 </div>
 <aside class="count" aria-label="The record, counted">
@@ -663,11 +778,18 @@ def render(m, nav_html, adopted):
 </figure>
 </section>
 
+<section class="band" id="why">
+<div class="wrap">
+<p class="claim">Most prediction claims are told after the fact, from memory, by the person who benefits from the telling. The audit removes every one of those outs.</p>
+</div>
+</section>
+
 <section class="sec" id="start">
-<div class="wrap grid">
+<div class="wrap">
+<div class="grid">
 <div class="rail"><h2>Start here</h2></div>
-<div>
 <p class="what">A method for telling foresight from arithmetic. The name of the method is Retro-Prescient Audit. The desk is where it is run in public, on its own forecasts.</p>
+</div>
 <div class="doors">
 <a class="door" href="ledger.html"><b>Read the record</b><span>Every forecast the desk has sealed, open and resolved, hits and misses alike.</span></a>
 <a class="door" href="verify.html"><b>Run the check</b><span>Two reference verifiers return a verdict on the whole record from the public files. No account, no trust in the publisher.</span></a>
@@ -675,13 +797,11 @@ def render(m, nav_html, adopted):
 <a class="door" href="about.html"><b>About the desk</b><span>What the desk is, what it is not, and how to check its record without trusting whoever keeps it.</span></a>
 </div>
 </div>
-</div>
 </section>
 
 <section class="sec" id="method">
 <div class="wrap grid">
 <div class="rail"><h2>The method</h2>
-<p>Most prediction claims are told after the fact, from memory, by the person who benefits from the telling. The audit removes every one of those outs.</p>
 <a class="tl" href="https://github.com/OccultusTheoretician/netz/blob/main/RETRO_PRESCIENT_AUDIT.md">The sealed definition</a></div>
 <ol class="rules">
 <li><h3>Sealed before the outcome.</h3><p>Every projection is hashed into a commitment the day it is issued.</p></li>
@@ -690,21 +810,6 @@ def render(m, nav_html, adopted):
 <li><h3>The record keeps its misses.</h3><p>Hits and misses publish together, permanently.</p></li>
 <li><h3>Under thirty resolutions, the score is noise.</h3><p>The ledger says so on its own face until the record is deep enough to mean something.</p></li>
 </ol>
-</div>
-</section>
-
-<section class="sec" id="docket">
-<div class="wrap grid">
-<div class="rail"><h2>The docket</h2>
-<p>{num(c['open'])} open. {num(m['soon'])} come due in the next fourteen days. {num(m['late'])} are past deadline and await a verdict.</p></div>
-<div>
-<table class="dk">
-<caption class="note" style="caption-side:bottom;text-align:left">Next to come due: the nearest deadline in each subject area.</caption>
-<thead><tr><th scope="col">Due</th><th scope="col">Forecast</th><th scope="col" class="r">Stated</th></tr></thead>
-<tbody>{dk}</tbody>
-</table>
-<p class="more"><a class="tl" href="kkr.html">The full docket</a></p>
-</div>
 </div>
 </section>
 
@@ -722,6 +827,21 @@ def render(m, nav_html, adopted):
 <h3 class="sub">Latest verdicts</h3>
 <ul class="verd">{verd}</ul>
 <p class="more"><a class="tl" href="ledger.html">Every verdict, permanently</a></p>
+</div>
+</div>
+</section>
+
+{fd_sec}<section class="sec" id="docket">
+<div class="wrap grid">
+<div class="rail"><h2>The docket</h2>
+<p>{num(c['open'])} open. {num(m['soon'])} come due in the next fourteen days. {num(m['late'])} are past deadline and await a verdict.</p></div>
+<div>
+<table class="dk">
+<caption class="note" style="caption-side:bottom;text-align:left">Next to come due: the nearest deadline in each subject area.</caption>
+<thead><tr><th scope="col">Due</th><th scope="col">Forecast</th><th scope="col" class="r">Stated</th></tr></thead>
+<tbody>{dk}</tbody>
+</table>
+<p class="more"><a class="tl" href="kkr.html">The full docket</a></p>
 </div>
 </div>
 </section>

@@ -40,7 +40,7 @@ docs/ledger.html == forecasts/ledger.html. Whatever this tool does to a
 mirrored docs page it does identically to its forecasts twin, so the mirror
 invariant holds by construction.
 
-Idempotent: its own output carries data-navgen="5" and is matched and replaced
+Idempotent: its own output carries data-navgen="6" and is matched and replaced
 whole on re-run (an older stamp is matched by the same pattern). Zero external
 assets; the wordmark and the working-name tags carry translate="no".
 
@@ -291,6 +291,24 @@ STYLE = (
     + _N + ' .ng-word{font-size:13.5px;letter-spacing:.16em}}'
     '@media print{' + _N + ' .ng-toc,' + _N + ' .ng-cta,' + _N + ' .ng-all,'
     + _N + ' .ng-util{display:none}}'
+    # SMOOTH-2026-12-10: hover and focus changes ease instead of snapping; the
+    # All-pages panel fades; a move from one page of the site to another
+    # cross-fades with the header held still (cross-document view transitions,
+    # where the browser has them). Opacity only on the panel: a transform there
+    # would re-anchor the absolutely placed map. All of it sits under the
+    # reader's motion preference, and a browser without a feature skips it.
+    + _N + ' a,' + _N + ' summary{transition:color .16s cubic-bezier(.2,.7,.2,1),'
+    'background-color .16s cubic-bezier(.2,.7,.2,1),border-color .16s cubic-bezier(.2,.7,.2,1),'
+    'text-decoration-color .16s cubic-bezier(.2,.7,.2,1)}'
+    '@media (prefers-reduced-motion:no-preference){'
+    '@view-transition{navigation:auto}'
+    + _N + '{view-transition-name:desknav}'
+    '::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}'
+    + _N + ' .ng-all::details-content{opacity:0;transition:opacity .22s cubic-bezier(.2,.7,.2,1),'
+    'content-visibility .22s allow-discrete}'
+    + _N + ' .ng-all[open]::details-content{opacity:1}'
+    'html{scroll-behavior:smooth}'
+    '}'
     '</style>')
 
 
@@ -356,7 +374,7 @@ def render_nav(manifest, active):
     parts = [STYLE,
              # GRID-2026-11-11: a page the manifest lists under as_built keeps its
              # own layout; brand.css reads the mark.
-             '<nav class="desknav-unified" data-navgen="5"'
+             '<nav class="desknav-unified" data-navgen="6"'
              + (' data-grid="off"' if active in set(manifest.get("as_built", [])) else '')
              + ' aria-label="site">',
              '<div class="ng-in">' + render_fresh(health)   # FRESHLINE-2026-09-02
