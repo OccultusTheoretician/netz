@@ -32,6 +32,20 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 STORE = HERE / "identity_guard.json"
 TOKEN = re.compile(r"[A-Za-z][A-Za-z'\-]{2,}")
+# GUARDCOMPOUND-1128: a token carrying an apostrophe or a hyphen is also read as its parts
+# (three letters or more), so a configured term inside a possessive or a compound is a hit.
+PART = re.compile(r"[^'\-]+")
+
+
+def _units(toks):
+    """GUARDCOMPOUND-1128: the tokens with each compound read as its parts."""
+    out = []
+    for t in toks:
+        parts = [m.group(0) for m in PART.finditer(t) if len(m.group(0)) >= 3] if ("'" in t or "-" in t) else []
+        out.extend(parts if parts else [t])
+    return out
+
+
 TEXT_EXT = {".md", ".txt", ".html", ".css", ".js", ".py", ".json", ".yml", ".yaml",
             ".bat", ".ps1", ".svg", ".csv", ".xml", ".ini", ".cfg", ""}
 SKIP_DIR = {".git", "__pycache__", "node_modules"}
@@ -146,10 +160,11 @@ def scan(staged=False):
             continue
         for i, line in enumerate(lines, 1):
             toks = [t.lower() for t in TOKEN.findall(line)]
-            if any(h(t) in terms for t in toks):
+            units = _units(toks)  # GUARDCOMPOUND-1128
+            if any(h(t) in terms for t in toks) or any(h(t) in terms for t in units):
                 hits.append((p, i)); continue
-            for a, b in zip(toks, toks[1:]):
-                if h(f"{a} {b}") in bigs:
+            for seq in (toks, units):
+                if any(h(f"{a} {b}") in bigs for a, b in zip(seq, seq[1:])):
                     hits.append((p, i)); break
     return hits
 

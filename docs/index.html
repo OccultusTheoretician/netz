@@ -1,573 +1,379 @@
 <!doctype html>
-<!-- TITLES-2026-11-11. Page titles follow the menu's plain names with the working name as a tag; the second masthead and the portion marks leave the record faces; rulings of the operator, 2026-11-10; the wording adopted by the operator on 2026-11-11. -->
-<!-- ABOUT-2026-11-11. The contents line and the footer list gain the About page; adopted by the operator on 2026-11-10. -->
-<!-- NAMES-2026-11-11. The page names in the footer list follow nav_manifest.json (plain name, working name as a tag); adopted by the operator on 2026-11-10. -->
-<!-- HOME-2026-11-10. Layout and the lines new to this page were drafted by the desk's assistant under the operator's direction on 2026-11-10; read and adopted by the operator on 2026-11-10. The figures in this markup are a dated snapshot; the block at the foot of the page replaces them in the reader's browser from ledger_index.json and recomputes the seal from ledger.json. -->
+<!-- HOME-2026-12-10. This page is a build product: homegen.py writes it at every publish from docs/ledger.json, the same file whose seal it prints. No figure on it waits for a script. Layout and the lines new to the page were drafted by the desk's assistant (claude-fable-5-2) under the operator's direction on 2026-12-10; read and adopted by the operator on 2026-12-10. -->
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Retro-Prescient Audit — NebelKrähe</title>
+<title>Retro-Prescient Audit &mdash; NebelKr&auml;he</title>
 <meta name="description" content="Forecasts sealed before their outcomes, adjudicated blind, scored on a record that keeps its own misses.">
-<link rel="icon" type="image/svg+xml" href="crow_mark.svg">
-<link rel="alternate icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://retroprescientaudit.com/">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Retro-Prescient Audit">
-<meta property="og:title" content="Retro-Prescient Audit — NebelKrähe">
+<meta property="og:title" content="Retro-Prescient Audit &mdash; NebelKr&auml;he">
 <meta property="og:description" content="Forecasts sealed before their outcomes, adjudicated blind, scored on a record that keeps its own misses.">
 <meta property="og:url" content="https://retroprescientaudit.com/">
 <meta property="og:image" content="https://retroprescientaudit.com/og_nebelkraehe.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Retro-Prescient Audit","alternateName":"NebelKrähe","url":"https://retroprescientaudit.com/","description":"Forecasts sealed before their outcomes, adjudicated blind, scored on a record that keeps its own misses."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Retro-Prescient Audit","alternateName":"NebelKr\u00e4he","url":"https://retroprescientaudit.com/","description":"Forecasts sealed before their outcomes, adjudicated blind, scored on a record that keeps its own misses."}</script>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-body{margin:0;background:#000}
-a{color:#fff}a:hover{color:#fff}
-a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.wrap{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:clamp(20px,5cqi,72px);padding-right:clamp(20px,5cqi,72px);box-sizing:border-box}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:1px solid #fff;color:#fff;background:transparent;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;line-height:1;box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff;--mist:#c4c7cc;--slate:#8d929b;--rule:rgba(255,255,255,.14);--rule2:rgba(255,255,255,.24)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#000;color:var(--ink);font:400 17px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3,p,ol,ul,dl,dd,figure,table,pre{margin:0;padding:0}
+ol,ul{list-style:none}
+.page{container-type:inline-size}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,5cqi,72px)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+.num{font-variant-numeric:tabular-nums}
+.quiet{color:var(--slate)}
+.tl{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1px;text-underline-offset:5px}
+.tl:hover{text-decoration-color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid #fff;background:transparent;color:#fff;font:500 16px/1 'IBM Plex Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:#fff;color:#000}
-.btn-solid{background:#fff;color:#000}
-.btn-solid:hover{background:#000;color:#fff}
-.toc{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#fff;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
-.toc:hover{text-decoration:underline;text-underline-offset:6px}
-.tn{font-family:'IBM Plex Mono',monospace;font-size:11.5px;font-weight:400;color:#8d929b}
-code{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
-.arrow{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:6px}
-.arrow:hover{text-decoration-color:#fff}
-.flink{display:flex;align-items:baseline;gap:10px;padding:11px 0;min-height:44px;color:#c4c7cc;text-decoration:none;font-size:14.5px;line-height:1.3}.ftag{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#8d929b}
-.flink:hover{color:#fff}
-.np-crow{display:block;flex:0 0 auto;width:clamp(190px,18cqi,270px);height:auto}
-.np-word{font-family:'Cinzel',serif;font-weight:500;font-size:clamp(38px,6.9cqi,104px);letter-spacing:.06em;line-height:.82;white-space:nowrap}
-.sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:36px 56px;padding-top:clamp(56px,8cqi,112px);padding-bottom:clamp(56px,8cqi,112px);border-top:1px solid rgba(255,255,255,.14)}
-.drow{display:grid;grid-template-columns:104px minmax(0,1fr) 128px;grid-template-areas:"due stmt prob";gap:10px 32px;align-items:start;padding:24px 0;border-top:1px solid rgba(255,255,255,.14)}
-.dd{grid-area:due}
-.ds{grid-area:stmt}
-.dp{grid-area:prob;text-align:right}
-.mrow{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.25fr);gap:6px 32px;align-items:baseline;padding:22px 0;border-top:1px solid rgba(255,255,255,.14)}
-.prow{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:8px 32px;align-items:baseline;padding:24px 0;border-top:1px solid rgba(255,255,255,.14)}
-.two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 56px}
-.ftab{font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.3}
-.fhead{color:#8d929b;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
-.frow{display:grid;grid-template-columns:minmax(160px,1fr) 88px 64px 72px 110px;gap:0 12px;align-items:center}
-.frow span{overflow-wrap:anywhere}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px}
-.chart-wide{display:block;width:100%;height:auto}
-.chart-narrow{display:none;width:100%;height:auto}
-@container (max-width: 880px){
-.sec{grid-template-columns:minmax(0,1fr);gap:28px}
-.drow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"due prob" "stmt stmt";align-items:end}
-.mrow{grid-template-columns:40px minmax(0,1fr)}
-.mx{grid-column:2}
-.prow{grid-template-columns:minmax(0,1fr)}
-.two-col{grid-template-columns:minmax(0,1fr)}
-.ftab{font-size:12px}
-.fhead{font-size:11px}
-.frow{grid-template-columns:minmax(0,1fr) 62px 30px 34px 58px;gap:0 8px}
-.chart-wide{display:none}
-.chart-narrow{display:block}
+.btn.solid{background:#fff;color:#000}
+.btn.solid:hover{background:#000;color:#fff}
+
+/* statement */
+.hero{padding:clamp(48px,8cqi,116px) 0 0}
+.name{font-size:16px;font-weight:500;line-height:1.3;color:var(--mist)}
+.name sup{font-size:.62em;line-height:0}
+.lede{max-width:17.5em;margin-top:22px;font-size:clamp(33px,5.5cqi,74px);font-weight:400;line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:clamp(30px,4cqi,48px)}
+.test{margin-left:12px;font-size:14.5px;color:var(--slate)}
+
+/* the record, drawn */
+.strip{margin-top:clamp(44px,7cqi,92px)}
+.plot{position:relative;width:100%;max-width:2400px;margin:0 auto;touch-action:pan-y}
+.plot svg{display:block;width:100%;height:auto;aspect-ratio:var(--ratio);overflow:visible}
+.plot path{fill:none}
+.k-hit,.k-miss{stroke:#fff}
+.k-open{stroke:rgba(255,255,255,.3)}
+.k-void{stroke:rgba(255,255,255,.55)}
+.tick{stroke-dasharray:1.4 1}
+.k-line{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke}
+.cursor{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.7);pointer-events:none;display:none}
+.months{position:relative;height:30px;max-width:2400px;margin:0 auto;overflow:hidden;border-top:1px solid var(--rule)}
+.months span{position:absolute;top:8px;padding-left:8px;border-left:1px solid var(--rule2);font-size:12.5px;line-height:1.1;color:var(--slate)}
+.readout{min-height:24px;margin-top:14px;font-size:14.5px;color:var(--mist)}
+.readout b{margin-right:.7em;font-weight:500;color:#fff}
+.key{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;margin-top:6px;border-top:1px solid var(--rule2)}
+.key div{padding:18px 0 4px}
+.key dt{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mist)}
+.key dt svg{flex:none;width:14px;height:16px}
+.key dd{margin-top:4px;font-size:clamp(26px,3.6cqi,46px);font-weight:300;line-height:1.1;letter-spacing:-.02em}
+.asof{display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;align-items:baseline;margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
+.asof p:first-child{font-size:14.5px;color:#fff}
+.cap{max-width:46em;font-size:14.5px;line-height:1.55;color:var(--slate)}
+
+/* sections */
+.sec{padding:clamp(60px,9cqi,128px) 0;border-top:1px solid var(--rule)}
+.strip + .sec,.hero + .sec{border-top:0}
+.grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px 56px}
+.sec h2{font-size:clamp(27px,3.3cqi,42px);font-weight:400;line-height:1.08;letter-spacing:-.018em}
+.rail p{max-width:22em;margin-top:18px;font-size:16px;color:var(--mist)}
+.rail .tl{display:inline-block;margin-top:20px;font-size:15.5px}
+.more{margin-top:26px;font-size:15.5px}
+
+/* start here */
+.what{font-size:clamp(20px,2.1cqi,25px);line-height:1.4;font-weight:400;max-width:30em}
+.what + .what{margin-top:.8em;color:var(--mist)}
+.doors{margin-top:44px;border-top:1px solid var(--rule2)}
+.door{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.door b{font-size:21px;font-weight:500;line-height:1.25}
+.door span{font-size:16px;color:var(--mist)}
+.door:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+
+/* method */
+.rules{counter-reset:r;border-top:1px solid var(--rule2)}
+.rules li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
+.rules h3{font-size:21px;font-weight:500;line-height:1.25}
+.rules p{font-size:16px;color:var(--mist)}
+
+/* tables */
+table{width:100%;border-collapse:collapse}
+th{padding:0 0 12px;text-align:left;font-size:13.5px;font-weight:400;color:var(--slate);border-bottom:1px solid var(--rule2)}
+td{padding:22px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
+.r{text-align:right}
+.due{width:104px;font-size:16px;white-space:nowrap}
+.stm p{max-width:40em;font-size:17px;line-height:1.5}
+.stm>span{display:block;margin-top:8px;font-size:13px;color:var(--slate)}
+.prob{width:120px;font-size:30px;font-weight:300;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.prob small{font-size:.5em;font-weight:400;color:var(--slate);margin-left:2px}
+.fc td{padding:15px 0;vertical-align:baseline;font-size:15px}
+.fc td:first-child{padding-right:16px}
+.fc .tag{font-size:14px;white-space:nowrap}
+.fc .kind{color:var(--slate);white-space:nowrap;padding-right:12px}
+.fc th.r,.fc td.r{width:78px}
+.fc th.b,.fc td.b{width:104px}
+.note{margin-top:16px;font-size:14.5px;color:var(--slate)}
+.sub{margin:56px 0 18px;font-size:21px;font-weight:500}
+.verd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--rule2)}
+.verd li{padding:20px 0 0}
+.chip{display:inline-block;padding:4px 10px;border:1px solid #fff;font-size:13.5px;font-weight:500;line-height:1.2}
+.chip.hit{background:#fff;color:#000}
+.verd p{margin-top:14px;font-size:15.5px;line-height:1.5;color:var(--mist)}
+.verd .mono{display:block;margin-top:10px;font-size:12.5px;color:var(--slate)}
+
+/* check */
+.seal{padding:26px 0;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule)}
+.seal h3,.cmd h3,.part h3{font-size:14.5px;font-weight:400;color:var(--slate)}
+.hash{margin-top:14px;font-size:clamp(15px,1.75cqi,21px);line-height:1.6;word-spacing:.25em;overflow-wrap:anywhere}
+.seal .quiet{margin-top:10px;font-size:14.5px}
+.seal .btn{margin-top:22px;min-height:46px;padding:0 22px;font-size:15px}
+#seal-out{min-height:22px;margin-top:14px;font-size:14.5px;color:var(--mist);overflow-wrap:anywhere}
+.cmd{padding-top:26px}
+pre{margin-top:12px;padding:16px 18px;border:1px solid var(--rule2);white-space:pre-wrap;overflow-wrap:break-word;font:400 13.5px/1.65 'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;color:#fff}
+
+/* take part */
+.part{border-top:1px solid var(--rule2)}
+.part li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
+.part h3{font-size:21px;font-weight:500;line-height:1.25;color:#fff}
+.part p{font-size:16px;color:var(--mist)}
+.part .tl{display:inline-block;margin-top:12px;font-size:15.5px;overflow-wrap:anywhere}
+
+/* foot */
+.foot{padding:clamp(56px,8cqi,104px) 0 44px;border-top:1px solid var(--rule)}
+.crest{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px 56px;padding-bottom:clamp(44px,6cqi,76px)}
+.crest svg{display:block;flex:none;width:clamp(168px,24cqi,330px);height:auto}
+.motto{font:500 clamp(15px,1.7cqi,21px)/1.35 'Cinzel',serif;letter-spacing:.16em}
+.crest p + p{margin-top:8px;font-size:15px;color:var(--slate)}
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 32px;padding:34px 0;border-top:1px solid var(--rule2)}
+.map h3{font-size:14.5px;font-weight:400;color:var(--slate)}
+.map li{margin-top:12px}
+.map a{font-size:15.5px;color:#fff;text-decoration:none}
+.map a:hover{text-decoration:underline;text-underline-offset:5px}
+.fine{padding-top:26px;border-top:1px solid var(--rule);font-size:14px;line-height:1.6;color:var(--slate)}
+.fine p{max-width:60em}
+.fine p + p{margin-top:10px}
+
+@container (max-width:1319px){
+.tick{stroke-dasharray:none}
 }
-@container (max-width: 520px){
-.np-crow{width:74cqi}
-.np-word{font-size:10.6cqi}
+@container (max-width:880px){
+.grid{grid-template-columns:minmax(0,1fr);gap:28px}
+.rail p{max-width:34em}
+.plot svg{aspect-ratio:auto;height:clamp(210px,62cqi,330px)}
+.key{grid-template-columns:repeat(3,minmax(0,1fr))}
+.months .m0{display:none}
+.verd{grid-template-columns:minmax(0,1fr)}
+.verd li{padding:22px 0;border-bottom:1px solid var(--rule)}
+.map{grid-template-columns:repeat(2,minmax(0,1fr))}
+.test{margin-left:0;flex-basis:100%}
 }
+@container (max-width:620px){
+.door,.rules li,.part li{grid-template-columns:minmax(0,1fr)}
+.key{grid-template-columns:repeat(2,minmax(0,1fr))}
+.key div:first-child{grid-column:1/-1}
+.btn{flex:1 1 auto}
+.dk thead{display:none}
+.dk tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:20px 0;border-bottom:1px solid var(--rule)}
+.dk td{padding:0;border:0}
+.dk .due{width:auto;align-self:end;color:var(--mist)}
+.dk .prob{width:auto;grid-column:2;grid-row:1;font-size:26px}
+.dk .stm{grid-column:1/-1;padding-top:12px}
+.fc tr{display:grid;grid-template-columns:minmax(0,1fr) 84px 98px;border-bottom:1px solid var(--rule)}
+.fc thead tr{border-bottom-color:var(--rule2)}
+.fc th,.fc td{border:0;width:auto}
+.fc th:nth-child(2),.fc th:nth-child(4),.fc th:nth-child(5),.fc td:nth-child(4),.fc td:nth-child(5){display:none}
+.fc td{padding:0}
+.fc td:first-child{grid-column:1;grid-row:1;padding:14px 12px 0 0}
+.fc td.kind{grid-column:1;grid-row:2;padding:2px 12px 14px 0;font-size:14px}
+.fc td:nth-child(3){grid-column:2;grid-row:1/3;align-self:center}
+.fc td.b{grid-column:3;grid-row:1/3;align-self:center}
+.fc th.r,.fc td.r,.fc th.b,.fc td.b{width:auto}
+.fc .tag{white-space:normal;overflow-wrap:anywhere}
+}
+@media print{.btn,.cursor,#seal-btn{display:none}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
-<div style="container-type: inline-size; background: #000; color: #fff; font-family: 'IBM Plex Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow: hidden">
-
-<header>
-<div class="wrap" style="padding-top: clamp(24px, 3.4cqi, 48px)">
-<a href="index.html" aria-label="NebelKrähe, home" style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(16px, 2.6cqi, 40px); padding-bottom: clamp(16px, 1.9cqi, 28px); text-decoration: none; color: #fff">
-<svg class="np-crow" viewBox="0 0 729 300" aria-hidden="true">
-<path d="M149 4 L258 29 L264 116 L268 125 L475 85 L602 149 L557 168 L609 189 L553 211 L582 234 L570 237 L725 296 L573 296 L456 257 L421 263 L271 219 L268 125 L234 138 L249 169 L202 163 L204 200 L164 159 L170 113 L186 109 L165 92 L4 53 Z" fill="#fff"></path>
-<path d="M269 132 L392 162 L326 188 L388 216 L336 227 L272 226 Z" fill="#000"></path>
-<path d="M271 219 L268 125 L234 138 L249 169 L202 163 L204 200 L164 159 L170 113" fill="none" stroke="#000" stroke-width="40" stroke-linejoin="miter" stroke-miterlimit="12"></path>
-<path d="M139.9 45.7 L160.5 45.3 L173.1 53.3 L156.6 53.5 Z" fill="#000"></path>
-</svg>
-<span class="np-word">NEBELKRÄHE</span>
-</a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; border-top: 2px solid #fff; border-bottom: 1px solid rgba(255,255,255,0.28)">
-<div role="navigation" aria-label="Contents" style="display: flex; flex-wrap: wrap; gap: 0 26px">
-<a class="toc" href="ledger.html"><span class="tn">01</span>Record</a>
-<a class="toc" href="#method"><span class="tn">02</span>Method</a>
-<a class="toc" href="findings.html"><span class="tn">03</span>Findings</a>
-<a class="toc" href="standards.html"><span class="tn">04</span>Standards</a>
-<a class="toc" href="instruments.html"><span class="tn">05</span>Instruments</a>
-<a class="toc" href="about.html"><span class="tn">06</span>About</a>
-<a class="toc" href="verify.html"><span class="tn">07</span>Run the check</a>
-</div>
-<p style="margin: 0; padding: 12px 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b" data-live="folio">Day 114 · 10 Nov 2026 · 16:35Z</p>
-</div>
-</div>
-</header>
-
-<section>
-<div class="wrap" style="padding-top: clamp(40px, 6cqi, 88px); padding-bottom: clamp(40px, 6cqi, 88px); display: flex; flex-direction: column; gap: clamp(24px, 3cqi, 36px)">
-<h1 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Retro-Prescient Audit<sup style="font-size: 0.72em; line-height: 0">™</sup></h1>
-<p style="margin: 0; font-size: clamp(30px, 4.2cqi, 58px); line-height: 1.12; letter-spacing: -0.02em; font-weight: 400; color: #fff; text-wrap: balance">Forecasts sealed before their outcomes, adjudicated blind, and scored on a record that keeps its own misses.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px">
-<a class="btn btn-solid" href="ledger.html">Read the record</a>
-<a class="btn" href="verify.html">Run the check</a>
-<span style="display: inline-flex; align-items: center; min-height: 48px; padding: 6px 16px; border: 1px dashed rgba(255,255,255,0.6); font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.4; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; box-sizing: border-box">Under public test · not a validated instrument</span>
-</div>
-</div>
-</section>
-
-<section aria-label="The record, day by day">
-<div style="border-top: 1px solid rgba(255,255,255,0.14); padding-top: clamp(20px, 3cqi, 40px)">
-<svg class="chart-wide" id="chart-wide" viewBox="0 0 1140 398" role="img" aria-label="Each day's sealed forecasts from 2026-07-20 to 2026-11-10: 816 hits above the line, 810 misses below it, 3,871 still open, 96 void">
-<path d="M21.5 292.8h7M21.5 290.4h7M21.5 288h7M21.5 285.6h7M41.5 297.6h7M51.5 297.6h7M61.5 304.8h7M61.5 302.4h7M61.5 300h7M61.5 297.6h7M61.5 295.2h7M61.5 292.8h7M61.5 290.4h7M61.5 288h7M61.5 285.6h7M61.5 283.2h7M61.5 280.8h7M71.5 283.2h7M71.5 280.8h7M71.5 278.4h7M71.5 276h7M71.5 273.6h7M71.5 271.2h7M71.5 268.8h7M71.5 266.4h7M71.5 264h7M81.5 302.4h7M81.5 300h7M81.5 297.6h7M81.5 295.2h7M81.5 292.8h7M91.5 297.6h7M91.5 295.2h7M91.5 292.8h7M91.5 290.4h7M91.5 288h7M91.5 285.6h7M91.5 283.2h7M91.5 280.8h7M91.5 278.4h7M91.5 276h7M91.5 273.6h7M101.5 295.2h7M101.5 292.8h7M101.5 290.4h7M101.5 288h7M101.5 285.6h7M101.5 283.2h7M101.5 280.8h7M101.5 278.4h7M101.5 276h7M101.5 273.6h7M101.5 271.2h7M101.5 268.8h7M101.5 266.4h7M111.5 273.6h7M111.5 271.2h7M111.5 268.8h7M111.5 266.4h7M111.5 264h7M111.5 261.6h7M111.5 259.2h7M111.5 256.8h7M111.5 254.4h7M111.5 252h7M111.5 249.6h7M121.5 295.2h7M121.5 292.8h7M121.5 290.4h7M121.5 288h7M121.5 285.6h7M121.5 283.2h7M121.5 280.8h7M121.5 278.4h7M121.5 276h7M121.5 273.6h7M121.5 271.2h7M121.5 268.8h7M121.5 266.4h7M121.5 264h7M121.5 261.6h7M131.5 304.8h7M131.5 302.4h7M131.5 300h7M131.5 297.6h7M141.5 304.8h7M151.5 256.8h7M151.5 254.4h7M151.5 252h7M151.5 249.6h7M151.5 247.2h7M151.5 244.8h7M151.5 242.4h7M151.5 240h7M151.5 237.6h7M151.5 235.2h7M171.5 288h7M171.5 285.6h7M171.5 283.2h7M171.5 280.8h7M171.5 278.4h7M171.5 276h7M171.5 273.6h7M171.5 271.2h7M171.5 268.8h7M171.5 266.4h7M171.5 264h7M171.5 261.6h7M171.5 259.2h7M171.5 256.8h7M171.5 254.4h7M171.5 252h7M171.5 249.6h7M171.5 247.2h7M171.5 244.8h7M171.5 242.4h7M181.5 292.8h7M181.5 290.4h7M181.5 288h7M181.5 285.6h7M181.5 283.2h7M181.5 280.8h7M181.5 278.4h7M191.5 268.8h7M191.5 266.4h7M201.5 288h7M201.5 285.6h7M201.5 283.2h7M201.5 280.8h7M211.5 288h7M211.5 285.6h7M211.5 283.2h7M211.5 280.8h7M211.5 278.4h7M211.5 276h7M211.5 273.6h7M211.5 271.2h7M211.5 268.8h7M211.5 266.4h7M211.5 264h7M221.5 256.8h7M221.5 254.4h7M221.5 252h7M221.5 249.6h7M221.5 247.2h7M221.5 244.8h7M221.5 242.4h7M221.5 240h7M221.5 237.6h7M221.5 235.2h7M221.5 232.8h7M221.5 230.4h7M221.5 228h7M221.5 225.6h7M221.5 223.2h7M221.5 220.8h7M221.5 218.4h7M221.5 216h7M221.5 213.6h7M221.5 211.2h7M221.5 208.8h7M221.5 206.4h7M221.5 204h7M221.5 201.6h7M231.5 276h7M231.5 273.6h7M231.5 271.2h7M231.5 268.8h7M231.5 266.4h7M231.5 264h7M231.5 261.6h7M231.5 259.2h7M231.5 256.8h7M231.5 254.4h7M241.5 266.4h7M241.5 264h7M241.5 261.6h7M241.5 259.2h7M241.5 256.8h7M241.5 254.4h7M261.5 295.2h7M261.5 292.8h7M261.5 290.4h7M261.5 288h7M261.5 285.6h7M261.5 283.2h7M261.5 280.8h7M261.5 278.4h7M261.5 276h7M261.5 273.6h7M261.5 271.2h7M261.5 268.8h7M261.5 266.4h7M261.5 264h7M261.5 261.6h7M261.5 259.2h7M261.5 256.8h7M281.5 242.4h7M281.5 240h7M281.5 237.6h7M281.5 235.2h7M281.5 232.8h7M281.5 230.4h7M281.5 228h7M281.5 225.6h7M281.5 223.2h7M281.5 220.8h7M281.5 218.4h7M281.5 216h7M281.5 213.6h7M281.5 211.2h7M281.5 208.8h7M281.5 206.4h7M281.5 204h7M281.5 201.6h7M281.5 199.2h7M281.5 196.8h7M281.5 194.4h7M281.5 192h7M281.5 189.6h7M291.5 285.6h7M291.5 283.2h7M291.5 280.8h7M291.5 278.4h7M291.5 276h7M291.5 273.6h7M291.5 271.2h7M291.5 268.8h7M291.5 266.4h7M291.5 264h7M291.5 261.6h7M291.5 259.2h7M301.5 280.8h7M301.5 278.4h7M301.5 276h7M301.5 273.6h7M301.5 271.2h7M301.5 268.8h7M301.5 266.4h7M301.5 264h7M301.5 261.6h7M301.5 259.2h7M301.5 256.8h7M301.5 254.4h7M301.5 252h7M301.5 249.6h7M301.5 247.2h7M301.5 244.8h7M301.5 242.4h7M301.5 240h7M301.5 237.6h7M301.5 235.2h7M301.5 232.8h7M301.5 230.4h7M301.5 228h7M301.5 225.6h7M301.5 223.2h7M301.5 220.8h7M301.5 218.4h7M301.5 216h7M311.5 276h7M311.5 273.6h7M311.5 271.2h7M311.5 268.8h7M311.5 266.4h7M311.5 264h7M311.5 261.6h7M311.5 259.2h7M311.5 256.8h7M311.5 254.4h7M331.5 283.2h7M331.5 280.8h7M331.5 278.4h7M331.5 276h7M331.5 273.6h7M331.5 271.2h7M331.5 268.8h7M331.5 266.4h7M331.5 264h7M331.5 261.6h7M331.5 259.2h7M331.5 256.8h7M331.5 254.4h7M331.5 252h7M331.5 249.6h7M331.5 247.2h7M331.5 244.8h7M331.5 242.4h7M331.5 240h7M331.5 237.6h7M361.5 290.4h7M361.5 288h7M361.5 285.6h7M361.5 283.2h7M361.5 280.8h7M361.5 278.4h7M361.5 276h7M361.5 273.6h7M361.5 271.2h7M361.5 268.8h7M361.5 266.4h7M361.5 264h7M381.5 204h7M381.5 201.6h7M381.5 199.2h7M381.5 196.8h7M381.5 194.4h7M381.5 192h7M381.5 189.6h7M381.5 187.2h7M381.5 184.8h7M381.5 182.4h7M381.5 180h7M381.5 177.6h7M381.5 175.2h7M381.5 172.8h7M381.5 170.4h7M381.5 168h7M381.5 165.6h7M381.5 163.2h7M381.5 160.8h7M381.5 158.4h7M381.5 156h7M381.5 153.6h7M381.5 151.2h7M381.5 148.8h7M381.5 146.4h7M381.5 144h7M381.5 141.6h7M381.5 139.2h7M381.5 136.8h7M381.5 134.4h7M381.5 132h7M381.5 129.6h7M381.5 127.2h7M381.5 124.8h7M381.5 122.4h7M381.5 120h7M381.5 117.6h7M381.5 115.2h7M381.5 112.8h7M381.5 110.4h7M381.5 108h7M381.5 105.6h7M381.5 103.2h7M381.5 100.8h7M381.5 98.4h7M381.5 96h7M381.5 93.6h7M381.5 91.2h7M381.5 88.8h7M381.5 86.4h7M381.5 84h7M381.5 81.6h7M381.5 79.2h7M381.5 76.8h7M381.5 74.4h7M381.5 72h7M381.5 69.6h7M381.5 67.2h7M381.5 64.8h7M381.5 62.4h7M381.5 60h7M381.5 57.6h7M401.5 256.8h7M401.5 254.4h7M401.5 252h7M401.5 249.6h7M401.5 247.2h7M401.5 244.8h7M401.5 242.4h7M401.5 240h7M401.5 237.6h7M401.5 235.2h7M401.5 232.8h7M401.5 230.4h7M401.5 228h7M401.5 225.6h7M401.5 223.2h7M401.5 220.8h7M401.5 218.4h7M401.5 216h7M401.5 213.6h7M401.5 211.2h7M401.5 208.8h7M401.5 206.4h7M401.5 204h7M401.5 201.6h7M401.5 199.2h7M401.5 196.8h7M401.5 194.4h7M401.5 192h7M401.5 189.6h7M401.5 187.2h7M401.5 184.8h7M401.5 182.4h7M401.5 180h7M401.5 177.6h7M401.5 175.2h7M401.5 172.8h7M401.5 170.4h7M401.5 168h7M401.5 165.6h7M401.5 163.2h7M401.5 160.8h7M401.5 158.4h7M401.5 156h7M401.5 153.6h7M421.5 256.8h7M421.5 254.4h7M421.5 252h7M421.5 249.6h7M421.5 247.2h7M421.5 244.8h7M421.5 242.4h7M421.5 240h7M421.5 237.6h7M421.5 235.2h7M421.5 232.8h7M421.5 230.4h7M421.5 228h7M421.5 225.6h7M421.5 223.2h7M421.5 220.8h7M421.5 218.4h7M421.5 216h7M421.5 213.6h7M421.5 211.2h7M421.5 208.8h7M421.5 206.4h7M421.5 204h7M421.5 201.6h7M421.5 199.2h7M421.5 196.8h7M421.5 194.4h7M421.5 192h7M421.5 189.6h7M421.5 187.2h7M421.5 184.8h7M421.5 182.4h7M421.5 180h7M421.5 177.6h7M421.5 175.2h7M421.5 172.8h7M421.5 170.4h7M421.5 168h7M421.5 165.6h7M421.5 163.2h7M421.5 160.8h7M421.5 158.4h7M421.5 156h7M421.5 153.6h7M421.5 151.2h7M421.5 148.8h7M421.5 146.4h7M421.5 144h7M421.5 141.6h7M421.5 139.2h7M421.5 136.8h7M421.5 134.4h7M421.5 132h7M421.5 129.6h7M421.5 127.2h7M431.5 276h7M431.5 273.6h7M431.5 271.2h7M431.5 268.8h7M431.5 266.4h7M431.5 264h7M431.5 261.6h7M441.5 252h7M441.5 249.6h7M441.5 247.2h7M441.5 244.8h7M441.5 242.4h7M441.5 240h7M441.5 237.6h7M441.5 235.2h7M441.5 232.8h7M441.5 230.4h7M441.5 228h7M441.5 225.6h7M441.5 223.2h7M441.5 220.8h7M441.5 218.4h7M441.5 216h7M441.5 213.6h7M441.5 211.2h7M441.5 208.8h7M441.5 206.4h7M441.5 204h7M441.5 201.6h7M441.5 199.2h7M441.5 196.8h7M441.5 194.4h7M441.5 192h7M441.5 189.6h7M441.5 187.2h7M441.5 184.8h7M441.5 182.4h7M441.5 180h7M441.5 177.6h7M441.5 175.2h7M441.5 172.8h7M441.5 170.4h7M441.5 168h7M451.5 252h7M451.5 249.6h7M451.5 247.2h7M451.5 244.8h7M451.5 242.4h7M451.5 240h7M451.5 237.6h7M451.5 235.2h7M451.5 232.8h7M451.5 230.4h7M451.5 228h7M451.5 225.6h7M451.5 223.2h7M451.5 220.8h7M451.5 218.4h7M451.5 216h7M451.5 213.6h7M451.5 211.2h7M451.5 208.8h7M451.5 206.4h7M451.5 204h7M451.5 201.6h7M451.5 199.2h7M451.5 196.8h7M451.5 194.4h7M451.5 192h7M451.5 189.6h7M451.5 187.2h7M451.5 184.8h7M451.5 182.4h7M451.5 180h7M451.5 177.6h7M451.5 175.2h7M451.5 172.8h7M451.5 170.4h7M451.5 168h7M451.5 165.6h7M451.5 163.2h7M451.5 160.8h7M461.5 237.6h7M461.5 235.2h7M461.5 232.8h7M461.5 230.4h7M461.5 228h7M461.5 225.6h7M461.5 223.2h7M461.5 220.8h7M461.5 218.4h7M461.5 216h7M461.5 213.6h7M461.5 211.2h7M461.5 208.8h7M461.5 206.4h7M461.5 204h7M461.5 201.6h7M471.5 285.6h7M471.5 283.2h7M471.5 280.8h7M471.5 278.4h7M471.5 276h7M471.5 273.6h7M481.5 196.8h7M481.5 194.4h7M481.5 192h7M481.5 189.6h7M481.5 187.2h7M481.5 184.8h7M481.5 182.4h7M481.5 180h7M481.5 177.6h7M481.5 175.2h7M481.5 172.8h7M481.5 170.4h7M481.5 168h7M481.5 165.6h7M481.5 163.2h7M481.5 160.8h7M481.5 158.4h7M481.5 156h7M481.5 153.6h7M481.5 151.2h7M481.5 148.8h7M481.5 146.4h7M481.5 144h7M481.5 141.6h7M481.5 139.2h7M481.5 136.8h7M481.5 134.4h7M481.5 132h7M481.5 129.6h7M481.5 127.2h7M481.5 124.8h7M481.5 122.4h7M481.5 120h7M481.5 117.6h7M481.5 115.2h7M481.5 112.8h7M481.5 110.4h7M481.5 108h7M481.5 105.6h7M481.5 103.2h7M481.5 100.8h7M481.5 98.4h7M481.5 96h7M481.5 93.6h7M481.5 91.2h7M481.5 88.8h7M481.5 86.4h7M481.5 84h7M481.5 81.6h7M481.5 79.2h7M481.5 76.8h7M481.5 74.4h7M481.5 72h7M481.5 69.6h7M481.5 67.2h7M481.5 64.8h7M481.5 62.4h7M481.5 60h7M491.5 285.6h7M491.5 283.2h7M491.5 280.8h7M491.5 278.4h7M491.5 276h7M491.5 273.6h7M491.5 271.2h7M491.5 268.8h7M491.5 266.4h7M491.5 264h7M491.5 261.6h7M491.5 259.2h7M491.5 256.8h7M491.5 254.4h7M491.5 252h7M491.5 249.6h7M491.5 247.2h7M491.5 244.8h7M491.5 242.4h7M491.5 240h7M491.5 237.6h7M491.5 235.2h7M491.5 232.8h7M491.5 230.4h7M491.5 228h7M491.5 225.6h7M491.5 223.2h7M491.5 220.8h7M491.5 218.4h7M491.5 216h7M491.5 213.6h7M491.5 211.2h7M491.5 208.8h7M491.5 206.4h7M491.5 204h7M491.5 201.6h7M491.5 199.2h7M491.5 196.8h7M491.5 194.4h7M491.5 192h7M491.5 189.6h7M491.5 187.2h7M491.5 184.8h7M491.5 182.4h7M491.5 180h7M491.5 177.6h7M491.5 175.2h7M491.5 172.8h7M491.5 170.4h7M491.5 168h7M491.5 165.6h7M501.5 240h7M501.5 237.6h7M501.5 235.2h7M501.5 232.8h7M501.5 230.4h7M501.5 228h7M501.5 225.6h7M501.5 223.2h7M501.5 220.8h7M501.5 218.4h7M501.5 216h7M501.5 213.6h7M501.5 211.2h7M501.5 208.8h7M501.5 206.4h7M501.5 204h7M501.5 201.6h7M501.5 199.2h7M501.5 196.8h7M501.5 194.4h7M501.5 192h7M501.5 189.6h7M501.5 187.2h7M501.5 184.8h7M501.5 182.4h7M501.5 180h7M501.5 177.6h7M501.5 175.2h7M501.5 172.8h7M501.5 170.4h7M511.5 271.2h7M511.5 268.8h7M511.5 266.4h7M511.5 264h7M511.5 261.6h7M511.5 259.2h7M511.5 256.8h7M511.5 254.4h7M511.5 252h7M511.5 249.6h7M511.5 247.2h7M511.5 244.8h7M511.5 242.4h7M511.5 240h7M511.5 237.6h7M511.5 235.2h7M511.5 232.8h7M511.5 230.4h7M511.5 228h7M511.5 225.6h7M511.5 223.2h7M511.5 220.8h7M511.5 218.4h7M511.5 216h7M511.5 213.6h7M511.5 211.2h7M511.5 208.8h7M511.5 206.4h7M511.5 204h7M511.5 201.6h7M511.5 199.2h7M511.5 196.8h7M511.5 194.4h7M511.5 192h7M511.5 189.6h7M511.5 187.2h7M511.5 184.8h7M521.5 249.6h7M521.5 247.2h7M521.5 244.8h7M521.5 242.4h7M521.5 240h7M521.5 237.6h7M521.5 235.2h7M521.5 232.8h7M521.5 230.4h7M521.5 228h7M521.5 225.6h7M521.5 223.2h7M521.5 220.8h7M521.5 218.4h7M521.5 216h7M521.5 213.6h7M521.5 211.2h7M521.5 208.8h7M521.5 206.4h7M521.5 204h7M521.5 201.6h7M521.5 199.2h7M521.5 196.8h7M521.5 194.4h7M521.5 192h7M521.5 189.6h7M521.5 187.2h7M521.5 184.8h7M521.5 182.4h7M521.5 180h7M521.5 177.6h7M521.5 175.2h7M521.5 172.8h7M521.5 170.4h7M531.5 266.4h7M531.5 264h7M531.5 261.6h7M531.5 259.2h7M531.5 256.8h7M531.5 254.4h7M531.5 252h7M531.5 249.6h7M531.5 247.2h7M531.5 244.8h7M531.5 242.4h7M531.5 240h7M531.5 237.6h7M531.5 235.2h7M531.5 232.8h7M531.5 230.4h7M531.5 228h7M531.5 225.6h7M531.5 223.2h7M531.5 220.8h7M531.5 218.4h7M531.5 216h7M531.5 213.6h7M531.5 211.2h7M531.5 208.8h7M531.5 206.4h7M531.5 204h7M531.5 201.6h7M531.5 199.2h7M531.5 196.8h7M531.5 194.4h7M531.5 192h7M531.5 189.6h7M531.5 187.2h7M531.5 184.8h7M531.5 182.4h7M531.5 180h7M531.5 177.6h7M541.5 278.4h7M541.5 276h7M541.5 273.6h7M541.5 271.2h7M541.5 268.8h7M541.5 266.4h7M541.5 264h7M541.5 261.6h7M541.5 259.2h7M541.5 256.8h7M541.5 254.4h7M541.5 252h7M541.5 249.6h7M541.5 247.2h7M541.5 244.8h7M541.5 242.4h7M541.5 240h7M541.5 237.6h7M541.5 235.2h7M541.5 232.8h7M541.5 230.4h7M541.5 228h7M541.5 225.6h7M541.5 223.2h7M541.5 220.8h7M541.5 218.4h7M541.5 216h7M541.5 213.6h7M541.5 211.2h7M541.5 208.8h7M541.5 206.4h7M541.5 204h7M541.5 201.6h7M541.5 199.2h7M541.5 196.8h7M541.5 194.4h7M541.5 192h7M541.5 189.6h7M541.5 187.2h7M541.5 184.8h7M541.5 182.4h7M551.5 271.2h7M551.5 268.8h7M551.5 266.4h7M551.5 264h7M551.5 261.6h7M551.5 259.2h7M551.5 256.8h7M551.5 254.4h7M551.5 252h7M551.5 249.6h7M551.5 247.2h7M551.5 244.8h7M551.5 242.4h7M551.5 240h7M551.5 237.6h7M551.5 235.2h7M551.5 232.8h7M551.5 230.4h7M551.5 228h7M551.5 225.6h7M551.5 223.2h7M551.5 220.8h7M551.5 218.4h7M551.5 216h7M551.5 213.6h7M551.5 211.2h7M551.5 208.8h7M551.5 206.4h7M561.5 259.2h7M561.5 256.8h7M561.5 254.4h7M561.5 252h7M561.5 249.6h7M561.5 247.2h7M561.5 244.8h7M561.5 242.4h7M561.5 240h7M561.5 237.6h7M561.5 235.2h7M561.5 232.8h7M561.5 230.4h7M561.5 228h7M561.5 225.6h7M561.5 223.2h7M561.5 220.8h7M561.5 218.4h7M561.5 216h7M561.5 213.6h7M561.5 211.2h7M561.5 208.8h7M561.5 206.4h7M561.5 204h7M561.5 201.6h7M561.5 199.2h7M561.5 196.8h7M561.5 194.4h7M561.5 192h7M561.5 189.6h7M561.5 187.2h7M571.5 256.8h7M571.5 254.4h7M571.5 252h7M571.5 249.6h7M571.5 247.2h7M571.5 244.8h7M571.5 242.4h7M571.5 240h7M571.5 237.6h7M571.5 235.2h7M571.5 232.8h7M571.5 230.4h7M571.5 228h7M571.5 225.6h7M571.5 223.2h7M571.5 220.8h7M571.5 218.4h7M571.5 216h7M571.5 213.6h7M571.5 211.2h7M571.5 208.8h7M571.5 206.4h7M571.5 204h7M571.5 201.6h7M571.5 199.2h7M571.5 196.8h7M571.5 194.4h7M571.5 192h7M571.5 189.6h7M571.5 187.2h7M571.5 184.8h7M571.5 182.4h7M571.5 180h7M571.5 177.6h7M571.5 175.2h7M571.5 172.8h7M571.5 170.4h7M571.5 168h7M571.5 165.6h7M571.5 163.2h7M571.5 160.8h7M571.5 158.4h7M571.5 156h7M571.5 153.6h7M571.5 151.2h7M571.5 148.8h7M571.5 146.4h7M571.5 144h7M571.5 141.6h7M571.5 139.2h7M571.5 136.8h7M571.5 134.4h7M571.5 132h7M571.5 129.6h7M571.5 127.2h7M571.5 124.8h7M571.5 122.4h7M581.5 280.8h7M581.5 278.4h7M581.5 276h7M581.5 273.6h7M581.5 271.2h7M581.5 268.8h7M581.5 266.4h7M581.5 264h7M581.5 261.6h7M581.5 259.2h7M581.5 256.8h7M581.5 254.4h7M581.5 252h7M581.5 249.6h7M581.5 247.2h7M581.5 244.8h7M581.5 242.4h7M581.5 240h7M581.5 237.6h7M581.5 235.2h7M581.5 232.8h7M581.5 230.4h7M581.5 228h7M581.5 225.6h7M581.5 223.2h7M581.5 220.8h7M581.5 218.4h7M581.5 216h7M581.5 213.6h7M581.5 211.2h7M581.5 208.8h7M581.5 206.4h7M581.5 204h7M581.5 201.6h7M581.5 199.2h7M581.5 196.8h7M581.5 194.4h7M581.5 192h7M581.5 189.6h7M581.5 187.2h7M581.5 184.8h7M581.5 182.4h7M581.5 180h7M581.5 177.6h7M581.5 175.2h7M581.5 172.8h7M581.5 170.4h7M581.5 168h7M581.5 165.6h7M581.5 163.2h7M581.5 160.8h7M591.5 288h7M591.5 285.6h7M591.5 283.2h7M591.5 280.8h7M591.5 278.4h7M591.5 276h7M591.5 273.6h7M591.5 271.2h7M591.5 268.8h7M591.5 266.4h7M591.5 264h7M591.5 261.6h7M591.5 259.2h7M591.5 256.8h7M591.5 254.4h7M591.5 252h7M591.5 249.6h7M591.5 247.2h7M591.5 244.8h7M591.5 242.4h7M591.5 240h7M591.5 237.6h7M591.5 235.2h7M591.5 232.8h7M591.5 230.4h7M591.5 228h7M591.5 225.6h7M591.5 223.2h7M591.5 220.8h7M591.5 218.4h7M591.5 216h7M591.5 213.6h7M591.5 211.2h7M591.5 208.8h7M591.5 206.4h7M591.5 204h7M591.5 201.6h7M591.5 199.2h7M591.5 196.8h7M591.5 194.4h7M591.5 192h7M591.5 189.6h7M591.5 187.2h7M591.5 184.8h7M591.5 182.4h7M591.5 180h7M591.5 177.6h7M591.5 175.2h7M591.5 172.8h7M591.5 170.4h7M601.5 271.2h7M601.5 268.8h7M601.5 266.4h7M601.5 264h7M601.5 261.6h7M601.5 259.2h7M601.5 256.8h7M601.5 254.4h7M601.5 252h7M601.5 249.6h7M601.5 247.2h7M601.5 244.8h7M601.5 242.4h7M601.5 240h7M601.5 237.6h7M601.5 235.2h7M601.5 232.8h7M601.5 230.4h7M601.5 228h7M601.5 225.6h7M601.5 223.2h7M601.5 220.8h7M601.5 218.4h7M601.5 216h7M601.5 213.6h7M601.5 211.2h7M601.5 208.8h7M601.5 206.4h7M601.5 204h7M601.5 201.6h7M601.5 199.2h7M601.5 196.8h7M601.5 194.4h7M601.5 192h7M601.5 189.6h7M601.5 187.2h7M601.5 184.8h7M601.5 182.4h7M601.5 180h7M601.5 177.6h7M611.5 292.8h7M611.5 290.4h7M611.5 288h7M611.5 285.6h7M611.5 283.2h7M611.5 280.8h7M611.5 278.4h7M611.5 276h7M611.5 273.6h7M611.5 271.2h7M611.5 268.8h7M611.5 266.4h7M611.5 264h7M611.5 261.6h7M611.5 259.2h7M611.5 256.8h7M611.5 254.4h7M611.5 252h7M611.5 249.6h7M611.5 247.2h7M611.5 244.8h7M611.5 242.4h7M621.5 290.4h7M621.5 288h7M621.5 285.6h7M621.5 283.2h7M621.5 280.8h7M621.5 278.4h7M621.5 276h7M621.5 273.6h7M621.5 271.2h7M621.5 268.8h7M621.5 266.4h7M621.5 264h7M621.5 261.6h7M621.5 259.2h7M621.5 256.8h7M621.5 254.4h7M621.5 252h7M621.5 249.6h7M621.5 247.2h7M621.5 244.8h7M621.5 242.4h7M621.5 240h7M621.5 237.6h7M621.5 235.2h7M621.5 232.8h7M621.5 230.4h7M621.5 228h7M621.5 225.6h7M631.5 259.2h7M631.5 256.8h7M631.5 254.4h7M631.5 252h7M631.5 249.6h7M631.5 247.2h7M631.5 244.8h7M631.5 242.4h7M631.5 240h7M631.5 237.6h7M631.5 235.2h7M631.5 232.8h7M631.5 230.4h7M631.5 228h7M631.5 225.6h7M631.5 223.2h7M631.5 220.8h7M631.5 218.4h7M631.5 216h7M631.5 213.6h7M631.5 211.2h7M631.5 208.8h7M631.5 206.4h7M631.5 204h7M631.5 201.6h7M631.5 199.2h7M631.5 196.8h7M631.5 194.4h7M631.5 192h7M641.5 285.6h7M641.5 283.2h7M641.5 280.8h7M641.5 278.4h7M641.5 276h7M641.5 273.6h7M641.5 271.2h7M641.5 268.8h7M641.5 266.4h7M641.5 264h7M641.5 261.6h7M641.5 259.2h7M641.5 256.8h7M641.5 254.4h7M641.5 252h7M641.5 249.6h7M641.5 247.2h7M641.5 244.8h7M641.5 242.4h7M641.5 240h7M641.5 237.6h7M641.5 235.2h7M641.5 232.8h7M641.5 230.4h7M641.5 228h7M641.5 225.6h7M641.5 223.2h7M641.5 220.8h7M641.5 218.4h7M641.5 216h7M641.5 213.6h7M641.5 211.2h7M641.5 208.8h7M641.5 206.4h7M641.5 204h7M641.5 201.6h7M641.5 199.2h7M641.5 196.8h7M641.5 194.4h7M641.5 192h7M641.5 189.6h7M641.5 187.2h7M641.5 184.8h7M651.5 276h7M651.5 273.6h7M651.5 271.2h7M651.5 268.8h7M651.5 266.4h7M651.5 264h7M651.5 261.6h7M651.5 259.2h7M651.5 256.8h7M651.5 254.4h7M651.5 252h7M651.5 249.6h7M651.5 247.2h7M651.5 244.8h7M651.5 242.4h7M651.5 240h7M651.5 237.6h7M651.5 235.2h7M651.5 232.8h7M651.5 230.4h7M651.5 228h7M651.5 225.6h7M651.5 223.2h7M651.5 220.8h7M651.5 218.4h7M651.5 216h7M651.5 213.6h7M651.5 211.2h7M651.5 208.8h7M651.5 206.4h7M651.5 204h7M651.5 201.6h7M651.5 199.2h7M651.5 196.8h7M661.5 285.6h7M661.5 283.2h7M661.5 280.8h7M661.5 278.4h7M661.5 276h7M661.5 273.6h7M661.5 271.2h7M661.5 268.8h7M661.5 266.4h7M661.5 264h7M661.5 261.6h7M661.5 259.2h7M661.5 256.8h7M661.5 254.4h7M661.5 252h7M661.5 249.6h7M661.5 247.2h7M661.5 244.8h7M661.5 242.4h7M661.5 240h7M661.5 237.6h7M661.5 235.2h7M661.5 232.8h7M661.5 230.4h7M661.5 228h7M661.5 225.6h7M661.5 223.2h7M661.5 220.8h7M661.5 218.4h7M661.5 216h7M661.5 213.6h7M661.5 211.2h7M661.5 208.8h7M661.5 206.4h7M661.5 204h7M661.5 201.6h7M661.5 199.2h7M661.5 196.8h7M661.5 194.4h7M661.5 192h7M661.5 189.6h7M661.5 187.2h7M661.5 184.8h7M671.5 297.6h7M671.5 295.2h7M671.5 292.8h7M671.5 290.4h7M671.5 288h7M671.5 285.6h7M671.5 283.2h7M671.5 280.8h7M671.5 278.4h7M671.5 276h7M671.5 273.6h7M671.5 271.2h7M671.5 268.8h7M671.5 266.4h7M671.5 264h7M671.5 261.6h7M671.5 259.2h7M671.5 256.8h7M671.5 254.4h7M671.5 252h7M671.5 249.6h7M671.5 247.2h7M671.5 244.8h7M671.5 242.4h7M671.5 240h7M671.5 237.6h7M671.5 235.2h7M671.5 232.8h7M671.5 230.4h7M671.5 228h7M671.5 225.6h7M671.5 223.2h7M671.5 220.8h7M671.5 218.4h7M671.5 216h7M671.5 213.6h7M671.5 211.2h7M671.5 208.8h7M671.5 206.4h7M671.5 204h7M671.5 201.6h7M671.5 199.2h7M671.5 196.8h7M671.5 194.4h7M671.5 192h7M671.5 189.6h7M671.5 187.2h7M681.5 290.4h7M681.5 288h7M681.5 285.6h7M681.5 283.2h7M681.5 280.8h7M681.5 278.4h7M681.5 276h7M681.5 273.6h7M681.5 271.2h7M681.5 268.8h7M681.5 266.4h7M681.5 264h7M681.5 261.6h7M681.5 259.2h7M681.5 256.8h7M681.5 254.4h7M681.5 252h7M681.5 249.6h7M681.5 247.2h7M681.5 244.8h7M681.5 242.4h7M681.5 240h7M681.5 237.6h7M681.5 235.2h7M681.5 232.8h7M681.5 230.4h7M681.5 228h7M681.5 225.6h7M681.5 223.2h7M681.5 220.8h7M681.5 218.4h7M681.5 216h7M681.5 213.6h7M681.5 211.2h7M681.5 208.8h7M681.5 206.4h7M681.5 204h7M681.5 201.6h7M681.5 199.2h7M681.5 196.8h7M681.5 194.4h7M681.5 192h7M681.5 189.6h7M681.5 187.2h7M681.5 184.8h7M681.5 182.4h7M691.5 271.2h7M691.5 268.8h7M691.5 266.4h7M691.5 264h7M691.5 261.6h7M691.5 259.2h7M691.5 256.8h7M691.5 254.4h7M691.5 252h7M691.5 249.6h7M691.5 247.2h7M691.5 244.8h7M691.5 242.4h7M691.5 240h7M691.5 237.6h7M691.5 235.2h7M691.5 232.8h7M691.5 230.4h7M691.5 228h7M691.5 225.6h7M691.5 223.2h7M691.5 220.8h7M691.5 218.4h7M691.5 216h7M691.5 213.6h7M691.5 211.2h7M691.5 208.8h7M691.5 206.4h7M691.5 204h7M701.5 290.4h7M701.5 288h7M701.5 285.6h7M701.5 283.2h7M701.5 280.8h7M701.5 278.4h7M701.5 276h7M701.5 273.6h7M701.5 271.2h7M701.5 268.8h7M701.5 266.4h7M701.5 264h7M701.5 261.6h7M701.5 259.2h7M701.5 256.8h7M701.5 254.4h7M701.5 252h7M701.5 249.6h7M701.5 247.2h7M701.5 244.8h7M701.5 242.4h7M701.5 240h7M701.5 237.6h7M701.5 235.2h7M701.5 232.8h7M701.5 230.4h7M701.5 228h7M701.5 225.6h7M701.5 223.2h7M701.5 220.8h7M701.5 218.4h7M701.5 216h7M701.5 213.6h7M701.5 211.2h7M701.5 208.8h7M701.5 206.4h7M701.5 204h7M701.5 201.6h7M711.5 302.4h7M711.5 300h7M711.5 297.6h7M711.5 295.2h7M711.5 292.8h7M711.5 290.4h7M711.5 288h7M711.5 285.6h7M711.5 283.2h7M711.5 280.8h7M711.5 278.4h7M711.5 276h7M711.5 273.6h7M711.5 271.2h7M711.5 268.8h7M711.5 266.4h7M711.5 264h7M711.5 261.6h7M711.5 259.2h7M711.5 256.8h7M711.5 254.4h7M711.5 252h7M711.5 249.6h7M711.5 247.2h7M711.5 244.8h7M711.5 242.4h7M711.5 240h7M711.5 237.6h7M711.5 235.2h7M711.5 232.8h7M711.5 230.4h7M711.5 228h7M711.5 225.6h7M711.5 223.2h7M711.5 220.8h7M711.5 218.4h7M711.5 216h7M711.5 213.6h7M711.5 211.2h7M711.5 208.8h7M711.5 206.4h7M711.5 204h7M711.5 201.6h7M711.5 199.2h7M711.5 196.8h7M711.5 194.4h7M711.5 192h7M711.5 189.6h7M721.5 295.2h7M721.5 292.8h7M721.5 290.4h7M721.5 288h7M721.5 285.6h7M721.5 283.2h7M721.5 280.8h7M721.5 278.4h7M721.5 276h7M721.5 273.6h7M721.5 271.2h7M721.5 268.8h7M721.5 266.4h7M721.5 264h7M721.5 261.6h7M721.5 259.2h7M721.5 256.8h7M721.5 254.4h7M721.5 252h7M721.5 249.6h7M721.5 247.2h7M721.5 244.8h7M721.5 242.4h7M721.5 240h7M721.5 237.6h7M721.5 235.2h7M721.5 232.8h7M721.5 230.4h7M721.5 228h7M721.5 225.6h7M721.5 223.2h7M721.5 220.8h7M721.5 218.4h7M721.5 216h7M721.5 213.6h7M721.5 211.2h7M721.5 208.8h7M721.5 206.4h7M721.5 204h7M721.5 201.6h7M721.5 199.2h7M721.5 196.8h7M721.5 194.4h7M721.5 192h7M721.5 189.6h7M721.5 187.2h7M721.5 184.8h7M721.5 182.4h7M721.5 180h7M721.5 177.6h7M721.5 175.2h7M721.5 172.8h7M721.5 170.4h7M721.5 168h7M721.5 165.6h7M721.5 163.2h7M721.5 160.8h7M721.5 158.4h7M721.5 156h7M721.5 153.6h7M731.5 285.6h7M731.5 283.2h7M731.5 280.8h7M731.5 278.4h7M731.5 276h7M731.5 273.6h7M731.5 271.2h7M731.5 268.8h7M731.5 266.4h7M731.5 264h7M731.5 261.6h7M731.5 259.2h7M731.5 256.8h7M731.5 254.4h7M731.5 252h7M731.5 249.6h7M731.5 247.2h7M731.5 244.8h7M731.5 242.4h7M731.5 240h7M731.5 237.6h7M731.5 235.2h7M731.5 232.8h7M731.5 230.4h7M731.5 228h7M731.5 225.6h7M731.5 223.2h7M731.5 220.8h7M731.5 218.4h7M731.5 216h7M731.5 213.6h7M731.5 211.2h7M731.5 208.8h7M731.5 206.4h7M731.5 204h7M731.5 201.6h7M731.5 199.2h7M731.5 196.8h7M731.5 194.4h7M731.5 192h7M731.5 189.6h7M731.5 187.2h7M731.5 184.8h7M731.5 182.4h7M731.5 180h7M731.5 177.6h7M731.5 175.2h7M731.5 172.8h7M741.5 300h7M741.5 297.6h7M741.5 295.2h7M741.5 292.8h7M741.5 290.4h7M741.5 288h7M741.5 285.6h7M741.5 283.2h7M741.5 280.8h7M741.5 278.4h7M741.5 276h7M741.5 273.6h7M741.5 271.2h7M741.5 268.8h7M741.5 266.4h7M741.5 264h7M741.5 261.6h7M741.5 259.2h7M741.5 256.8h7M741.5 254.4h7M741.5 252h7M741.5 249.6h7M741.5 247.2h7M741.5 244.8h7M741.5 242.4h7M741.5 240h7M741.5 237.6h7M741.5 235.2h7M741.5 232.8h7M741.5 230.4h7M741.5 228h7M741.5 225.6h7M741.5 223.2h7M741.5 220.8h7M741.5 218.4h7M741.5 216h7M741.5 213.6h7M741.5 211.2h7M741.5 208.8h7M741.5 206.4h7M741.5 204h7M741.5 201.6h7M741.5 199.2h7M741.5 196.8h7M741.5 194.4h7M741.5 192h7M741.5 189.6h7M741.5 187.2h7M751.5 288h7M751.5 285.6h7M751.5 283.2h7M751.5 280.8h7M751.5 278.4h7M751.5 276h7M751.5 273.6h7M751.5 271.2h7M751.5 268.8h7M751.5 266.4h7M751.5 264h7M751.5 261.6h7M751.5 259.2h7M751.5 256.8h7M751.5 254.4h7M751.5 252h7M751.5 249.6h7M751.5 247.2h7M751.5 244.8h7M751.5 242.4h7M751.5 240h7M751.5 237.6h7M751.5 235.2h7M751.5 232.8h7M751.5 230.4h7M751.5 228h7M751.5 225.6h7M751.5 223.2h7M751.5 220.8h7M751.5 218.4h7M751.5 216h7M751.5 213.6h7M751.5 211.2h7M751.5 208.8h7M751.5 206.4h7M751.5 204h7M751.5 201.6h7M751.5 199.2h7M751.5 196.8h7M751.5 194.4h7M751.5 192h7M751.5 189.6h7M761.5 288h7M761.5 285.6h7M761.5 283.2h7M761.5 280.8h7M761.5 278.4h7M761.5 276h7M761.5 273.6h7M761.5 271.2h7M761.5 268.8h7M761.5 266.4h7M761.5 264h7M761.5 261.6h7M761.5 259.2h7M761.5 256.8h7M761.5 254.4h7M761.5 252h7M761.5 249.6h7M761.5 247.2h7M761.5 244.8h7M761.5 242.4h7M761.5 240h7M761.5 237.6h7M761.5 235.2h7M761.5 232.8h7M761.5 230.4h7M761.5 228h7M761.5 225.6h7M761.5 223.2h7M761.5 220.8h7M761.5 218.4h7M761.5 216h7M761.5 213.6h7M761.5 211.2h7M761.5 208.8h7M761.5 206.4h7M761.5 204h7M761.5 201.6h7M761.5 199.2h7M761.5 196.8h7M761.5 194.4h7M761.5 192h7M761.5 189.6h7M761.5 187.2h7M761.5 184.8h7M761.5 182.4h7M761.5 180h7M761.5 177.6h7M761.5 175.2h7M761.5 172.8h7M761.5 170.4h7M761.5 168h7M771.5 295.2h7M771.5 292.8h7M771.5 290.4h7M771.5 288h7M771.5 285.6h7M771.5 283.2h7M771.5 280.8h7M771.5 278.4h7M771.5 276h7M771.5 273.6h7M771.5 271.2h7M771.5 268.8h7M771.5 266.4h7M771.5 264h7M771.5 261.6h7M771.5 259.2h7M771.5 256.8h7M771.5 254.4h7M771.5 252h7M771.5 249.6h7M771.5 247.2h7M771.5 244.8h7M771.5 242.4h7M771.5 240h7M771.5 237.6h7M771.5 235.2h7M771.5 232.8h7M771.5 230.4h7M771.5 228h7M771.5 225.6h7M771.5 223.2h7M771.5 220.8h7M771.5 218.4h7M771.5 216h7M771.5 213.6h7M771.5 211.2h7M771.5 208.8h7M771.5 206.4h7M771.5 204h7M771.5 201.6h7M771.5 199.2h7M771.5 196.8h7M771.5 194.4h7M771.5 192h7M771.5 189.6h7M771.5 187.2h7M771.5 184.8h7M771.5 182.4h7M771.5 180h7M771.5 177.6h7M771.5 175.2h7M771.5 172.8h7M771.5 170.4h7M771.5 168h7M771.5 165.6h7M771.5 163.2h7M771.5 160.8h7M771.5 158.4h7M771.5 156h7M771.5 153.6h7M771.5 151.2h7M781.5 288h7M781.5 285.6h7M781.5 283.2h7M781.5 280.8h7M781.5 278.4h7M781.5 276h7M781.5 273.6h7M781.5 271.2h7M781.5 268.8h7M781.5 266.4h7M781.5 264h7M781.5 261.6h7M781.5 259.2h7M781.5 256.8h7M781.5 254.4h7M781.5 252h7M781.5 249.6h7M781.5 247.2h7M781.5 244.8h7M781.5 242.4h7M781.5 240h7M781.5 237.6h7M781.5 235.2h7M781.5 232.8h7M781.5 230.4h7M781.5 228h7M781.5 225.6h7M781.5 223.2h7M781.5 220.8h7M781.5 218.4h7M781.5 216h7M781.5 213.6h7M781.5 211.2h7M781.5 208.8h7M781.5 206.4h7M781.5 204h7M781.5 201.6h7M781.5 199.2h7M781.5 196.8h7M781.5 194.4h7M781.5 192h7M781.5 189.6h7M781.5 187.2h7M781.5 184.8h7M781.5 182.4h7M781.5 180h7M781.5 177.6h7M781.5 175.2h7M781.5 172.8h7M781.5 170.4h7M781.5 168h7M781.5 165.6h7M781.5 163.2h7M781.5 160.8h7M781.5 158.4h7M781.5 156h7M781.5 153.6h7M781.5 151.2h7M781.5 148.8h7M781.5 146.4h7M791.5 285.6h7M791.5 283.2h7M791.5 280.8h7M791.5 278.4h7M791.5 276h7M791.5 273.6h7M791.5 271.2h7M791.5 268.8h7M791.5 266.4h7M791.5 264h7M791.5 261.6h7M791.5 259.2h7M791.5 256.8h7M791.5 254.4h7M791.5 252h7M791.5 249.6h7M791.5 247.2h7M791.5 244.8h7M791.5 242.4h7M791.5 240h7M791.5 237.6h7M791.5 235.2h7M791.5 232.8h7M791.5 230.4h7M791.5 228h7M791.5 225.6h7M791.5 223.2h7M791.5 220.8h7M791.5 218.4h7M791.5 216h7M791.5 213.6h7M791.5 211.2h7M791.5 208.8h7M791.5 206.4h7M791.5 204h7M791.5 201.6h7M791.5 199.2h7M791.5 196.8h7M791.5 194.4h7M791.5 192h7M791.5 189.6h7M791.5 187.2h7M791.5 184.8h7M791.5 182.4h7M791.5 180h7M791.5 177.6h7M791.5 175.2h7M791.5 172.8h7M791.5 170.4h7M791.5 168h7M791.5 165.6h7M791.5 163.2h7M791.5 160.8h7M791.5 158.4h7M791.5 156h7M791.5 153.6h7M791.5 151.2h7M791.5 148.8h7M791.5 146.4h7M791.5 144h7M791.5 141.6h7M791.5 139.2h7M791.5 136.8h7M791.5 134.4h7M801.5 280.8h7M801.5 278.4h7M801.5 276h7M801.5 273.6h7M801.5 271.2h7M801.5 268.8h7M801.5 266.4h7M801.5 264h7M801.5 261.6h7M801.5 259.2h7M801.5 256.8h7M801.5 254.4h7M801.5 252h7M801.5 249.6h7M801.5 247.2h7M801.5 244.8h7M801.5 242.4h7M801.5 240h7M801.5 237.6h7M801.5 235.2h7M801.5 232.8h7M801.5 230.4h7M801.5 228h7M801.5 225.6h7M801.5 223.2h7M801.5 220.8h7M801.5 218.4h7M801.5 216h7M801.5 213.6h7M801.5 211.2h7M801.5 208.8h7M801.5 206.4h7M801.5 204h7M801.5 201.6h7M801.5 199.2h7M801.5 196.8h7M801.5 194.4h7M801.5 192h7M801.5 189.6h7M801.5 187.2h7M801.5 184.8h7M801.5 182.4h7M801.5 180h7M801.5 177.6h7M801.5 175.2h7M801.5 172.8h7M801.5 170.4h7M801.5 168h7M801.5 165.6h7M801.5 163.2h7M801.5 160.8h7M801.5 158.4h7M801.5 156h7M801.5 153.6h7M801.5 151.2h7M801.5 148.8h7M801.5 146.4h7M801.5 144h7M801.5 141.6h7M801.5 139.2h7M801.5 136.8h7M801.5 134.4h7M801.5 132h7M801.5 129.6h7M801.5 127.2h7M801.5 124.8h7M801.5 122.4h7M801.5 120h7M801.5 117.6h7M801.5 115.2h7M801.5 112.8h7M801.5 110.4h7M801.5 108h7M811.5 304.8h7M811.5 302.4h7M811.5 300h7M811.5 297.6h7M811.5 295.2h7M811.5 292.8h7M811.5 290.4h7M811.5 288h7M811.5 285.6h7M811.5 283.2h7M811.5 280.8h7M811.5 278.4h7M811.5 276h7M811.5 273.6h7M811.5 271.2h7M811.5 268.8h7M811.5 266.4h7M811.5 264h7M811.5 261.6h7M811.5 259.2h7M811.5 256.8h7M811.5 254.4h7M811.5 252h7M811.5 249.6h7M811.5 247.2h7M811.5 244.8h7M811.5 242.4h7M811.5 240h7M811.5 237.6h7M811.5 235.2h7M811.5 232.8h7M811.5 230.4h7M811.5 228h7M811.5 225.6h7M811.5 223.2h7M811.5 220.8h7M811.5 218.4h7M811.5 216h7M811.5 213.6h7M811.5 211.2h7M811.5 208.8h7M811.5 206.4h7M811.5 204h7M811.5 201.6h7M811.5 199.2h7M811.5 196.8h7M811.5 194.4h7M811.5 192h7M811.5 189.6h7M811.5 187.2h7M811.5 184.8h7M811.5 182.4h7M811.5 180h7M811.5 177.6h7M811.5 175.2h7M811.5 172.8h7M811.5 170.4h7M811.5 168h7M811.5 165.6h7M811.5 163.2h7M811.5 160.8h7M811.5 158.4h7M811.5 156h7M811.5 153.6h7M811.5 151.2h7M811.5 148.8h7M811.5 146.4h7M811.5 144h7M811.5 141.6h7M811.5 139.2h7M811.5 136.8h7M811.5 134.4h7M811.5 132h7M811.5 129.6h7M811.5 127.2h7M821.5 300h7M821.5 297.6h7M821.5 295.2h7M821.5 292.8h7M821.5 290.4h7M821.5 288h7M821.5 285.6h7M821.5 283.2h7M821.5 280.8h7M821.5 278.4h7M821.5 276h7M821.5 273.6h7M821.5 271.2h7M821.5 268.8h7M821.5 266.4h7M821.5 264h7M821.5 261.6h7M821.5 259.2h7M821.5 256.8h7M821.5 254.4h7M821.5 252h7M821.5 249.6h7M821.5 247.2h7M821.5 244.8h7M821.5 242.4h7M821.5 240h7M821.5 237.6h7M821.5 235.2h7M821.5 232.8h7M821.5 230.4h7M821.5 228h7M821.5 225.6h7M821.5 223.2h7M821.5 220.8h7M821.5 218.4h7M821.5 216h7M821.5 213.6h7M821.5 211.2h7M821.5 208.8h7M821.5 206.4h7M821.5 204h7M821.5 201.6h7M821.5 199.2h7M821.5 196.8h7M821.5 194.4h7M821.5 192h7M821.5 189.6h7M821.5 187.2h7M821.5 184.8h7M821.5 182.4h7M821.5 180h7M821.5 177.6h7M821.5 175.2h7M821.5 172.8h7M821.5 170.4h7M821.5 168h7M821.5 165.6h7M821.5 163.2h7M821.5 160.8h7M821.5 158.4h7M821.5 156h7M821.5 153.6h7M821.5 151.2h7M821.5 148.8h7M821.5 146.4h7M821.5 144h7M821.5 141.6h7M821.5 139.2h7M821.5 136.8h7M821.5 134.4h7M831.5 295.2h7M831.5 292.8h7M831.5 290.4h7M831.5 288h7M831.5 285.6h7M831.5 283.2h7M831.5 280.8h7M831.5 278.4h7M831.5 276h7M831.5 273.6h7M831.5 271.2h7M831.5 268.8h7M831.5 266.4h7M831.5 264h7M831.5 261.6h7M831.5 259.2h7M831.5 256.8h7M831.5 254.4h7M831.5 252h7M831.5 249.6h7M831.5 247.2h7M831.5 244.8h7M831.5 242.4h7M831.5 240h7M831.5 237.6h7M831.5 235.2h7M831.5 232.8h7M831.5 230.4h7M831.5 228h7M831.5 225.6h7M831.5 223.2h7M831.5 220.8h7M831.5 218.4h7M831.5 216h7M831.5 213.6h7M831.5 211.2h7M831.5 208.8h7M831.5 206.4h7M831.5 204h7M831.5 201.6h7M831.5 199.2h7M831.5 196.8h7M831.5 194.4h7M831.5 192h7M831.5 189.6h7M831.5 187.2h7M831.5 184.8h7M831.5 182.4h7M831.5 180h7M831.5 177.6h7M831.5 175.2h7M831.5 172.8h7M831.5 170.4h7M831.5 168h7M831.5 165.6h7M831.5 163.2h7M831.5 160.8h7M831.5 158.4h7M831.5 156h7M831.5 153.6h7M831.5 151.2h7M831.5 148.8h7M831.5 146.4h7M831.5 144h7M841.5 292.8h7M841.5 290.4h7M841.5 288h7M841.5 285.6h7M841.5 283.2h7M841.5 280.8h7M841.5 278.4h7M841.5 276h7M841.5 273.6h7M841.5 271.2h7M841.5 268.8h7M841.5 266.4h7M841.5 264h7M841.5 261.6h7M841.5 259.2h7M841.5 256.8h7M841.5 254.4h7M841.5 252h7M841.5 249.6h7M841.5 247.2h7M841.5 244.8h7M841.5 242.4h7M841.5 240h7M841.5 237.6h7M841.5 235.2h7M841.5 232.8h7M841.5 230.4h7M841.5 228h7M841.5 225.6h7M841.5 223.2h7M841.5 220.8h7M841.5 218.4h7M841.5 216h7M841.5 213.6h7M841.5 211.2h7M841.5 208.8h7M841.5 206.4h7M841.5 204h7M841.5 201.6h7M841.5 199.2h7M841.5 196.8h7M841.5 194.4h7M841.5 192h7M841.5 189.6h7M841.5 187.2h7M841.5 184.8h7M841.5 182.4h7M841.5 180h7M841.5 177.6h7M841.5 175.2h7M841.5 172.8h7M841.5 170.4h7M841.5 168h7M841.5 165.6h7M841.5 163.2h7M841.5 160.8h7M841.5 158.4h7M841.5 156h7M841.5 153.6h7M841.5 151.2h7M841.5 148.8h7M841.5 146.4h7M841.5 144h7M841.5 141.6h7M841.5 139.2h7M841.5 136.8h7M841.5 134.4h7M841.5 132h7M841.5 129.6h7M851.5 295.2h7M851.5 292.8h7M851.5 290.4h7M851.5 288h7M851.5 285.6h7M851.5 283.2h7M851.5 280.8h7M851.5 278.4h7M851.5 276h7M851.5 273.6h7M851.5 271.2h7M851.5 268.8h7M851.5 266.4h7M851.5 264h7M851.5 261.6h7M851.5 259.2h7M851.5 256.8h7M851.5 254.4h7M851.5 252h7M851.5 249.6h7M851.5 247.2h7M851.5 244.8h7M851.5 242.4h7M851.5 240h7M851.5 237.6h7M851.5 235.2h7M851.5 232.8h7M851.5 230.4h7M851.5 228h7M851.5 225.6h7M851.5 223.2h7M851.5 220.8h7M851.5 218.4h7M851.5 216h7M851.5 213.6h7M851.5 211.2h7M851.5 208.8h7M851.5 206.4h7M851.5 204h7M851.5 201.6h7M851.5 199.2h7M851.5 196.8h7M851.5 194.4h7M851.5 192h7M851.5 189.6h7M851.5 187.2h7M851.5 184.8h7M851.5 182.4h7M851.5 180h7M851.5 177.6h7M851.5 175.2h7M851.5 172.8h7M851.5 170.4h7M851.5 168h7M851.5 165.6h7M851.5 163.2h7M851.5 160.8h7M851.5 158.4h7M851.5 156h7M851.5 153.6h7M851.5 151.2h7M851.5 148.8h7M851.5 146.4h7M851.5 144h7M851.5 141.6h7M851.5 139.2h7M851.5 136.8h7M851.5 134.4h7M851.5 132h7M851.5 129.6h7M851.5 127.2h7M851.5 124.8h7M851.5 122.4h7M851.5 120h7M861.5 304.8h7M861.5 302.4h7M861.5 300h7M861.5 297.6h7M861.5 295.2h7M861.5 292.8h7M861.5 290.4h7M861.5 288h7M861.5 285.6h7M861.5 283.2h7M861.5 280.8h7M861.5 278.4h7M861.5 276h7M861.5 273.6h7M861.5 271.2h7M861.5 268.8h7M861.5 266.4h7M861.5 264h7M861.5 261.6h7M861.5 259.2h7M861.5 256.8h7M861.5 254.4h7M861.5 252h7M861.5 249.6h7M861.5 247.2h7M861.5 244.8h7M861.5 242.4h7M861.5 240h7M861.5 237.6h7M861.5 235.2h7M861.5 232.8h7M861.5 230.4h7M861.5 228h7M861.5 225.6h7M861.5 223.2h7M861.5 220.8h7M861.5 218.4h7M861.5 216h7M861.5 213.6h7M861.5 211.2h7M861.5 208.8h7M861.5 206.4h7M861.5 204h7M861.5 201.6h7M861.5 199.2h7M861.5 196.8h7M861.5 194.4h7M861.5 192h7M861.5 189.6h7M861.5 187.2h7M861.5 184.8h7M861.5 182.4h7M861.5 180h7M861.5 177.6h7M861.5 175.2h7M861.5 172.8h7M861.5 170.4h7M861.5 168h7M861.5 165.6h7M861.5 163.2h7M861.5 160.8h7M861.5 158.4h7M861.5 156h7M861.5 153.6h7M861.5 151.2h7M861.5 148.8h7M861.5 146.4h7M871.5 302.4h7M871.5 300h7M871.5 297.6h7M871.5 295.2h7M871.5 292.8h7M871.5 290.4h7M871.5 288h7M871.5 285.6h7M871.5 283.2h7M871.5 280.8h7M871.5 278.4h7M871.5 276h7M871.5 273.6h7M871.5 271.2h7M871.5 268.8h7M871.5 266.4h7M871.5 264h7M871.5 261.6h7M871.5 259.2h7M871.5 256.8h7M871.5 254.4h7M871.5 252h7M871.5 249.6h7M871.5 247.2h7M871.5 244.8h7M871.5 242.4h7M871.5 240h7M871.5 237.6h7M871.5 235.2h7M871.5 232.8h7M871.5 230.4h7M871.5 228h7M871.5 225.6h7M871.5 223.2h7M871.5 220.8h7M871.5 218.4h7M871.5 216h7M871.5 213.6h7M871.5 211.2h7M871.5 208.8h7M871.5 206.4h7M871.5 204h7M871.5 201.6h7M871.5 199.2h7M871.5 196.8h7M871.5 194.4h7M871.5 192h7M871.5 189.6h7M871.5 187.2h7M871.5 184.8h7M871.5 182.4h7M871.5 180h7M871.5 177.6h7M871.5 175.2h7M871.5 172.8h7M871.5 170.4h7M871.5 168h7M871.5 165.6h7M871.5 163.2h7M871.5 160.8h7M871.5 158.4h7M871.5 156h7M871.5 153.6h7M871.5 151.2h7M871.5 148.8h7M871.5 146.4h7M871.5 144h7M871.5 141.6h7M871.5 139.2h7M871.5 136.8h7M871.5 134.4h7M871.5 132h7M871.5 129.6h7M871.5 127.2h7M871.5 124.8h7M871.5 122.4h7M871.5 120h7M871.5 117.6h7M871.5 115.2h7M881.5 302.4h7M881.5 300h7M881.5 297.6h7M881.5 295.2h7M881.5 292.8h7M881.5 290.4h7M881.5 288h7M881.5 285.6h7M881.5 283.2h7M881.5 280.8h7M881.5 278.4h7M881.5 276h7M881.5 273.6h7M881.5 271.2h7M881.5 268.8h7M881.5 266.4h7M881.5 264h7M881.5 261.6h7M881.5 259.2h7M881.5 256.8h7M881.5 254.4h7M881.5 252h7M881.5 249.6h7M881.5 247.2h7M881.5 244.8h7M881.5 242.4h7M881.5 240h7M881.5 237.6h7M881.5 235.2h7M881.5 232.8h7M881.5 230.4h7M881.5 228h7M881.5 225.6h7M881.5 223.2h7M881.5 220.8h7M881.5 218.4h7M881.5 216h7M881.5 213.6h7M881.5 211.2h7M881.5 208.8h7M881.5 206.4h7M881.5 204h7M881.5 201.6h7M881.5 199.2h7M881.5 196.8h7M881.5 194.4h7M881.5 192h7M881.5 189.6h7M881.5 187.2h7M881.5 184.8h7M881.5 182.4h7M881.5 180h7M881.5 177.6h7M881.5 175.2h7M881.5 172.8h7M881.5 170.4h7M881.5 168h7M881.5 165.6h7M881.5 163.2h7M881.5 160.8h7M881.5 158.4h7M881.5 156h7M881.5 153.6h7M881.5 151.2h7M881.5 148.8h7M881.5 146.4h7M881.5 144h7M881.5 141.6h7M881.5 139.2h7M881.5 136.8h7M881.5 134.4h7M881.5 132h7M881.5 129.6h7M881.5 127.2h7M881.5 124.8h7M891.5 304.8h7M891.5 302.4h7M891.5 300h7M891.5 297.6h7M891.5 295.2h7M891.5 292.8h7M891.5 290.4h7M891.5 288h7M891.5 285.6h7M891.5 283.2h7M891.5 280.8h7M891.5 278.4h7M891.5 276h7M891.5 273.6h7M891.5 271.2h7M891.5 268.8h7M891.5 266.4h7M891.5 264h7M891.5 261.6h7M891.5 259.2h7M891.5 256.8h7M891.5 254.4h7M891.5 252h7M891.5 249.6h7M891.5 247.2h7M891.5 244.8h7M891.5 242.4h7M891.5 240h7M891.5 237.6h7M891.5 235.2h7M891.5 232.8h7M891.5 230.4h7M891.5 228h7M891.5 225.6h7M891.5 223.2h7M891.5 220.8h7M891.5 218.4h7M891.5 216h7M891.5 213.6h7M891.5 211.2h7M891.5 208.8h7M891.5 206.4h7M891.5 204h7M891.5 201.6h7M891.5 199.2h7M891.5 196.8h7M891.5 194.4h7M891.5 192h7M891.5 189.6h7M891.5 187.2h7M891.5 184.8h7M891.5 182.4h7M891.5 180h7M891.5 177.6h7M891.5 175.2h7M891.5 172.8h7M891.5 170.4h7M891.5 168h7M891.5 165.6h7M891.5 163.2h7M891.5 160.8h7M891.5 158.4h7M891.5 156h7M891.5 153.6h7M891.5 151.2h7M891.5 148.8h7M891.5 146.4h7M891.5 144h7M891.5 141.6h7M891.5 139.2h7M891.5 136.8h7M891.5 134.4h7M891.5 132h7M891.5 129.6h7M891.5 127.2h7M891.5 124.8h7M891.5 122.4h7M891.5 120h7M891.5 117.6h7M891.5 115.2h7M891.5 112.8h7M891.5 110.4h7M891.5 108h7M891.5 105.6h7M891.5 103.2h7M891.5 100.8h7M891.5 98.4h7M901.5 304.8h7M901.5 302.4h7M901.5 300h7M901.5 297.6h7M901.5 295.2h7M901.5 292.8h7M901.5 290.4h7M901.5 288h7M901.5 285.6h7M901.5 283.2h7M901.5 280.8h7M901.5 278.4h7M901.5 276h7M901.5 273.6h7M901.5 271.2h7M901.5 268.8h7M901.5 266.4h7M901.5 264h7M901.5 261.6h7M901.5 259.2h7M901.5 256.8h7M901.5 254.4h7M901.5 252h7M901.5 249.6h7M901.5 247.2h7M901.5 244.8h7M901.5 242.4h7M901.5 240h7M901.5 237.6h7M901.5 235.2h7M901.5 232.8h7M901.5 230.4h7M901.5 228h7M901.5 225.6h7M901.5 223.2h7M901.5 220.8h7M901.5 218.4h7M901.5 216h7M901.5 213.6h7M901.5 211.2h7M901.5 208.8h7M901.5 206.4h7M901.5 204h7M901.5 201.6h7M901.5 199.2h7M901.5 196.8h7M901.5 194.4h7M901.5 192h7M901.5 189.6h7M901.5 187.2h7M901.5 184.8h7M901.5 182.4h7M901.5 180h7M901.5 177.6h7M901.5 175.2h7M901.5 172.8h7M901.5 170.4h7M901.5 168h7M901.5 165.6h7M901.5 163.2h7M901.5 160.8h7M901.5 158.4h7M901.5 156h7M901.5 153.6h7M901.5 151.2h7M901.5 148.8h7M901.5 146.4h7M901.5 144h7M901.5 141.6h7M901.5 139.2h7M901.5 136.8h7M901.5 134.4h7M901.5 132h7M901.5 129.6h7M901.5 127.2h7M911.5 304.8h7M911.5 302.4h7M911.5 300h7M911.5 297.6h7M911.5 295.2h7M911.5 292.8h7M911.5 290.4h7M911.5 288h7M911.5 285.6h7M911.5 283.2h7M911.5 280.8h7M911.5 278.4h7M911.5 276h7M911.5 273.6h7M911.5 271.2h7M911.5 268.8h7M911.5 266.4h7M911.5 264h7M911.5 261.6h7M911.5 259.2h7M911.5 256.8h7M911.5 254.4h7M911.5 252h7M911.5 249.6h7M911.5 247.2h7M911.5 244.8h7M911.5 242.4h7M911.5 240h7M911.5 237.6h7M911.5 235.2h7M911.5 232.8h7M911.5 230.4h7M911.5 228h7M911.5 225.6h7M911.5 223.2h7M911.5 220.8h7M911.5 218.4h7M911.5 216h7M911.5 213.6h7M911.5 211.2h7M911.5 208.8h7M911.5 206.4h7M911.5 204h7M911.5 201.6h7M911.5 199.2h7M911.5 196.8h7M911.5 194.4h7M911.5 192h7M911.5 189.6h7M911.5 187.2h7M911.5 184.8h7M911.5 182.4h7M911.5 180h7M911.5 177.6h7M911.5 175.2h7M911.5 172.8h7M911.5 170.4h7M911.5 168h7M911.5 165.6h7M911.5 163.2h7M911.5 160.8h7M911.5 158.4h7M911.5 156h7M911.5 153.6h7M911.5 151.2h7M911.5 148.8h7M921.5 304.8h7M921.5 302.4h7M921.5 300h7M921.5 297.6h7M921.5 295.2h7M921.5 292.8h7M921.5 290.4h7M921.5 288h7M921.5 285.6h7M921.5 283.2h7M921.5 280.8h7M921.5 278.4h7M921.5 276h7M921.5 273.6h7M921.5 271.2h7M921.5 268.8h7M921.5 266.4h7M921.5 264h7M921.5 261.6h7M921.5 259.2h7M921.5 256.8h7M921.5 254.4h7M921.5 252h7M921.5 249.6h7M921.5 247.2h7M921.5 244.8h7M921.5 242.4h7M921.5 240h7M921.5 237.6h7M921.5 235.2h7M921.5 232.8h7M921.5 230.4h7M921.5 228h7M921.5 225.6h7M921.5 223.2h7M921.5 220.8h7M921.5 218.4h7M921.5 216h7M921.5 213.6h7M921.5 211.2h7M921.5 208.8h7M921.5 206.4h7M921.5 204h7M921.5 201.6h7M921.5 199.2h7M921.5 196.8h7M921.5 194.4h7M921.5 192h7M921.5 189.6h7M921.5 187.2h7M921.5 184.8h7M921.5 182.4h7M921.5 180h7M921.5 177.6h7M921.5 175.2h7M921.5 172.8h7M921.5 170.4h7M921.5 168h7M921.5 165.6h7M921.5 163.2h7M921.5 160.8h7M921.5 158.4h7M921.5 156h7M921.5 153.6h7M921.5 151.2h7M921.5 148.8h7M921.5 146.4h7M921.5 144h7M921.5 141.6h7M921.5 139.2h7M921.5 136.8h7M921.5 134.4h7M921.5 132h7M921.5 129.6h7M921.5 127.2h7M921.5 124.8h7M921.5 122.4h7M921.5 120h7M921.5 117.6h7M921.5 115.2h7M921.5 112.8h7M921.5 110.4h7M921.5 108h7M921.5 105.6h7M931.5 304.8h7M931.5 302.4h7M931.5 300h7M931.5 297.6h7M931.5 295.2h7M931.5 292.8h7M931.5 290.4h7M931.5 288h7M931.5 285.6h7M931.5 283.2h7M931.5 280.8h7M931.5 278.4h7M931.5 276h7M931.5 273.6h7M931.5 271.2h7M931.5 268.8h7M931.5 266.4h7M931.5 264h7M931.5 261.6h7M931.5 259.2h7M931.5 256.8h7M931.5 254.4h7M931.5 252h7M931.5 249.6h7M931.5 247.2h7M931.5 244.8h7M931.5 242.4h7M931.5 240h7M931.5 237.6h7M931.5 235.2h7M931.5 232.8h7M931.5 230.4h7M931.5 228h7M931.5 225.6h7M931.5 223.2h7M931.5 220.8h7M931.5 218.4h7M931.5 216h7M931.5 213.6h7M931.5 211.2h7M931.5 208.8h7M931.5 206.4h7M931.5 204h7M931.5 201.6h7M931.5 199.2h7M931.5 196.8h7M931.5 194.4h7M931.5 192h7M931.5 189.6h7M931.5 187.2h7M931.5 184.8h7M931.5 182.4h7M931.5 180h7M931.5 177.6h7M931.5 175.2h7M931.5 172.8h7M931.5 170.4h7M941.5 304.8h7M941.5 302.4h7M941.5 300h7M941.5 297.6h7M941.5 295.2h7M941.5 292.8h7M941.5 290.4h7M941.5 288h7M941.5 285.6h7M941.5 283.2h7M941.5 280.8h7M941.5 278.4h7M941.5 276h7M941.5 273.6h7M941.5 271.2h7M941.5 268.8h7M941.5 266.4h7M941.5 264h7M941.5 261.6h7M941.5 259.2h7M941.5 256.8h7M941.5 254.4h7M951.5 304.8h7M951.5 302.4h7M951.5 300h7M951.5 297.6h7M951.5 295.2h7M951.5 292.8h7M951.5 290.4h7M951.5 288h7M951.5 285.6h7M951.5 283.2h7M951.5 280.8h7M951.5 278.4h7M951.5 276h7M951.5 273.6h7M951.5 271.2h7M951.5 268.8h7M951.5 266.4h7M951.5 264h7M951.5 261.6h7M951.5 259.2h7M951.5 256.8h7M951.5 254.4h7M951.5 252h7M951.5 249.6h7M951.5 247.2h7M951.5 244.8h7M951.5 242.4h7M951.5 240h7M951.5 237.6h7M951.5 235.2h7M951.5 232.8h7M951.5 230.4h7M951.5 228h7M951.5 225.6h7M951.5 223.2h7M951.5 220.8h7M951.5 218.4h7M951.5 216h7M951.5 213.6h7M951.5 211.2h7M951.5 208.8h7M951.5 206.4h7M951.5 204h7M951.5 201.6h7M951.5 199.2h7M951.5 196.8h7M951.5 194.4h7M951.5 192h7M951.5 189.6h7M951.5 187.2h7M951.5 184.8h7M951.5 182.4h7M951.5 180h7M951.5 177.6h7M951.5 175.2h7M951.5 172.8h7M951.5 170.4h7M951.5 168h7M951.5 165.6h7M951.5 163.2h7M951.5 160.8h7M951.5 158.4h7M951.5 156h7M951.5 153.6h7M951.5 151.2h7M951.5 148.8h7M951.5 146.4h7M951.5 144h7M951.5 141.6h7M951.5 139.2h7M951.5 136.8h7M951.5 134.4h7M951.5 132h7M951.5 129.6h7M951.5 127.2h7M951.5 124.8h7M951.5 122.4h7M951.5 120h7M951.5 117.6h7M951.5 115.2h7M951.5 112.8h7M951.5 110.4h7M951.5 108h7M951.5 105.6h7M951.5 103.2h7M951.5 100.8h7M951.5 98.4h7M951.5 96h7M951.5 93.6h7M951.5 91.2h7M951.5 88.8h7M951.5 86.4h7M951.5 84h7M951.5 81.6h7M951.5 79.2h7M951.5 76.8h7M951.5 74.4h7M951.5 72h7M951.5 69.6h7M951.5 67.2h7M951.5 64.8h7M951.5 62.4h7M951.5 60h7M951.5 57.6h7M951.5 55.2h7M951.5 52.8h7M951.5 50.4h7M951.5 48h7M951.5 45.6h7M951.5 43.2h7M951.5 40.8h7M951.5 38.4h7M951.5 36h7M951.5 33.6h7M951.5 31.2h7M951.5 28.8h7M951.5 26.4h7M951.5 24h7M951.5 21.6h7M951.5 19.2h7M951.5 16.8h7M951.5 14.4h7M951.5 12h7M961.5 304.8h7M961.5 302.4h7M961.5 300h7M961.5 297.6h7M961.5 295.2h7M961.5 292.8h7M961.5 290.4h7M961.5 288h7M961.5 285.6h7M961.5 283.2h7M961.5 280.8h7M961.5 278.4h7M961.5 276h7M961.5 273.6h7M961.5 271.2h7M961.5 268.8h7M961.5 266.4h7M961.5 264h7M961.5 261.6h7M961.5 259.2h7M961.5 256.8h7M961.5 254.4h7M961.5 252h7M961.5 249.6h7M961.5 247.2h7M961.5 244.8h7M961.5 242.4h7M961.5 240h7M961.5 237.6h7M961.5 235.2h7M961.5 232.8h7M961.5 230.4h7M961.5 228h7M961.5 225.6h7M961.5 223.2h7M961.5 220.8h7M961.5 218.4h7M961.5 216h7M961.5 213.6h7M961.5 211.2h7M961.5 208.8h7M961.5 206.4h7M961.5 204h7M961.5 201.6h7M961.5 199.2h7M961.5 196.8h7M961.5 194.4h7M961.5 192h7M961.5 189.6h7M961.5 187.2h7M961.5 184.8h7M961.5 182.4h7M961.5 180h7M961.5 177.6h7M961.5 175.2h7M961.5 172.8h7M961.5 170.4h7M961.5 168h7M961.5 165.6h7M961.5 163.2h7M961.5 160.8h7M961.5 158.4h7M961.5 156h7M961.5 153.6h7M961.5 151.2h7M961.5 148.8h7M961.5 146.4h7M961.5 144h7M961.5 141.6h7M961.5 139.2h7M971.5 304.8h7M971.5 302.4h7M971.5 300h7M971.5 297.6h7M971.5 295.2h7M971.5 292.8h7M971.5 290.4h7M971.5 288h7M971.5 285.6h7M971.5 283.2h7M971.5 280.8h7M971.5 278.4h7M971.5 276h7M971.5 273.6h7M971.5 271.2h7M971.5 268.8h7M971.5 266.4h7M971.5 264h7M971.5 261.6h7M971.5 259.2h7M971.5 256.8h7M971.5 254.4h7M971.5 252h7M971.5 249.6h7M971.5 247.2h7M971.5 244.8h7M971.5 242.4h7M971.5 240h7M971.5 237.6h7M971.5 235.2h7M971.5 232.8h7M971.5 230.4h7M971.5 228h7M971.5 225.6h7M971.5 223.2h7M971.5 220.8h7M971.5 218.4h7M971.5 216h7M971.5 213.6h7M971.5 211.2h7M971.5 208.8h7M971.5 206.4h7M971.5 204h7M971.5 201.6h7M971.5 199.2h7M971.5 196.8h7M971.5 194.4h7M971.5 192h7M971.5 189.6h7M971.5 187.2h7M971.5 184.8h7M971.5 182.4h7M971.5 180h7M971.5 177.6h7M971.5 175.2h7M971.5 172.8h7M971.5 170.4h7M971.5 168h7M981.5 304.8h7M981.5 302.4h7M981.5 300h7M981.5 297.6h7M981.5 295.2h7M981.5 292.8h7M981.5 290.4h7M981.5 288h7M981.5 285.6h7M981.5 283.2h7M981.5 280.8h7M981.5 278.4h7M981.5 276h7M981.5 273.6h7M981.5 271.2h7M981.5 268.8h7M981.5 266.4h7M981.5 264h7M981.5 261.6h7M981.5 259.2h7M981.5 256.8h7M981.5 254.4h7M981.5 252h7M981.5 249.6h7M981.5 247.2h7M981.5 244.8h7M981.5 242.4h7M981.5 240h7M981.5 237.6h7M981.5 235.2h7M981.5 232.8h7M981.5 230.4h7M981.5 228h7M981.5 225.6h7M981.5 223.2h7M981.5 220.8h7M981.5 218.4h7M981.5 216h7M981.5 213.6h7M981.5 211.2h7M981.5 208.8h7M981.5 206.4h7M981.5 204h7M981.5 201.6h7M981.5 199.2h7M981.5 196.8h7M981.5 194.4h7M981.5 192h7M981.5 189.6h7M981.5 187.2h7M981.5 184.8h7M981.5 182.4h7M981.5 180h7M981.5 177.6h7M981.5 175.2h7M981.5 172.8h7M981.5 170.4h7M981.5 168h7M981.5 165.6h7M981.5 163.2h7M991.5 304.8h7M991.5 302.4h7M991.5 300h7M991.5 297.6h7M991.5 295.2h7M991.5 292.8h7M991.5 290.4h7M991.5 288h7M991.5 285.6h7M991.5 283.2h7M991.5 280.8h7M991.5 278.4h7M991.5 276h7M991.5 273.6h7M991.5 271.2h7M991.5 268.8h7M991.5 266.4h7M991.5 264h7M991.5 261.6h7M991.5 259.2h7M991.5 256.8h7M991.5 254.4h7M991.5 252h7M991.5 249.6h7M991.5 247.2h7M991.5 244.8h7M991.5 242.4h7M991.5 240h7M991.5 237.6h7M991.5 235.2h7M991.5 232.8h7M991.5 230.4h7M991.5 228h7M991.5 225.6h7M991.5 223.2h7M991.5 220.8h7M991.5 218.4h7M991.5 216h7M991.5 213.6h7M991.5 211.2h7M991.5 208.8h7M991.5 206.4h7M991.5 204h7M991.5 201.6h7M991.5 199.2h7M991.5 196.8h7M991.5 194.4h7M991.5 192h7M991.5 189.6h7M991.5 187.2h7M991.5 184.8h7M991.5 182.4h7M991.5 180h7M991.5 177.6h7M991.5 175.2h7M991.5 172.8h7M1001.5 304.8h7M1001.5 302.4h7M1001.5 300h7M1001.5 297.6h7M1001.5 295.2h7M1001.5 292.8h7M1001.5 290.4h7M1001.5 288h7M1001.5 285.6h7M1001.5 283.2h7M1001.5 280.8h7M1001.5 278.4h7M1001.5 276h7M1001.5 273.6h7M1001.5 271.2h7M1001.5 268.8h7M1001.5 266.4h7M1001.5 264h7M1001.5 261.6h7M1001.5 259.2h7M1001.5 256.8h7M1001.5 254.4h7M1001.5 252h7M1001.5 249.6h7M1001.5 247.2h7M1001.5 244.8h7M1001.5 242.4h7M1001.5 240h7M1001.5 237.6h7M1001.5 235.2h7M1001.5 232.8h7M1001.5 230.4h7M1001.5 228h7M1011.5 304.8h7M1011.5 302.4h7M1011.5 300h7M1011.5 297.6h7M1011.5 295.2h7M1011.5 292.8h7M1011.5 290.4h7M1011.5 288h7M1011.5 285.6h7M1011.5 283.2h7M1011.5 280.8h7M1011.5 278.4h7M1011.5 276h7M1011.5 273.6h7M1011.5 271.2h7M1011.5 268.8h7M1011.5 266.4h7M1011.5 264h7M1011.5 261.6h7M1011.5 259.2h7M1011.5 256.8h7M1011.5 254.4h7M1011.5 252h7M1011.5 249.6h7M1011.5 247.2h7M1011.5 244.8h7M1011.5 242.4h7M1011.5 240h7M1011.5 237.6h7M1011.5 235.2h7M1011.5 232.8h7M1011.5 230.4h7M1011.5 228h7M1011.5 225.6h7M1011.5 223.2h7M1011.5 220.8h7M1011.5 218.4h7M1011.5 216h7M1021.5 304.8h7M1021.5 302.4h7M1021.5 300h7M1021.5 297.6h7M1021.5 295.2h7M1021.5 292.8h7M1021.5 290.4h7M1021.5 288h7M1021.5 285.6h7M1021.5 283.2h7M1021.5 280.8h7M1021.5 278.4h7M1021.5 276h7M1021.5 273.6h7M1021.5 271.2h7M1021.5 268.8h7M1021.5 266.4h7M1021.5 264h7M1021.5 261.6h7M1021.5 259.2h7M1021.5 256.8h7M1021.5 254.4h7M1021.5 252h7M1021.5 249.6h7M1021.5 247.2h7M1021.5 244.8h7M1021.5 242.4h7M1021.5 240h7M1021.5 237.6h7M1021.5 235.2h7M1021.5 232.8h7M1021.5 230.4h7M1021.5 228h7M1021.5 225.6h7M1021.5 223.2h7M1021.5 220.8h7M1021.5 218.4h7M1021.5 216h7M1021.5 213.6h7M1031.5 304.8h7M1031.5 302.4h7M1031.5 300h7M1031.5 297.6h7M1031.5 295.2h7M1031.5 292.8h7M1031.5 290.4h7M1031.5 288h7M1031.5 285.6h7M1031.5 283.2h7M1031.5 280.8h7M1031.5 278.4h7M1031.5 276h7M1031.5 273.6h7M1031.5 271.2h7M1031.5 268.8h7M1031.5 266.4h7M1031.5 264h7M1031.5 261.6h7M1031.5 259.2h7M1031.5 256.8h7M1031.5 254.4h7M1041.5 304.8h7M1041.5 302.4h7M1041.5 300h7M1041.5 297.6h7M1041.5 295.2h7M1041.5 292.8h7M1041.5 290.4h7M1041.5 288h7M1041.5 285.6h7M1041.5 283.2h7M1041.5 280.8h7M1041.5 278.4h7M1041.5 276h7M1041.5 273.6h7M1041.5 271.2h7M1041.5 268.8h7M1041.5 266.4h7M1041.5 264h7M1041.5 261.6h7M1041.5 259.2h7M1041.5 256.8h7M1041.5 254.4h7M1041.5 252h7M1041.5 249.6h7M1041.5 247.2h7M1041.5 244.8h7M1041.5 242.4h7M1041.5 240h7M1041.5 237.6h7M1041.5 235.2h7M1051.5 304.8h7M1051.5 302.4h7M1051.5 300h7M1051.5 297.6h7M1051.5 295.2h7M1051.5 292.8h7M1051.5 290.4h7M1051.5 288h7M1051.5 285.6h7M1051.5 283.2h7M1051.5 280.8h7M1051.5 278.4h7M1051.5 276h7M1051.5 273.6h7M1051.5 271.2h7M1051.5 268.8h7M1051.5 266.4h7M1051.5 264h7M1051.5 261.6h7M1051.5 259.2h7M1051.5 256.8h7M1051.5 254.4h7M1051.5 252h7M1051.5 249.6h7M1051.5 247.2h7M1051.5 244.8h7M1051.5 242.4h7M1051.5 240h7M1051.5 237.6h7M1051.5 235.2h7M1051.5 232.8h7M1061.5 304.8h7M1061.5 302.4h7M1061.5 300h7M1061.5 297.6h7M1061.5 295.2h7M1061.5 292.8h7M1061.5 290.4h7M1061.5 288h7M1061.5 285.6h7M1061.5 283.2h7M1061.5 280.8h7M1061.5 278.4h7M1061.5 276h7M1061.5 273.6h7M1061.5 271.2h7M1061.5 268.8h7M1061.5 266.4h7M1061.5 264h7M1061.5 261.6h7M1061.5 259.2h7M1061.5 256.8h7M1061.5 254.4h7M1061.5 252h7M1061.5 249.6h7M1061.5 247.2h7M1061.5 244.8h7M1061.5 242.4h7M1061.5 240h7M1061.5 237.6h7M1071.5 304.8h7M1071.5 302.4h7M1071.5 300h7M1071.5 297.6h7M1071.5 295.2h7M1071.5 292.8h7M1071.5 290.4h7M1071.5 288h7M1071.5 285.6h7M1071.5 283.2h7M1071.5 280.8h7M1071.5 278.4h7M1071.5 276h7M1071.5 273.6h7M1071.5 271.2h7M1071.5 268.8h7M1071.5 266.4h7M1071.5 264h7M1071.5 261.6h7M1071.5 259.2h7M1071.5 256.8h7M1071.5 254.4h7M1071.5 252h7M1071.5 249.6h7M1071.5 247.2h7M1071.5 244.8h7M1071.5 242.4h7M1071.5 240h7M1071.5 237.6h7M1071.5 235.2h7M1071.5 232.8h7M1071.5 230.4h7M1071.5 228h7M1081.5 304.8h7M1081.5 302.4h7M1081.5 300h7M1081.5 297.6h7M1081.5 295.2h7M1081.5 292.8h7M1081.5 290.4h7M1081.5 288h7M1081.5 285.6h7M1081.5 283.2h7M1081.5 280.8h7M1081.5 278.4h7M1081.5 276h7M1081.5 273.6h7M1081.5 271.2h7M1081.5 268.8h7M1081.5 266.4h7M1081.5 264h7M1081.5 261.6h7M1081.5 259.2h7M1081.5 256.8h7M1081.5 254.4h7M1081.5 252h7M1081.5 249.6h7M1081.5 247.2h7M1081.5 244.8h7M1081.5 242.4h7M1081.5 240h7M1081.5 237.6h7M1081.5 235.2h7M1081.5 232.8h7M1081.5 230.4h7M1081.5 228h7M1081.5 225.6h7M1081.5 223.2h7M1081.5 220.8h7M1081.5 218.4h7M1081.5 216h7M1081.5 213.6h7M1081.5 211.2h7M1081.5 208.8h7M1091.5 304.8h7M1091.5 302.4h7M1091.5 300h7M1091.5 297.6h7M1091.5 295.2h7M1091.5 292.8h7M1091.5 290.4h7M1091.5 288h7M1091.5 285.6h7M1091.5 283.2h7M1091.5 280.8h7M1091.5 278.4h7M1091.5 276h7M1091.5 273.6h7M1091.5 271.2h7M1091.5 268.8h7M1091.5 266.4h7M1091.5 264h7M1091.5 261.6h7M1091.5 259.2h7M1091.5 256.8h7M1091.5 254.4h7M1091.5 252h7M1091.5 249.6h7M1091.5 247.2h7M1091.5 244.8h7M1091.5 242.4h7M1091.5 240h7M1091.5 237.6h7M1091.5 235.2h7M1091.5 232.8h7M1091.5 230.4h7M1091.5 228h7M1091.5 225.6h7M1091.5 223.2h7M1091.5 220.8h7M1091.5 218.4h7M1091.5 216h7M1091.5 213.6h7M1091.5 211.2h7M1091.5 208.8h7M1091.5 206.4h7M1091.5 204h7M1091.5 201.6h7M1091.5 199.2h7M1101.5 304.8h7M1101.5 302.4h7M1101.5 300h7M1101.5 297.6h7M1101.5 295.2h7M1101.5 292.8h7M1101.5 290.4h7M1101.5 288h7M1101.5 285.6h7M1101.5 283.2h7M1101.5 280.8h7M1101.5 278.4h7M1111.5 304.8h7M1111.5 302.4h7M1111.5 300h7M1111.5 297.6h7M1111.5 295.2h7M1111.5 292.8h7M1111.5 290.4h7M1111.5 288h7M1111.5 285.6h7M1111.5 283.2h7M1111.5 280.8h7M1111.5 278.4h7M1111.5 276h7M1111.5 273.6h7M1111.5 271.2h7M1111.5 268.8h7M1111.5 266.4h7M1111.5 264h7M1111.5 261.6h7M1111.5 259.2h7M1111.5 256.8h7M1111.5 254.4h7M1111.5 252h7M1111.5 249.6h7M1111.5 247.2h7M1111.5 244.8h7M1111.5 242.4h7M1111.5 240h7M1111.5 237.6h7M1111.5 235.2h7M1111.5 232.8h7M1111.5 230.4h7M1111.5 228h7M1111.5 225.6h7M1111.5 223.2h7M1111.5 220.8h7M1111.5 218.4h7M1111.5 216h7M1111.5 213.6h7M1111.5 211.2h7M1111.5 208.8h7M1121.5 304.8h7M1121.5 302.4h7M1121.5 300h7M1121.5 297.6h7M1121.5 295.2h7M1121.5 292.8h7M1121.5 290.4h7M1121.5 288h7M1121.5 285.6h7M1121.5 283.2h7M1121.5 280.8h7M1121.5 278.4h7M1121.5 276h7M1121.5 273.6h7M1121.5 271.2h7M1121.5 268.8h7M1121.5 266.4h7M1121.5 264h7M1121.5 261.6h7M1121.5 259.2h7M1121.5 256.8h7M1121.5 254.4h7M1121.5 252h7M1121.5 249.6h7M1121.5 247.2h7M1121.5 244.8h7M1121.5 242.4h7M1121.5 240h7M1121.5 237.6h7M1121.5 235.2h7M1121.5 232.8h7M1121.5 230.4h7M1121.5 228h7M1121.5 225.6h7M1121.5 223.2h7M1121.5 220.8h7M1121.5 218.4h7M1121.5 216h7M1121.5 213.6h7M1121.5 211.2h7M1121.5 208.8h7M1121.5 206.4h7M1121.5 204h7M1121.5 201.6h7M1121.5 199.2h7M1121.5 196.8h7M1121.5 194.4h7M1121.5 192h7M1121.5 189.6h7M1121.5 187.2h7M1121.5 184.8h7M1131.5 304.8h7M1131.5 302.4h7M1131.5 300h7M1131.5 297.6h7M1131.5 295.2h7M1131.5 292.8h7M1131.5 290.4h7M1131.5 288h7M1131.5 285.6h7M1131.5 283.2h7M1131.5 280.8h7M1131.5 278.4h7M1131.5 276h7M1131.5 273.6h7M1131.5 271.2h7M1131.5 268.8h7M1131.5 266.4h7M1131.5 264h7M1131.5 261.6h7M1131.5 259.2h7M1131.5 256.8h7M1131.5 254.4h7M1131.5 252h7M1131.5 249.6h7M1131.5 247.2h7M1131.5 244.8h7M1131.5 242.4h7M1131.5 240h7M1131.5 237.6h7M1131.5 235.2h7M1131.5 232.8h7M1131.5 230.4h7M1131.5 228h7M1131.5 225.6h7M1131.5 223.2h7M1131.5 220.8h7M1131.5 218.4h7M1131.5 216h7M1131.5 213.6h7M1131.5 211.2h7M1131.5 208.8h7M1131.5 206.4h7M1131.5 204h7M1131.5 201.6h7M1131.5 199.2h7M1131.5 196.8h7M1131.5 194.4h7M1131.5 192h7M1131.5 189.6h7M1131.5 187.2h7M1131.5 184.8h7M1131.5 182.4h7M1131.5 180h7M1131.5 177.6h7M1131.5 175.2h7M1131.5 172.8h7M1131.5 170.4h7M1131.5 168h7M1131.5 165.6h7M1131.5 163.2h7M1131.5 160.8h7M1131.5 158.4h7M1131.5 156h7M1131.5 153.6h7M1131.5 151.2h7M1131.5 148.8h7M1131.5 146.4h7M1131.5 144h7" fill="none" stroke="#6b7079" stroke-width="1.5"></path>
-<path d="M3.5 288h3M3.5 285.6h3M3.5 283.2h3M3.5 280.8h3M3.5 278.4h3M3.5 276h3M23.5 283.2h3M23.5 280.8h3M23.5 278.4h3M33.5 302.4h3M43.5 295.2h3M153.5 232.8h3M153.5 230.4h3M153.5 228h3M173.5 240h3M213.5 261.6h3M223.5 199.2h3M243.5 252h3M303.5 213.6h3M323.5 300h3M333.5 235.2h3M553.5 204h3M583.5 158.4h3M583.5 156h3M583.5 153.6h3M583.5 151.2h3M583.5 148.8h3M583.5 146.4h3M583.5 144h3M583.5 141.6h3M583.5 139.2h3M583.5 136.8h3M583.5 134.4h3M583.5 132h3M583.5 129.6h3M583.5 127.2h3M583.5 124.8h3M583.5 122.4h3M583.5 120h3M583.5 117.6h3M583.5 115.2h3M583.5 112.8h3M583.5 110.4h3M583.5 108h3M583.5 105.6h3M583.5 103.2h3M583.5 100.8h3M583.5 98.4h3M583.5 96h3M583.5 93.6h3M583.5 91.2h3M583.5 88.8h3M583.5 86.4h3M583.5 84h3M583.5 81.6h3M583.5 79.2h3M583.5 76.8h3M583.5 74.4h3M583.5 72h3M583.5 69.6h3M583.5 67.2h3M583.5 64.8h3M583.5 62.4h3M583.5 60h3M583.5 57.6h3M583.5 55.2h3M583.5 52.8h3M583.5 50.4h3M583.5 48h3M583.5 45.6h3M583.5 43.2h3M583.5 40.8h3M583.5 38.4h3M583.5 36h3M583.5 33.6h3M583.5 31.2h3M583.5 28.8h3M583.5 26.4h3M583.5 24h3M583.5 21.6h3M583.5 19.2h3M583.5 16.8h3M583.5 14.4h3M583.5 12h3M583.5 9.6h3M583.5 7.2h3M763.5 165.6h3M813.5 124.8h3M833.5 141.6h3M833.5 139.2h3M833.5 136.8h3M843.5 127.2h3M853.5 117.6h3M933.5 168h3M933.5 165.6h3M953.5 9.6h3" fill="none" stroke="#6b7079" stroke-width="1.5"></path>
-<path d="M1.5 304.8h7M1.5 302.4h7M1.5 300h7M1.5 297.6h7M1.5 295.2h7M1.5 292.8h7M1.5 290.4h7M11.5 304.8h7M11.5 302.4h7M11.5 300h7M21.5 304.8h7M21.5 302.4h7M21.5 300h7M21.5 297.6h7M21.5 295.2h7M31.5 304.8h7M41.5 304.8h7M41.5 302.4h7M41.5 300h7M51.5 304.8h7M51.5 302.4h7M51.5 300h7M71.5 304.8h7M71.5 302.4h7M71.5 300h7M71.5 297.6h7M71.5 295.2h7M71.5 292.8h7M71.5 290.4h7M71.5 288h7M71.5 285.6h7M81.5 304.8h7M91.5 304.8h7M91.5 302.4h7M91.5 300h7M101.5 304.8h7M101.5 302.4h7M101.5 300h7M101.5 297.6h7M111.5 304.8h7M111.5 302.4h7M111.5 300h7M111.5 297.6h7M111.5 295.2h7M111.5 292.8h7M111.5 290.4h7M111.5 288h7M111.5 285.6h7M111.5 283.2h7M111.5 280.8h7M111.5 278.4h7M111.5 276h7M121.5 304.8h7M121.5 302.4h7M121.5 300h7M121.5 297.6h7M151.5 304.8h7M151.5 302.4h7M151.5 300h7M151.5 297.6h7M151.5 295.2h7M151.5 292.8h7M151.5 290.4h7M151.5 288h7M151.5 285.6h7M151.5 283.2h7M151.5 280.8h7M151.5 278.4h7M151.5 276h7M151.5 273.6h7M151.5 271.2h7M151.5 268.8h7M151.5 266.4h7M151.5 264h7M151.5 261.6h7M151.5 259.2h7M161.5 304.8h7M171.5 304.8h7M171.5 302.4h7M171.5 300h7M171.5 297.6h7M171.5 295.2h7M171.5 292.8h7M171.5 290.4h7M181.5 304.8h7M181.5 302.4h7M181.5 300h7M181.5 297.6h7M181.5 295.2h7M191.5 304.8h7M191.5 302.4h7M191.5 300h7M191.5 297.6h7M191.5 295.2h7M191.5 292.8h7M191.5 290.4h7M191.5 288h7M191.5 285.6h7M191.5 283.2h7M191.5 280.8h7M191.5 278.4h7M191.5 276h7M191.5 273.6h7M191.5 271.2h7M201.5 304.8h7M201.5 302.4h7M201.5 300h7M201.5 297.6h7M201.5 295.2h7M201.5 292.8h7M201.5 290.4h7M211.5 304.8h7M211.5 302.4h7M211.5 300h7M211.5 297.6h7M211.5 295.2h7M211.5 292.8h7M211.5 290.4h7M221.5 304.8h7M221.5 302.4h7M221.5 300h7M221.5 297.6h7M221.5 295.2h7M221.5 292.8h7M221.5 290.4h7M221.5 288h7M221.5 285.6h7M221.5 283.2h7M221.5 280.8h7M221.5 278.4h7M221.5 276h7M221.5 273.6h7M221.5 271.2h7M221.5 268.8h7M221.5 266.4h7M221.5 264h7M221.5 261.6h7M221.5 259.2h7M231.5 304.8h7M231.5 302.4h7M231.5 300h7M231.5 297.6h7M231.5 295.2h7M231.5 292.8h7M231.5 290.4h7M231.5 288h7M231.5 285.6h7M231.5 283.2h7M231.5 280.8h7M231.5 278.4h7M241.5 304.8h7M241.5 302.4h7M241.5 300h7M241.5 297.6h7M241.5 295.2h7M241.5 292.8h7M241.5 290.4h7M241.5 288h7M241.5 285.6h7M241.5 283.2h7M241.5 280.8h7M241.5 278.4h7M241.5 276h7M241.5 273.6h7M241.5 271.2h7M241.5 268.8h7M261.5 304.8h7M261.5 302.4h7M261.5 300h7M261.5 297.6h7M271.5 304.8h7M271.5 302.4h7M271.5 300h7M281.5 304.8h7M281.5 302.4h7M281.5 300h7M281.5 297.6h7M281.5 295.2h7M281.5 292.8h7M281.5 290.4h7M281.5 288h7M281.5 285.6h7M281.5 283.2h7M281.5 280.8h7M281.5 278.4h7M281.5 276h7M281.5 273.6h7M281.5 271.2h7M281.5 268.8h7M281.5 266.4h7M281.5 264h7M281.5 261.6h7M281.5 259.2h7M281.5 256.8h7M281.5 254.4h7M281.5 252h7M281.5 249.6h7M281.5 247.2h7M281.5 244.8h7M291.5 304.8h7M291.5 302.4h7M291.5 300h7M291.5 297.6h7M291.5 295.2h7M291.5 292.8h7M291.5 290.4h7M291.5 288h7M301.5 304.8h7M301.5 302.4h7M301.5 300h7M301.5 297.6h7M301.5 295.2h7M301.5 292.8h7M301.5 290.4h7M301.5 288h7M301.5 285.6h7M301.5 283.2h7M311.5 304.8h7M311.5 302.4h7M311.5 300h7M311.5 297.6h7M311.5 295.2h7M311.5 292.8h7M311.5 290.4h7M311.5 288h7M311.5 285.6h7M311.5 283.2h7M311.5 280.8h7M311.5 278.4h7M321.5 304.8h7M321.5 302.4h7M331.5 304.8h7M331.5 302.4h7M331.5 300h7M331.5 297.6h7M331.5 295.2h7M331.5 292.8h7M331.5 290.4h7M331.5 288h7M331.5 285.6h7M341.5 304.8h7M341.5 302.4h7M351.5 304.8h7M351.5 302.4h7M351.5 300h7M361.5 304.8h7M361.5 302.4h7M361.5 300h7M361.5 297.6h7M361.5 295.2h7M361.5 292.8h7M371.5 304.8h7M381.5 304.8h7M381.5 302.4h7M381.5 300h7M381.5 297.6h7M381.5 295.2h7M381.5 292.8h7M381.5 290.4h7M381.5 288h7M381.5 285.6h7M381.5 283.2h7M381.5 280.8h7M381.5 278.4h7M381.5 276h7M381.5 273.6h7M381.5 271.2h7M381.5 268.8h7M381.5 266.4h7M381.5 264h7M381.5 261.6h7M381.5 259.2h7M381.5 256.8h7M381.5 254.4h7M381.5 252h7M381.5 249.6h7M381.5 247.2h7M381.5 244.8h7M381.5 242.4h7M381.5 240h7M381.5 237.6h7M381.5 235.2h7M381.5 232.8h7M381.5 230.4h7M381.5 228h7M381.5 225.6h7M381.5 223.2h7M381.5 220.8h7M381.5 218.4h7M381.5 216h7M381.5 213.6h7M381.5 211.2h7M381.5 208.8h7M381.5 206.4h7M401.5 304.8h7M401.5 302.4h7M401.5 300h7M401.5 297.6h7M401.5 295.2h7M401.5 292.8h7M401.5 290.4h7M401.5 288h7M401.5 285.6h7M401.5 283.2h7M401.5 280.8h7M401.5 278.4h7M401.5 276h7M401.5 273.6h7M401.5 271.2h7M401.5 268.8h7M401.5 266.4h7M401.5 264h7M401.5 261.6h7M401.5 259.2h7M421.5 304.8h7M421.5 302.4h7M421.5 300h7M421.5 297.6h7M421.5 295.2h7M421.5 292.8h7M421.5 290.4h7M421.5 288h7M421.5 285.6h7M421.5 283.2h7M421.5 280.8h7M421.5 278.4h7M421.5 276h7M421.5 273.6h7M421.5 271.2h7M421.5 268.8h7M421.5 266.4h7M421.5 264h7M421.5 261.6h7M421.5 259.2h7M431.5 304.8h7M431.5 302.4h7M431.5 300h7M431.5 297.6h7M431.5 295.2h7M431.5 292.8h7M431.5 290.4h7M431.5 288h7M431.5 285.6h7M431.5 283.2h7M431.5 280.8h7M431.5 278.4h7M441.5 304.8h7M441.5 302.4h7M441.5 300h7M441.5 297.6h7M441.5 295.2h7M441.5 292.8h7M441.5 290.4h7M441.5 288h7M441.5 285.6h7M441.5 283.2h7M441.5 280.8h7M441.5 278.4h7M441.5 276h7M441.5 273.6h7M441.5 271.2h7M441.5 268.8h7M441.5 266.4h7M441.5 264h7M441.5 261.6h7M441.5 259.2h7M441.5 256.8h7M441.5 254.4h7M451.5 304.8h7M451.5 302.4h7M451.5 300h7M451.5 297.6h7M451.5 295.2h7M451.5 292.8h7M451.5 290.4h7M451.5 288h7M451.5 285.6h7M451.5 283.2h7M451.5 280.8h7M451.5 278.4h7M451.5 276h7M451.5 273.6h7M451.5 271.2h7M451.5 268.8h7M451.5 266.4h7M451.5 264h7M451.5 261.6h7M451.5 259.2h7M451.5 256.8h7M451.5 254.4h7M461.5 304.8h7M461.5 302.4h7M461.5 300h7M461.5 297.6h7M461.5 295.2h7M461.5 292.8h7M461.5 290.4h7M461.5 288h7M461.5 285.6h7M461.5 283.2h7M461.5 280.8h7M461.5 278.4h7M461.5 276h7M461.5 273.6h7M461.5 271.2h7M461.5 268.8h7M461.5 266.4h7M461.5 264h7M461.5 261.6h7M461.5 259.2h7M461.5 256.8h7M461.5 254.4h7M461.5 252h7M461.5 249.6h7M461.5 247.2h7M461.5 244.8h7M461.5 242.4h7M461.5 240h7M471.5 304.8h7M471.5 302.4h7M471.5 300h7M471.5 297.6h7M471.5 295.2h7M471.5 292.8h7M471.5 290.4h7M471.5 288h7M481.5 304.8h7M481.5 302.4h7M481.5 300h7M481.5 297.6h7M481.5 295.2h7M481.5 292.8h7M481.5 290.4h7M481.5 288h7M481.5 285.6h7M481.5 283.2h7M481.5 280.8h7M481.5 278.4h7M481.5 276h7M481.5 273.6h7M481.5 271.2h7M481.5 268.8h7M481.5 266.4h7M481.5 264h7M481.5 261.6h7M481.5 259.2h7M481.5 256.8h7M481.5 254.4h7M481.5 252h7M481.5 249.6h7M481.5 247.2h7M481.5 244.8h7M481.5 242.4h7M481.5 240h7M481.5 237.6h7M481.5 235.2h7M481.5 232.8h7M481.5 230.4h7M481.5 228h7M481.5 225.6h7M481.5 223.2h7M481.5 220.8h7M481.5 218.4h7M481.5 216h7M481.5 213.6h7M481.5 211.2h7M481.5 208.8h7M481.5 206.4h7M481.5 204h7M481.5 201.6h7M481.5 199.2h7M491.5 304.8h7M491.5 302.4h7M491.5 300h7M491.5 297.6h7M491.5 295.2h7M491.5 292.8h7M491.5 290.4h7M491.5 288h7M501.5 304.8h7M501.5 302.4h7M501.5 300h7M501.5 297.6h7M501.5 295.2h7M501.5 292.8h7M501.5 290.4h7M501.5 288h7M501.5 285.6h7M501.5 283.2h7M501.5 280.8h7M501.5 278.4h7M501.5 276h7M501.5 273.6h7M501.5 271.2h7M501.5 268.8h7M501.5 266.4h7M501.5 264h7M501.5 261.6h7M501.5 259.2h7M501.5 256.8h7M501.5 254.4h7M501.5 252h7M501.5 249.6h7M501.5 247.2h7M501.5 244.8h7M501.5 242.4h7M511.5 304.8h7M511.5 302.4h7M511.5 300h7M511.5 297.6h7M511.5 295.2h7M511.5 292.8h7M511.5 290.4h7M511.5 288h7M511.5 285.6h7M511.5 283.2h7M511.5 280.8h7M511.5 278.4h7M511.5 276h7M511.5 273.6h7M521.5 304.8h7M521.5 302.4h7M521.5 300h7M521.5 297.6h7M521.5 295.2h7M521.5 292.8h7M521.5 290.4h7M521.5 288h7M521.5 285.6h7M521.5 283.2h7M521.5 280.8h7M521.5 278.4h7M521.5 276h7M521.5 273.6h7M521.5 271.2h7M521.5 268.8h7M521.5 266.4h7M521.5 264h7M521.5 261.6h7M521.5 259.2h7M521.5 256.8h7M521.5 254.4h7M521.5 252h7M531.5 304.8h7M531.5 302.4h7M531.5 300h7M531.5 297.6h7M531.5 295.2h7M531.5 292.8h7M531.5 290.4h7M531.5 288h7M531.5 285.6h7M531.5 283.2h7M531.5 280.8h7M531.5 278.4h7M531.5 276h7M531.5 273.6h7M531.5 271.2h7M531.5 268.8h7M541.5 304.8h7M541.5 302.4h7M541.5 300h7M541.5 297.6h7M541.5 295.2h7M541.5 292.8h7M541.5 290.4h7M541.5 288h7M541.5 285.6h7M541.5 283.2h7M541.5 280.8h7M551.5 304.8h7M551.5 302.4h7M551.5 300h7M551.5 297.6h7M551.5 295.2h7M551.5 292.8h7M551.5 290.4h7M551.5 288h7M551.5 285.6h7M551.5 283.2h7M551.5 280.8h7M551.5 278.4h7M551.5 276h7M551.5 273.6h7M561.5 304.8h7M561.5 302.4h7M561.5 300h7M561.5 297.6h7M561.5 295.2h7M561.5 292.8h7M561.5 290.4h7M561.5 288h7M561.5 285.6h7M561.5 283.2h7M561.5 280.8h7M561.5 278.4h7M561.5 276h7M561.5 273.6h7M561.5 271.2h7M561.5 268.8h7M561.5 266.4h7M561.5 264h7M561.5 261.6h7M571.5 304.8h7M571.5 302.4h7M571.5 300h7M571.5 297.6h7M571.5 295.2h7M571.5 292.8h7M571.5 290.4h7M571.5 288h7M571.5 285.6h7M571.5 283.2h7M571.5 280.8h7M571.5 278.4h7M571.5 276h7M571.5 273.6h7M571.5 271.2h7M571.5 268.8h7M571.5 266.4h7M571.5 264h7M571.5 261.6h7M571.5 259.2h7M581.5 304.8h7M581.5 302.4h7M581.5 300h7M581.5 297.6h7M581.5 295.2h7M581.5 292.8h7M581.5 290.4h7M581.5 288h7M581.5 285.6h7M581.5 283.2h7M591.5 304.8h7M591.5 302.4h7M591.5 300h7M591.5 297.6h7M591.5 295.2h7M591.5 292.8h7M591.5 290.4h7M601.5 304.8h7M601.5 302.4h7M601.5 300h7M601.5 297.6h7M601.5 295.2h7M601.5 292.8h7M601.5 290.4h7M601.5 288h7M601.5 285.6h7M601.5 283.2h7M601.5 280.8h7M601.5 278.4h7M601.5 276h7M601.5 273.6h7M611.5 304.8h7M611.5 302.4h7M611.5 300h7M611.5 297.6h7M611.5 295.2h7M621.5 304.8h7M621.5 302.4h7M621.5 300h7M621.5 297.6h7M621.5 295.2h7M621.5 292.8h7M631.5 304.8h7M631.5 302.4h7M631.5 300h7M631.5 297.6h7M631.5 295.2h7M631.5 292.8h7M631.5 290.4h7M631.5 288h7M631.5 285.6h7M631.5 283.2h7M631.5 280.8h7M631.5 278.4h7M631.5 276h7M631.5 273.6h7M631.5 271.2h7M631.5 268.8h7M631.5 266.4h7M631.5 264h7M631.5 261.6h7M641.5 304.8h7M641.5 302.4h7M641.5 300h7M641.5 297.6h7M641.5 295.2h7M641.5 292.8h7M641.5 290.4h7M641.5 288h7M651.5 304.8h7M651.5 302.4h7M651.5 300h7M651.5 297.6h7M651.5 295.2h7M651.5 292.8h7M651.5 290.4h7M651.5 288h7M651.5 285.6h7M651.5 283.2h7M651.5 280.8h7M651.5 278.4h7M661.5 304.8h7M661.5 302.4h7M661.5 300h7M661.5 297.6h7M661.5 295.2h7M661.5 292.8h7M661.5 290.4h7M661.5 288h7M671.5 304.8h7M671.5 302.4h7M671.5 300h7M681.5 304.8h7M681.5 302.4h7M681.5 300h7M681.5 297.6h7M681.5 295.2h7M681.5 292.8h7M691.5 304.8h7M691.5 302.4h7M691.5 300h7M691.5 297.6h7M691.5 295.2h7M691.5 292.8h7M691.5 290.4h7M691.5 288h7M691.5 285.6h7M691.5 283.2h7M691.5 280.8h7M691.5 278.4h7M691.5 276h7M691.5 273.6h7M701.5 304.8h7M701.5 302.4h7M701.5 300h7M701.5 297.6h7M701.5 295.2h7M701.5 292.8h7M711.5 304.8h7M721.5 304.8h7M721.5 302.4h7M721.5 300h7M721.5 297.6h7M731.5 304.8h7M731.5 302.4h7M731.5 300h7M731.5 297.6h7M731.5 295.2h7M731.5 292.8h7M731.5 290.4h7M731.5 288h7M741.5 304.8h7M741.5 302.4h7M751.5 304.8h7M751.5 302.4h7M751.5 300h7M751.5 297.6h7M751.5 295.2h7M751.5 292.8h7M751.5 290.4h7M761.5 304.8h7M761.5 302.4h7M761.5 300h7M761.5 297.6h7M761.5 295.2h7M761.5 292.8h7M761.5 290.4h7M771.5 304.8h7M771.5 302.4h7M771.5 300h7M771.5 297.6h7M781.5 304.8h7M781.5 302.4h7M781.5 300h7M781.5 297.6h7M781.5 295.2h7M781.5 292.8h7M781.5 290.4h7M791.5 304.8h7M791.5 302.4h7M791.5 300h7M791.5 297.6h7M791.5 295.2h7M791.5 292.8h7M791.5 290.4h7M791.5 288h7M801.5 304.8h7M801.5 302.4h7M801.5 300h7M801.5 297.6h7M801.5 295.2h7M801.5 292.8h7M801.5 290.4h7M801.5 288h7M801.5 285.6h7M801.5 283.2h7M821.5 304.8h7M821.5 302.4h7M831.5 304.8h7M831.5 302.4h7M831.5 300h7M831.5 297.6h7M841.5 304.8h7M841.5 302.4h7M841.5 300h7M841.5 297.6h7M841.5 295.2h7M851.5 304.8h7M851.5 302.4h7M851.5 300h7M851.5 297.6h7M871.5 304.8h7M881.5 304.8h7" fill="none" stroke="#fff" stroke-width="1.5"></path>
-<path d="M1.5 311.2h7M1.5 313.6h7M1.5 316h7M1.5 318.4h7M1.5 320.8h7M1.5 323.2h7M1.5 325.6h7M1.5 328h7M1.5 330.4h7M1.5 332.8h7M1.5 335.2h7M1.5 337.6h7M1.5 340h7M1.5 342.4h7M1.5 344.8h7M1.5 347.2h7M11.5 311.2h7M11.5 313.6h7M11.5 316h7M11.5 318.4h7M21.5 311.2h7M21.5 313.6h7M21.5 316h7M21.5 318.4h7M31.5 311.2h7M31.5 313.6h7M41.5 311.2h7M41.5 313.6h7M41.5 316h7M41.5 318.4h7M41.5 320.8h7M41.5 323.2h7M51.5 311.2h7M51.5 313.6h7M51.5 316h7M51.5 318.4h7M51.5 320.8h7M51.5 323.2h7M61.5 311.2h7M61.5 313.6h7M61.5 316h7M61.5 318.4h7M61.5 320.8h7M61.5 323.2h7M61.5 325.6h7M61.5 328h7M71.5 311.2h7M71.5 313.6h7M71.5 316h7M71.5 318.4h7M71.5 320.8h7M71.5 323.2h7M71.5 325.6h7M71.5 328h7M71.5 330.4h7M71.5 332.8h7M71.5 335.2h7M71.5 337.6h7M71.5 340h7M71.5 342.4h7M71.5 344.8h7M71.5 347.2h7M71.5 349.6h7M81.5 311.2h7M81.5 313.6h7M81.5 316h7M81.5 318.4h7M91.5 311.2h7M91.5 313.6h7M91.5 316h7M91.5 318.4h7M91.5 320.8h7M91.5 323.2h7M101.5 311.2h7M101.5 313.6h7M101.5 316h7M101.5 318.4h7M101.5 320.8h7M101.5 323.2h7M101.5 325.6h7M101.5 328h7M101.5 330.4h7M101.5 332.8h7M101.5 335.2h7M101.5 337.6h7M101.5 340h7M111.5 311.2h7M111.5 313.6h7M111.5 316h7M111.5 318.4h7M111.5 320.8h7M121.5 311.2h7M121.5 313.6h7M121.5 316h7M121.5 318.4h7M121.5 320.8h7M121.5 323.2h7M121.5 325.6h7M131.5 311.2h7M131.5 313.6h7M131.5 316h7M131.5 318.4h7M151.5 311.2h7M151.5 313.6h7M151.5 316h7M151.5 318.4h7M151.5 320.8h7M151.5 323.2h7M151.5 325.6h7M151.5 328h7M151.5 330.4h7M151.5 332.8h7M151.5 335.2h7M151.5 337.6h7M151.5 340h7M151.5 342.4h7M151.5 344.8h7M151.5 347.2h7M151.5 349.6h7M151.5 352h7M151.5 354.4h7M151.5 356.8h7M151.5 359.2h7M151.5 361.6h7M151.5 364h7M151.5 366.4h7M151.5 368.8h7M151.5 371.2h7M151.5 373.6h7M151.5 376h7M151.5 378.4h7M151.5 380.8h7M151.5 383.2h7M151.5 385.6h7M151.5 388h7M151.5 390.4h7M161.5 311.2h7M171.5 311.2h7M171.5 313.6h7M171.5 316h7M171.5 318.4h7M171.5 320.8h7M171.5 323.2h7M171.5 325.6h7M171.5 328h7M181.5 311.2h7M181.5 313.6h7M181.5 316h7M181.5 318.4h7M181.5 320.8h7M181.5 323.2h7M181.5 325.6h7M191.5 311.2h7M191.5 313.6h7M191.5 316h7M191.5 318.4h7M191.5 320.8h7M191.5 323.2h7M191.5 325.6h7M201.5 311.2h7M201.5 313.6h7M201.5 316h7M201.5 318.4h7M201.5 320.8h7M201.5 323.2h7M211.5 311.2h7M211.5 313.6h7M211.5 316h7M211.5 318.4h7M211.5 320.8h7M211.5 323.2h7M211.5 325.6h7M211.5 328h7M211.5 330.4h7M211.5 332.8h7M211.5 335.2h7M211.5 337.6h7M211.5 340h7M211.5 342.4h7M211.5 344.8h7M211.5 347.2h7M211.5 349.6h7M221.5 311.2h7M221.5 313.6h7M221.5 316h7M221.5 318.4h7M221.5 320.8h7M221.5 323.2h7M221.5 325.6h7M221.5 328h7M221.5 330.4h7M221.5 332.8h7M221.5 335.2h7M221.5 337.6h7M221.5 340h7M221.5 342.4h7M221.5 344.8h7M221.5 347.2h7M231.5 311.2h7M231.5 313.6h7M231.5 316h7M231.5 318.4h7M231.5 320.8h7M231.5 323.2h7M231.5 325.6h7M231.5 328h7M231.5 330.4h7M231.5 332.8h7M231.5 335.2h7M231.5 337.6h7M231.5 340h7M231.5 342.4h7M231.5 344.8h7M231.5 347.2h7M241.5 311.2h7M241.5 313.6h7M241.5 316h7M241.5 318.4h7M241.5 320.8h7M241.5 323.2h7M241.5 325.6h7M241.5 328h7M241.5 330.4h7M241.5 332.8h7M241.5 335.2h7M241.5 337.6h7M241.5 340h7M241.5 342.4h7M241.5 344.8h7M241.5 347.2h7M251.5 311.2h7M251.5 313.6h7M251.5 316h7M251.5 318.4h7M251.5 320.8h7M251.5 323.2h7M261.5 311.2h7M261.5 313.6h7M261.5 316h7M261.5 318.4h7M261.5 320.8h7M271.5 311.2h7M271.5 313.6h7M271.5 316h7M271.5 318.4h7M271.5 320.8h7M281.5 311.2h7M281.5 313.6h7M281.5 316h7M281.5 318.4h7M281.5 320.8h7M281.5 323.2h7M281.5 325.6h7M281.5 328h7M281.5 330.4h7M281.5 332.8h7M281.5 335.2h7M281.5 337.6h7M281.5 340h7M281.5 342.4h7M281.5 344.8h7M281.5 347.2h7M281.5 349.6h7M281.5 352h7M281.5 354.4h7M281.5 356.8h7M281.5 359.2h7M281.5 361.6h7M281.5 364h7M281.5 366.4h7M281.5 368.8h7M291.5 311.2h7M291.5 313.6h7M291.5 316h7M291.5 318.4h7M291.5 320.8h7M291.5 323.2h7M291.5 325.6h7M291.5 328h7M291.5 330.4h7M291.5 332.8h7M291.5 335.2h7M291.5 337.6h7M291.5 340h7M291.5 342.4h7M291.5 344.8h7M291.5 347.2h7M291.5 349.6h7M291.5 352h7M291.5 354.4h7M291.5 356.8h7M301.5 311.2h7M301.5 313.6h7M301.5 316h7M301.5 318.4h7M301.5 320.8h7M301.5 323.2h7M301.5 325.6h7M301.5 328h7M311.5 311.2h7M311.5 313.6h7M311.5 316h7M311.5 318.4h7M311.5 320.8h7M311.5 323.2h7M311.5 325.6h7M311.5 328h7M311.5 330.4h7M311.5 332.8h7M321.5 311.2h7M331.5 311.2h7M331.5 313.6h7M331.5 316h7M331.5 318.4h7M331.5 320.8h7M331.5 323.2h7M331.5 325.6h7M331.5 328h7M331.5 330.4h7M331.5 332.8h7M331.5 335.2h7M331.5 337.6h7M331.5 340h7M331.5 342.4h7M331.5 344.8h7M331.5 347.2h7M341.5 311.2h7M341.5 313.6h7M341.5 316h7M341.5 318.4h7M341.5 320.8h7M341.5 323.2h7M341.5 325.6h7M351.5 311.2h7M351.5 313.6h7M351.5 316h7M361.5 311.2h7M361.5 313.6h7M361.5 316h7M361.5 318.4h7M361.5 320.8h7M371.5 311.2h7M371.5 313.6h7M371.5 316h7M371.5 318.4h7M371.5 320.8h7M371.5 323.2h7M371.5 325.6h7M381.5 311.2h7M381.5 313.6h7M381.5 316h7M381.5 318.4h7M381.5 320.8h7M381.5 323.2h7M381.5 325.6h7M381.5 328h7M381.5 330.4h7M381.5 332.8h7M381.5 335.2h7M381.5 337.6h7M381.5 340h7M381.5 342.4h7M381.5 344.8h7M381.5 347.2h7M381.5 349.6h7M381.5 352h7M401.5 311.2h7M401.5 313.6h7M401.5 316h7M401.5 318.4h7M401.5 320.8h7M401.5 323.2h7M401.5 325.6h7M401.5 328h7M401.5 330.4h7M401.5 332.8h7M401.5 335.2h7M401.5 337.6h7M401.5 340h7M401.5 342.4h7M421.5 311.2h7M421.5 313.6h7M421.5 316h7M421.5 318.4h7M421.5 320.8h7M421.5 323.2h7M421.5 325.6h7M421.5 328h7M421.5 330.4h7M421.5 332.8h7M421.5 335.2h7M421.5 337.6h7M421.5 340h7M421.5 342.4h7M421.5 344.8h7M421.5 347.2h7M421.5 349.6h7M431.5 311.2h7M431.5 313.6h7M431.5 316h7M431.5 318.4h7M431.5 320.8h7M441.5 311.2h7M441.5 313.6h7M441.5 316h7M441.5 318.4h7M441.5 320.8h7M441.5 323.2h7M441.5 325.6h7M441.5 328h7M441.5 330.4h7M441.5 332.8h7M441.5 335.2h7M441.5 337.6h7M441.5 340h7M441.5 342.4h7M441.5 344.8h7M441.5 347.2h7M441.5 349.6h7M441.5 352h7M441.5 354.4h7M441.5 356.8h7M441.5 359.2h7M441.5 361.6h7M441.5 364h7M451.5 311.2h7M451.5 313.6h7M451.5 316h7M451.5 318.4h7M451.5 320.8h7M451.5 323.2h7M451.5 325.6h7M451.5 328h7M451.5 330.4h7M451.5 332.8h7M451.5 335.2h7M451.5 337.6h7M451.5 340h7M451.5 342.4h7M451.5 344.8h7M451.5 347.2h7M451.5 349.6h7M451.5 352h7M451.5 354.4h7M451.5 356.8h7M451.5 359.2h7M451.5 361.6h7M451.5 364h7M461.5 311.2h7M461.5 313.6h7M461.5 316h7M461.5 318.4h7M461.5 320.8h7M461.5 323.2h7M461.5 325.6h7M461.5 328h7M461.5 330.4h7M461.5 332.8h7M461.5 335.2h7M461.5 337.6h7M461.5 340h7M461.5 342.4h7M461.5 344.8h7M461.5 347.2h7M461.5 349.6h7M461.5 352h7M461.5 354.4h7M461.5 356.8h7M461.5 359.2h7M461.5 361.6h7M461.5 364h7M461.5 366.4h7M461.5 368.8h7M461.5 371.2h7M461.5 373.6h7M461.5 376h7M471.5 311.2h7M481.5 311.2h7M481.5 313.6h7M481.5 316h7M481.5 318.4h7M481.5 320.8h7M481.5 323.2h7M481.5 325.6h7M481.5 328h7M481.5 330.4h7M481.5 332.8h7M481.5 335.2h7M481.5 337.6h7M481.5 340h7M481.5 342.4h7M481.5 344.8h7M481.5 347.2h7M491.5 311.2h7M491.5 313.6h7M491.5 316h7M491.5 318.4h7M491.5 320.8h7M491.5 323.2h7M491.5 325.6h7M491.5 328h7M491.5 330.4h7M501.5 311.2h7M501.5 313.6h7M501.5 316h7M501.5 318.4h7M501.5 320.8h7M501.5 323.2h7M501.5 325.6h7M501.5 328h7M511.5 311.2h7M511.5 313.6h7M511.5 316h7M511.5 318.4h7M511.5 320.8h7M511.5 323.2h7M511.5 325.6h7M511.5 328h7M511.5 330.4h7M511.5 332.8h7M511.5 335.2h7M511.5 337.6h7M511.5 340h7M511.5 342.4h7M521.5 311.2h7M521.5 313.6h7M521.5 316h7M521.5 318.4h7M521.5 320.8h7M521.5 323.2h7M521.5 325.6h7M521.5 328h7M521.5 330.4h7M521.5 332.8h7M521.5 335.2h7M521.5 337.6h7M521.5 340h7M521.5 342.4h7M521.5 344.8h7M531.5 311.2h7M531.5 313.6h7M531.5 316h7M531.5 318.4h7M531.5 320.8h7M531.5 323.2h7M531.5 325.6h7M531.5 328h7M531.5 330.4h7M531.5 332.8h7M531.5 335.2h7M531.5 337.6h7M531.5 340h7M531.5 342.4h7M531.5 344.8h7M531.5 347.2h7M531.5 349.6h7M541.5 311.2h7M541.5 313.6h7M541.5 316h7M541.5 318.4h7M541.5 320.8h7M541.5 323.2h7M541.5 325.6h7M541.5 328h7M541.5 330.4h7M551.5 311.2h7M551.5 313.6h7M551.5 316h7M551.5 318.4h7M551.5 320.8h7M551.5 323.2h7M551.5 325.6h7M551.5 328h7M551.5 330.4h7M551.5 332.8h7M551.5 335.2h7M551.5 337.6h7M551.5 340h7M551.5 342.4h7M561.5 311.2h7M561.5 313.6h7M561.5 316h7M561.5 318.4h7M561.5 320.8h7M561.5 323.2h7M561.5 325.6h7M561.5 328h7M561.5 330.4h7M561.5 332.8h7M561.5 335.2h7M561.5 337.6h7M561.5 340h7M561.5 342.4h7M561.5 344.8h7M561.5 347.2h7M561.5 349.6h7M561.5 352h7M561.5 354.4h7M561.5 356.8h7M571.5 311.2h7M571.5 313.6h7M571.5 316h7M571.5 318.4h7M571.5 320.8h7M571.5 323.2h7M571.5 325.6h7M571.5 328h7M571.5 330.4h7M571.5 332.8h7M581.5 311.2h7M581.5 313.6h7M581.5 316h7M581.5 318.4h7M581.5 320.8h7M581.5 323.2h7M581.5 325.6h7M581.5 328h7M581.5 330.4h7M581.5 332.8h7M581.5 335.2h7M581.5 337.6h7M581.5 340h7M581.5 342.4h7M591.5 311.2h7M591.5 313.6h7M591.5 316h7M591.5 318.4h7M591.5 320.8h7M591.5 323.2h7M591.5 325.6h7M591.5 328h7M591.5 330.4h7M591.5 332.8h7M591.5 335.2h7M591.5 337.6h7M591.5 340h7M591.5 342.4h7M591.5 344.8h7M591.5 347.2h7M591.5 349.6h7M601.5 311.2h7M601.5 313.6h7M601.5 316h7M601.5 318.4h7M601.5 320.8h7M601.5 323.2h7M601.5 325.6h7M611.5 311.2h7M611.5 313.6h7M611.5 316h7M611.5 318.4h7M611.5 320.8h7M611.5 323.2h7M611.5 325.6h7M611.5 328h7M611.5 330.4h7M611.5 332.8h7M611.5 335.2h7M611.5 337.6h7M611.5 340h7M611.5 342.4h7M611.5 344.8h7M611.5 347.2h7M611.5 349.6h7M611.5 352h7M611.5 354.4h7M621.5 311.2h7M621.5 313.6h7M621.5 316h7M621.5 318.4h7M621.5 320.8h7M621.5 323.2h7M621.5 325.6h7M621.5 328h7M621.5 330.4h7M621.5 332.8h7M621.5 335.2h7M621.5 337.6h7M621.5 340h7M621.5 342.4h7M621.5 344.8h7M621.5 347.2h7M621.5 349.6h7M621.5 352h7M621.5 354.4h7M631.5 311.2h7M631.5 313.6h7M631.5 316h7M631.5 318.4h7M631.5 320.8h7M631.5 323.2h7M631.5 325.6h7M631.5 328h7M631.5 330.4h7M641.5 311.2h7M641.5 313.6h7M641.5 316h7M641.5 318.4h7M641.5 320.8h7M641.5 323.2h7M651.5 311.2h7M651.5 313.6h7M651.5 316h7M651.5 318.4h7M651.5 320.8h7M651.5 323.2h7M651.5 325.6h7M651.5 328h7M651.5 330.4h7M651.5 332.8h7M661.5 311.2h7M661.5 313.6h7M661.5 316h7M661.5 318.4h7M661.5 320.8h7M661.5 323.2h7M671.5 311.2h7M671.5 313.6h7M681.5 311.2h7M681.5 313.6h7M681.5 316h7M691.5 311.2h7M691.5 313.6h7M691.5 316h7M691.5 318.4h7M691.5 320.8h7M691.5 323.2h7M691.5 325.6h7M691.5 328h7M691.5 330.4h7M691.5 332.8h7M691.5 335.2h7M691.5 337.6h7M691.5 340h7M691.5 342.4h7M701.5 311.2h7M701.5 313.6h7M701.5 316h7M701.5 318.4h7M701.5 320.8h7M701.5 323.2h7M701.5 325.6h7M701.5 328h7M711.5 311.2h7M711.5 313.6h7M711.5 316h7M711.5 318.4h7M711.5 320.8h7M711.5 323.2h7M711.5 325.6h7M711.5 328h7M731.5 311.2h7M741.5 311.2h7M741.5 313.6h7M751.5 311.2h7M751.5 313.6h7M751.5 316h7M761.5 311.2h7M761.5 313.6h7M761.5 316h7M761.5 318.4h7M761.5 320.8h7M761.5 323.2h7M761.5 325.6h7M761.5 328h7M771.5 311.2h7M771.5 313.6h7M771.5 316h7M771.5 318.4h7M771.5 320.8h7M781.5 311.2h7M781.5 313.6h7M781.5 316h7M781.5 318.4h7M781.5 320.8h7M781.5 323.2h7M791.5 311.2h7M791.5 313.6h7M791.5 316h7M791.5 318.4h7M791.5 320.8h7M791.5 323.2h7M801.5 311.2h7M801.5 313.6h7M801.5 316h7M801.5 318.4h7M801.5 320.8h7M811.5 311.2h7M811.5 313.6h7M811.5 316h7M821.5 311.2h7M821.5 313.6h7M821.5 316h7M821.5 318.4h7M821.5 320.8h7M831.5 311.2h7M831.5 313.6h7M831.5 316h7M831.5 318.4h7M831.5 320.8h7M831.5 323.2h7M831.5 325.6h7M841.5 311.2h7M841.5 313.6h7M841.5 316h7M841.5 318.4h7M841.5 320.8h7M851.5 311.2h7M851.5 313.6h7M861.5 311.2h7" fill="none" stroke="#fff" stroke-width="1.5"></path>
-<path d="M0 308H1140" fill="none" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"></path>
-</svg>
-<svg class="chart-narrow" id="chart-narrow" viewBox="0 0 684 652" role="img" aria-label="Each day's sealed forecasts from 2026-07-20 to 2026-11-10: 816 hits above the line, 810 misses below it, 3,871 still open, 96 void">
-<path d="M15 486V470M27 494V490M33 494V490M39 506V462M45 470V434M51 502V482M57 494V450M63 490V438M69 454V410M75 490V430M81 506V490M87 506V502M93 426V386M105 478V398M111 486V458M117 446V438M123 478V462M129 478V434M135 426V330M141 458V418M147 442V418M159 490V422M171 402V310M177 474V426M183 466V354M189 458V418M201 470V390M219 482V434M231 338V90M243 426V250M255 426V206M261 458V430M267 418V274M273 418V262M279 394V330M285 474V450M291 326V94M297 474V270M303 398V278M309 450V302M315 414V278M321 442V290M327 462V298M333 450V338M339 430V306M345 426V198M351 466V262M357 478V278M363 450V290M369 486V398M375 482V370M381 430V314M387 474V302M393 458V322M399 474V302M405 494V306M411 482V298M417 450V334M423 482V330M429 502V310M435 490V250M441 474V282M447 498V306M453 478V310M459 478V274M465 490V246M471 478V238M477 474V218M483 466V174M489 506V206M495 498V218M501 490V234M507 486V210M513 490V194M519 506V238M525 502V186M531 502V202M537 506V158M543 506V206M549 506V242M555 506V170M561 506V278M567 506V418M573 506V14M579 506V226M585 506V274M591 506V266M597 506V282M603 506V374M609 506V354M615 506V350M621 506V418M627 506V386M633 506V382M639 506V390M645 506V374M651 506V342M657 506V326M663 506V458M669 506V342M675 506V302M681 506V234" fill="none" stroke="#6b7079" stroke-width="4"></path>
-<path d="M3 478V454M15 470V458M21 502V498M27 490V486M93 386V374M105 398V394M129 434V430M135 330V326M147 418V414M183 354V350M195 498V494M201 390V386M333 338V334M351 262V6M459 274V270M489 206V202M501 234V222M507 210V206M513 194V190M561 278V270M573 14V10" fill="none" stroke="#6b7079" stroke-width="1.6"></path>
-<path d="M3 506V478M9 506V494M15 506V486M21 506V502M27 506V494M33 506V494M45 506V470M51 506V502M57 506V494M63 506V490M69 506V454M75 506V490M93 506V426M99 506V502M105 506V478M111 506V486M117 506V446M123 506V478M129 506V478M135 506V426M141 506V458M147 506V442M159 506V490M165 506V494M171 506V402M177 506V474M183 506V466M189 506V458M195 506V498M201 506V470M207 506V498M213 506V494M219 506V482M225 506V502M231 506V338M243 506V426M255 506V426M261 506V458M267 506V418M273 506V418M279 506V394M285 506V474M291 506V326M297 506V474M303 506V398M309 506V450M315 506V414M321 506V442M327 506V462M333 506V450M339 506V430M345 506V426M351 506V466M357 506V478M363 506V450M369 506V486M375 506V482M381 506V430M387 506V474M393 506V458M399 506V474M405 506V494M411 506V482M417 506V450M423 506V482M429 506V502M435 506V490M441 506V474M447 506V498M453 506V478M459 506V478M465 506V490M471 506V478M477 506V474M483 506V466M495 506V498M501 506V490M507 506V486M513 506V490M525 506V502M531 506V502" fill="none" stroke="#fff" stroke-width="4"></path>
-<path d="M3 510V574M9 510V526M15 510V526M21 510V518M27 510V534M33 510V534M39 510V542M45 510V578M51 510V526M57 510V534M63 510V562M69 510V530M75 510V538M81 510V526M93 510V646M99 510V514M105 510V542M111 510V538M117 510V538M123 510V534M129 510V578M135 510V574M141 510V574M147 510V574M153 510V534M159 510V530M165 510V530M171 510V610M177 510V590M183 510V542M189 510V550M195 510V514M201 510V574M207 510V538M213 510V522M219 510V530M225 510V538M231 510V582M243 510V566M255 510V578M261 510V530M267 510V602M273 510V602M279 510V622M285 510V514M291 510V574M297 510V546M303 510V542M309 510V566M315 510V570M321 510V578M327 510V546M333 510V566M339 510V590M345 510V550M351 510V566M357 510V578M363 510V538M369 510V586M375 510V586M381 510V546M387 510V534M393 510V550M399 510V534M405 510V518M411 510V522M417 510V566M423 510V542M429 510V542M441 510V514M447 510V518M453 510V522M459 510V542M465 510V530M471 510V534M477 510V534M483 510V530M489 510V522M495 510V530M501 510V538M507 510V530M513 510V518M519 510V514" fill="none" stroke="#fff" stroke-width="4"></path>
-<path d="M0 508H684" fill="none" stroke="#fff" stroke-width="1" vector-effect="non-scaling-stroke"></path>
-</svg>
-<div aria-hidden="true" id="months" style="position: relative; height: 32px; border-top: 1px solid rgba(255,255,255,0.14); font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.04em; color: #8d929b"><span style="position: absolute; left: 0%; top: 0px; height: 32px; display: flex; align-items: center; padding-left: 6px; border-left: 1px solid rgb(141, 146, 155);">JUL</span><span style="position: absolute; left: 10.53%; top: 0px; height: 32px; display: flex; align-items: center; padding-left: 6px; border-left: 1px solid rgb(141, 146, 155);">AUG</span><span style="position: absolute; left: 37.72%; top: 0px; height: 32px; display: flex; align-items: center; padding-left: 6px; border-left: 1px solid rgb(141, 146, 155);">SEP</span><span style="position: absolute; left: 64.04%; top: 0px; height: 32px; display: flex; align-items: center; padding-left: 6px; border-left: 1px solid rgb(141, 146, 155);">OCT</span><span style="position: absolute; left: 91.23%; top: 0px; height: 32px; display: flex; align-items: center; padding-left: 6px; border-left: 1px solid rgb(141, 146, 155);">NOV</span></div>
-</div>
-<div class="wrap" style="padding-top: 24px; padding-bottom: clamp(48px, 7cqi, 96px); display: flex; flex-direction: column; gap: clamp(32px, 4.5cqi, 56px)">
-<div class="two-col" style="align-items: start">
-<p style="margin: 0; max-width: 32em; color: #c4c7cc">Each day's forecasts, stacked on the day they were sealed. Above the line, the hits. Below it, the misses, in the same ink. The fog over both is everything still open. The thin spike in mid-September is 64 rows voided after a lane was pasted twice: printed, not tidied.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px 28px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b">
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px"><path d="M7 12V4M3.5 7.5L7 4l3.5 3.5" fill="none" stroke="#fff" stroke-width="1.6"></path></svg>Hit</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px"><path d="M7 2v8M3.5 6.5L7 10l3.5-3.5" fill="none" stroke="#fff" stroke-width="1.6"></path></svg>Miss</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px"><path d="M2 7h10" fill="none" stroke="#6b7079" stroke-width="2.4"></path></svg>Open</span>
-<span style="display: inline-flex; align-items: center; gap: 8px"><svg viewBox="0 0 14 14" aria-hidden="true" style="width: 14px; height: 14px"><path d="M5 7h4" fill="none" stroke="#6b7079" stroke-width="2.4"></path></svg>Void</span>
-</div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 28px 32px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 28px">
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Sealed</span><span style="font-size: clamp(34px, 4.6cqi, 64px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" data-live="n-sealed">5,593</span></div>
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Hits</span><span style="font-size: clamp(34px, 4.6cqi, 64px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" data-live="n-hit">816</span></div>
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Misses</span><span style="font-size: clamp(34px, 4.6cqi, 64px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" data-live="n-miss">810</span></div>
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Open</span><span style="font-size: clamp(34px, 4.6cqi, 64px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" data-live="n-open">3,871</span></div>
-<div style="display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Void</span><span style="font-size: clamp(34px, 4.6cqi, 64px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" data-live="n-void">96</span></div>
-</div>
-</div>
-</section>
-
+<style id="desknav-style">.desknav-unified{display:block;position:relative;z-index:40;margin:0;padding:0;border:0;background:#000;color:#fff;text-align:left;container-type:inline-size;font:400 15px/1.3 'IBM Plex Sans',system-ui,sans-serif;letter-spacing:0;text-transform:none;-webkit-font-smoothing:antialiased}.desknav-unified *{box-sizing:border-box}.desknav-unified a,.desknav-unified summary,.desknav-unified details,.desknav-unified span,.desknav-unified div,.desknav-unified i{margin:0;padding:0;border:0;background:none;float:none;font:inherit;letter-spacing:inherit;text-transform:inherit;text-decoration:none;clip-path:none}.desknav-unified a:focus-visible,.desknav-unified summary:focus-visible{outline:2px solid #fff;outline-offset:3px}.desknav-unified .ng-in{max-width:1240px;margin:0 auto;padding:0 max(0px,calc(clamp(16px,5cqi,72px) - (100vw - 100cqi)/2))}.desknav-unified .ng-util{display:flex;justify-content:flex-end;align-items:center;min-height:32px;border-bottom:1px solid rgba(255,255,255,.12)}.desknav-unified .ng-fresh{display:inline-flex;align-items:center;gap:9px;min-height:32px;white-space:nowrap;font:400 11.5px/1.2 'IBM Plex Mono',monospace;color:#8d929b}.desknav-unified .ng-fresh i{display:block;flex:none;width:7px;height:7px;border-radius:50%;background:#8d929b}.desknav-unified .ng-fresh.ok i{background:#4E9E71}.desknav-unified .ng-fresh.late i{background:#c9a04a}.desknav-unified .ng-fresh.stale i{background:#C05149}.desknav-unified .ng-fresh .ng-fc{color:#6b7079}.desknav-unified .ng-fresh:hover,.desknav-unified .ng-fresh:hover .ng-fc{color:#fff}.desknav-unified .ng-bar{position:relative;display:flex;align-items:center;gap:0 28px;min-height:92px;border-bottom:1px solid rgba(255,255,255,.22)}.desknav-unified .ng-brand{display:inline-flex;flex:none;align-items:center;gap:18px;min-height:44px;color:#fff}.desknav-unified svg,.desknav-unified b{margin:0;padding:0;border:0;background:none;min-width:0;max-width:none;float:none}.desknav-unified .ng-crow{display:block;flex:none;width:124px;height:auto}.desknav-unified .ng-word{font:500 20px/1 'Cinzel',serif;letter-spacing:.22em;color:#fff}.desknav-unified .ng-toc{display:flex;flex:none;gap:0 28px;margin-left:14px}.desknav-unified .ng-toc a{display:inline-flex;align-items:center;min-height:44px;color:#c4c7cc;font-size:15px;font-weight:500}.desknav-unified .ng-toc a:hover{color:#fff}.desknav-unified .ng-toc a[aria-current="page"]{color:#fff;box-shadow:inset 0 -2px 0 #fff}.desknav-unified .ng-cta{display:inline-flex;flex:none;align-items:center;min-height:40px;margin-left:auto;padding:0 18px;border:1px solid #fff;color:#fff;font-size:14px;font-weight:500;white-space:nowrap}.desknav-unified .ng-cta:hover,.desknav-unified .ng-cta[aria-current="page"]{background:#fff;color:#000}.desknav-unified .ng-all{flex:none}.desknav-unified .ng-all>summary{display:inline-flex;align-items:center;gap:11px;min-height:44px;list-style:none;cursor:pointer;user-select:none;color:#fff;font-size:14px;font-weight:500;white-space:nowrap}.desknav-unified .ng-all>summary::-webkit-details-marker{display:none}.desknav-unified .ng-all>summary::before{content:none}.desknav-unified .ng-all>summary::after{content:'';display:block;width:18px;height:8px;border-top:1.5px solid #fff;border-bottom:1.5px solid #fff}.desknav-unified .ng-all[open]>summary::after{height:0;border-bottom:0}.desknav-unified .ng-all>summary:hover{text-decoration:underline;text-underline-offset:6px}.desknav-unified .ng-s2{display:none}.desknav-unified .ng-map{position:absolute;left:0;right:0;top:100%;z-index:41;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 32px;padding:28px 0 26px;background:#000}.desknav-unified .ng-map::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100cqi;transform:translateX(-50%);background:#000;border-bottom:1px solid rgba(255,255,255,.22)}.desknav-unified .ng-prim{display:none}.desknav-unified .ng-gl{display:block;padding:0 0 10px;font-size:13px;font-weight:500;line-height:1.4;color:#8d929b}.desknav-unified .ng-gd{display:block;padding-top:10px;font-size:13px;line-height:1.4;color:#8d929b;border-top:1px solid rgba(255,255,255,.12)}.desknav-unified .ng-grp a{display:block;padding:9px 0;color:#fff;font-size:15px;line-height:1.3;border-top:1px solid rgba(255,255,255,.12)}.desknav-unified .ng-grp a:hover{text-decoration:underline;text-underline-offset:4px}.desknav-unified .ng-grp a[aria-current="page"]{font-weight:600;box-shadow:inset 2px 0 0 #fff;padding-left:12px}.desknav-unified .ng-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.5;color:#8d929b}.desknav-unified .ng-foot a{color:#c4c7cc;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}.desknav-unified .ng-foot a:hover{color:#fff}@container (max-width:1240px){.desknav-unified .ng-bar{gap:0 22px}.desknav-unified .ng-crow{width:104px}.desknav-unified .ng-word{font-size:18px}.desknav-unified .ng-toc{gap:0 22px;margin-left:4px}}@container (max-width:1060px){.desknav-unified .ng-fresh .ng-fc{display:none}.desknav-unified .ng-toc{gap:0 18px;margin-left:0}.desknav-unified .ng-cta{padding:0 14px}}@container (max-width:1000px){.desknav-unified .ng-bar{gap:0 18px;min-height:80px}.desknav-unified .ng-crow{width:112px}.desknav-unified .ng-word{font-size:19px}.desknav-unified .ng-toc,.desknav-unified .ng-cta{display:none}.desknav-unified .ng-fresh .ng-fc{display:none}.desknav-unified .ng-all{margin-left:auto}.desknav-unified .ng-s1{display:none}.desknav-unified .ng-s2{display:inline}.desknav-unified .ng-map{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 32px;padding:8px 0 26px}.desknav-unified .ng-prim{display:block;grid-column:1/-1;padding-bottom:14px}.desknav-unified .ng-prim a{display:flex;align-items:center;min-height:52px;color:#fff;font-size:19px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.12)}.desknav-unified .ng-prim a[aria-current="page"]{box-shadow:inset 2px 0 0 #fff;padding-left:12px}}@container (max-width:600px){.desknav-unified .ng-bar{min-height:72px}.desknav-unified .ng-crow{width:96px}.desknav-unified .ng-brand{gap:12px}.desknav-unified .ng-word{font-size:15px;letter-spacing:.2em}.desknav-unified .ng-map{grid-template-columns:minmax(0,1fr)}.desknav-unified .ng-grp a{padding:12px 0}}@container (max-width:372px){.desknav-unified .ng-crow{width:78px}.desknav-unified .ng-brand{gap:10px}.desknav-unified .ng-word{font-size:13.5px;letter-spacing:.16em}}@media print{.desknav-unified .ng-toc,.desknav-unified .ng-cta,.desknav-unified .ng-all,.desknav-unified .ng-util{display:none}}</style><nav class="desknav-unified" data-navgen="4" aria-label="site"><div class="ng-in"><div class="ng-util"><a class="ng-fresh stale" href="health.html" title="Desk health as of 2026-12-10 17:27Z: 11 on schedule, 1 late, 1 stale, 5 event-driven. health.py grades every served surface against the cadence the desk committed to in health_expect.json."><i></i><span>Desk as of 2026-12-10 17:27Z</span><span class="ng-fc">11 on schedule, 1 late, 1 stale, 5 event-driven</span></a></div><div class="ng-bar"><a class="ng-brand" href="index.html" translate="no"><svg class="ng-crow" viewBox="0 0 729 300" aria-hidden="true"><path d="M149 4 L258 29 L264 116 L268 125 L475 85 L602 149 L557 168 L609 189 L553 211 L582 234 L570 237 L725 296 L573 296 L456 257 L421 263 L271 219 L268 125 L234 138 L249 169 L202 163 L204 200 L164 159 L170 113 L186 109 L165 92 L4 53 Z" fill="#fff"></path><path d="M269 132 L392 162 L326 188 L388 216 L336 227 L272 226 Z" fill="#000"></path><path d="M271 219 L268 125 L234 138 L249 169 L202 163 L204 200 L164 159 L170 113" fill="none" stroke="#000" stroke-width="40" stroke-linejoin="miter" stroke-miterlimit="12"></path><path d="M139.9 45.7 L160.5 45.3 L173.1 53.3 L156.6 53.5 Z" fill="#000"></path></svg><span class="ng-word">NEBELKR&Auml;HE</span></a><div class="ng-toc"><a href="ledger.html">Record</a><a href="index.html#method">Method</a><a href="findings.html">Findings</a><a href="standards.html">Standards</a><a href="about.html">About</a></div><a class="ng-cta" href="verify.html">Run the check</a><details class="ng-all"><summary><span class="ng-s1">All pages</span><span class="ng-s2">Menu</span></summary><div class="ng-map"><div class="ng-prim"><a href="ledger.html">Record</a><a href="index.html#method">Method</a><a href="findings.html">Findings</a><a href="standards.html">Standards</a><a href="about.html">About</a><a href="verify.html">Run the check</a></div><div class="ng-grp"><span class="ng-gl">Record</span><a aria-current="page" title="Forecasts sealed before their outcomes, adjudicated in public." href="index.html">Front page</a><a title="The permanent record: every projection ever sealed, hit or miss." href="ledger.html">Ledger</a><a title="Falsifiable projections sealed at issue - the forecasting stage." href="kkr.html">Daily forecasts</a><a title="Machine-collated open-source intelligence; every claim graded and cited." href="report.html">Daily report</a><a title="The multi-model calibration observatory." href="kalibrierwarte.html">Calibration</a><a title="The desk's printed defects; corrections supersede, never replace." href="findings.html">Findings</a><a title="What the desk is, what it is not, and how to check its record." href="about.html">About</a></div><div class="ng-grp"><span class="ng-gl">Standards and checks</span><a title="The standards register: RPAS-26, KNM-26, KNP-26, DECC-26." href="standards.html">Standards</a><a title="Machine-checkable conformance, computed from the ledger." href="conformance.html">Conformance</a><a title="Parties on the record with a conformance statement." href="register.html">Conformance register</a><a title="Two reference verifiers, paragraph-cited against RPAS." href="verify.html">Verify</a><a title="DECC-26 conformance testing for denominator-committed disclosures." href="decc.html">Disclosure verifier</a><a title="Every blind-jury verdict audited against its held evidence." href="urteil.html">Verdict audit</a><a title="Confirmed events the desk never called - the completeness audit." href="luecke.html">Completeness audit</a></div><div class="ng-grp"><span class="ng-gl">Instruments</span><a title="Every instrument on the desk, defined from its own source." href="instruments.html">All instruments</a><a title="Every served surface, graded against its own cadence." href="health.html">Desk health</a><a title="Hosted page-watch over standard-setting bodies." href="spion.html">Standards watch</a><a title="Phrase propagation and variance across the open-source feed." href="ohrwurm.html">Phrase tracking</a><a title="The promise book: labs' stated commitments sealed before their outcomes." href="versprechen.html">Promise book</a><a title="Abductions sealed at the moment they fire." href="kraehes_kalls.html">Sealed calls</a><a title="The Prophet Board: a federation reader over public claims." href="nest.html">Federation reader</a></div><div class="ng-grp"><span class="ng-gl">Simulation</span><a title="Deterministic scenario runs, sealed as a set." href="fogsim.html">Sealed scenario runs</a><a title="A wargame you can audit: Red's dispositions are committed before your first move." href="fogwar.html">Auditable wargame</a><a title="Operator console face for the desk's live boards." href="konsole.html">Console</a></div><div class="ng-grp"><span class="ng-gl">Archive</span><a title="A scored order of battle - graded existence and location claims." href="KriegForeKaster.html">Order of battle</a><a title="Every formation claim, its grade, and its full citation trail." href="KriegForeKaster_compendium.html">Compendium</a><a title="The KriegForeKaster board plotted on its own data." href="kfk_map.html">Map</a><a title="OberKommando der Kraehe: the command view of KriegForeKaster." href="okk.html">Command view</a><a title="The graded order of battle, played forward." href="globalkaster.html">Board, simulated</a><span class="ng-gd">board as of 2026-08-08</span></div><div class="ng-foot"><a href="https://github.com/OccultusTheoretician/netz">GitHub</a></div></div></details></div></div></nav>
+<div class="page">
+<main>
+<section class="hero">
 <div class="wrap">
-
-<section id="docket" class="sec">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">§ 1</span>
-<h2 style="margin: 0; font-size: clamp(26px, 2.4cqi, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15">The docket</h2>
-<p style="margin: 0; font-size: 15px; color: #c4c7cc" data-live="docket-note">3,871 open. 658 come due in the next fourteen days. 1,420 are past deadline and await a verdict.</p>
+<h1 class="name">Retro-Prescient Audit<sup>&trade;</sup></h1>
+<p class="lede">Forecasts sealed before their outcomes, adjudicated blind, and scored on a record that keeps its own misses.</p>
+<div class="acts"><a class="btn solid" href="ledger.html">Read the record</a><a class="btn" href="verify.html">Run the check</a><span class="test">Under public test, not a validated instrument.</span></div>
 </div>
-<div style="display: flex; flex-direction: column; min-width: 0">
-<p style="margin: 0 0 20px; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05" data-live="docket-label">Next to come due · the nearest deadline in each subject area</p>
-<div id="docket-rows"><div class="drow">
-<div class="dd" style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; line-height: 1.2">11 NOV</div>
-<div class="ds" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 18px; line-height: 1.45; color: #fff">A US federal agency will file new public criminal or civil charges against Gautam Adani or a named Adani Group executive, occurring between 2026-08-11 and 2026-11-09, despite the dismissal in item 9.</p><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.02em; color: #8d929b">KKR-20260811-35 · manual/sonnet-5/unattested · sealed 11 Aug</span></div>
-<div class="dp" style="font-size: clamp(40px, 5cqi, 72px); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">12<span style="font-size: 0.4em; letter-spacing: 0; color: #8d929b">%</span></div>
-</div><div class="drow">
-<div class="dd" style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; line-height: 1.2">11 NOV</div>
-<div class="ds" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 18px; line-height: 1.45; color: #fff">A US-Iran ceasefire or truce covering the Strait of Hormuz theater will be publicly announced by a government on either side AND hold with zero further reported US-Iran kinetic incidents for at least 14 consecutive days, within the window between 2026-09-10 and 2026-11-08.</p><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.02em; color: #8d929b">KKR-20260909-07 · manual/sonnet-5/unattested · sealed 9 Sep</span></div>
-<div class="dp" style="font-size: clamp(40px, 5cqi, 72px); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">15<span style="font-size: 0.4em; letter-spacing: 0; color: #8d929b">%</span></div>
-</div><div class="drow">
-<div class="dd" style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; line-height: 1.2">11 NOV</div>
-<div class="ds" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 18px; line-height: 1.45; color: #fff">An earthquake of magnitude 6.5 or greater occurs within 250 km of the epicenter of the M7.7 Panama mainshock, USGS event us6000u18k, between 2026-10-12 and 2026-11-08 UTC.</p><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.02em; color: #8d929b">KKR-20261011-65 · manual/opus-5.5/unattested · sealed 11 Oct</span></div>
-<div class="dp" style="font-size: clamp(40px, 5cqi, 72px); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">42<span style="font-size: 0.4em; letter-spacing: 0; color: #8d929b">%</span></div>
-</div><div class="drow">
-<div class="dd" style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; line-height: 1.2">12 NOV</div>
-<div class="ds" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 18px; line-height: 1.45; color: #fff">The Form 10-Q filed by Berkshire Hathaway for the quarter ended 2026-09-30 reports cash, cash equivalents, and short-term investments below 365.5 billion dollars, continuing the Q2 decline.</p><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.02em; color: #8d929b">KKR-20260809-17 · manual/sonnet-5 · sealed 9 Aug</span></div>
-<div class="dp" style="font-size: clamp(40px, 5cqi, 72px); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">55<span style="font-size: 0.4em; letter-spacing: 0; color: #8d929b">%</span></div>
-</div><div class="drow" style="border-bottom: 1px solid rgba(255, 255, 255, 0.14);">
-<div class="dd" style="font-family: 'IBM Plex Mono', monospace; font-size: 20px; line-height: 1.2">12 NOV</div>
-<div class="ds" style="display: flex; flex-direction: column; gap: 10px"><p style="margin: 0; font-size: 18px; line-height: 1.45; color: #fff">The CISA Known Exploited Vulnerabilities catalog adds at least one vulnerability affecting F5 NGINX products with a dateAdded value between 2026-10-20 and 2026-11-09.</p><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.02em; color: #8d929b">KKR-20261019-60 · manual/sonnet-5.5/unattested · sealed 19 Oct</span></div>
-<div class="dp" style="font-size: clamp(40px, 5cqi, 72px); line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums">9<span style="font-size: 0.4em; letter-spacing: 0; color: #8d929b">%</span></div>
-</div></div>
-<a class="arrow" href="kkr.html" style="align-self: flex-start; margin-top: 16px">The full docket →</a>
+<figure class="strip" aria-labelledby="cap">
+<div class="plot" id="plot" style="--ratio:1440 / 383.4">
+<svg viewBox="0 0 1440 383.4" preserveAspectRatio="none" role="img" aria-label="Each day&#x27;s sealed forecasts from 2026-07-20 to 2026-12-10: 1,548 hits above the line, 1,740 misses below it, 2,846 still open, 96 void">
+<path class="tick k-open" stroke-width="7" d="M25 264.8v-6.2M55 269.6v-1.4M65 276.8v-23M75 250.4v-13.4M85 269.6v-6.2M95 262.4v-8.6M105 260v-20.6M115 243.2v-15.8M125 262.4v-25.4M135 276.8v-6.2M155 226.4v-20.6M175 250.4v-32.6M185 264.8v-15.8M205 260v-3.8M215 252.8v-13.4M225 214.4v-37.4M235 243.2v-18.2M265 262.4v-32.6M285 200v-35M295 243.2v-8.6M305 243.2v-47M315 240.8v-13.4M335 245.6v-35M365 262.4v-23M385 152v-99.8M405 209.6v-80.6M425 200v-97.4M435 248v-8.6M445 195.2v-47M455 214.4v-73.4M465 204.8v-23M475 252.8v-3.8M485 144.8v-75.8M495 243.2v-87.8M505 212v-56.6M515 212v-47M525 202.4v-47M535 204.8v-39.8M545 233.6v-59M555 233.6v-51.8M565 231.2v-44.6M575 207.2v-87.8M585 233.6v-71M595 245.6v-51.8M605 228.8v-37.4M615 255.2v-27.8M625 243.2v-39.8M635 221.6v-39.8M645 238.4v-68.6M655 236v-23M665 243.2v-49.4M675 262.4v-47M685 248v-47M695 243.2v-27.8M705 255.2v-51.8M715 260v-63.8M725 255.2v-90.2M735 238.4v-49.4M745 262.4v-61.4M755 226.4v-23M765 228.8v-61.4M775 231.2v-61.4M785 233.6v-73.4M795 221.6v-87.8M805 219.2v-83M815 238.4v-85.4M825 231.2v-99.8M835 214.4v-54.2M845 226.4v-61.4M855 224v-85.4M865 224v-59M875 248v-109.4M885 214.4v-78.2M895 238.4v-99.8M905 245.6v-75.8M915 240.8v-78.2M925 248v-133.4M935 252.8v-92.6M945 264.8v-27.8M955 214.4v-157.4M965 233.6v-85.4M975 248v-78.2M985 252.8v-83M995 238.4v-90.2M1005 267.2v-54.2M1015 257.6v-61.4M1025 269.6v-73.4M1035 272v-42.2M1045 267.2v-56.6M1055 248v-32.6M1065 264.8v-49.4M1075 260v-51.8M1085 269.6v-83M1095 269.6v-78.2M1105 274.4v-13.4M1115 276.8v-95M1125 272v-109.4M1135 269.6v-138.2M1145 274.4v-128.6M1155 267.2v-111.8M1165 272v-27.8M1175 260v-78.2M1185 257.6v-75.8M1195 272v-23M1205 276.8v-42.2M1215 274.4v-44.6M1225 276.8v-39.8M1235 276.8v-39.8M1245 276.8v-32.6M1255 276.8v-30.2M1265 276.8v-51.8M1275 276.8v-23M1285 276.8v-32.6M1295 276.8v-47M1305 276.8v-37.4M1315 276.8v-42.2M1325 276.8v-37.4M1335 276.8v-47M1345 276.8v-32.6M1355 276.8v-47M1365 276.8v-32.6M1375 276.8v-35M1385 276.8v-42.2M1395 276.8v-44.6M1405 276.8v-51.8M1415 276.8v-30.2M1425 276.8v-39.8M1435 276.8v-49.4"/>
+<path class="tick k-void" stroke-width="3" d="M5 260v-13.4M25 257.6v-6.2M35 274.4v-1.4M45 269.6v-1.4M155 204.8v-6.2M175 216.8v-1.4M215 238.4v-1.4M225 176v-1.4M245 233.6v-1.4M305 195.2v-1.4M325 272v-1.4M335 209.6v-1.4M555 180.8v-1.4M585 161.6v-152.6M765 166.4v-1.4M815 152v-1.4M835 159.2v-6.2M845 164v-1.4M855 137.6v-1.4M935 159.2v-3.8M955 56v-1.4"/>
+<path class="tick k-hit" stroke-width="7" d="M5 276.8v-15.8M15 276.8v-6.2M25 276.8v-11M35 276.8v-1.4M45 276.8v-6.2M55 276.8v-6.2M75 276.8v-25.4M85 276.8v-6.2M95 276.8v-13.4M105 276.8v-15.8M115 276.8v-32.6M125 276.8v-13.4M155 276.8v-49.4M165 276.8v-1.4M175 276.8v-25.4M185 276.8v-11M195 276.8v-37.4M205 276.8v-15.8M215 276.8v-23M225 276.8v-61.4M235 276.8v-32.6M245 276.8v-42.2M265 276.8v-13.4M275 276.8v-6.2M285 276.8v-75.8M295 276.8v-32.6M305 276.8v-32.6M315 276.8v-35M325 276.8v-3.8M335 276.8v-30.2M345 276.8v-3.8M355 276.8v-6.2M365 276.8v-13.4M375 276.8v-1.4M385 276.8v-123.8M405 276.8v-66.2M425 276.8v-75.8M435 276.8v-27.8M445 276.8v-80.6M455 276.8v-61.4M465 276.8v-71M475 276.8v-23M485 276.8v-131M495 276.8v-32.6M505 276.8v-63.8M515 276.8v-63.8M525 276.8v-73.4M535 276.8v-71M545 276.8v-42.2M555 276.8v-42.2M565 276.8v-44.6M575 276.8v-68.6M585 276.8v-42.2M595 276.8v-30.2M605 276.8v-47M615 276.8v-20.6M625 276.8v-32.6M635 276.8v-54.2M645 276.8v-37.4M655 276.8v-39.8M665 276.8v-32.6M675 276.8v-13.4M685 276.8v-27.8M695 276.8v-32.6M705 276.8v-20.6M715 276.8v-15.8M725 276.8v-20.6M735 276.8v-37.4M745 276.8v-13.4M755 276.8v-49.4M765 276.8v-47M775 276.8v-44.6M785 276.8v-42.2M795 276.8v-54.2M805 276.8v-56.6M815 276.8v-37.4M825 276.8v-44.6M835 276.8v-61.4M845 276.8v-49.4M855 276.8v-51.8M865 276.8v-51.8M875 276.8v-27.8M885 276.8v-61.4M895 276.8v-37.4M905 276.8v-30.2M915 276.8v-35M925 276.8v-27.8M935 276.8v-23M945 276.8v-11M955 276.8v-61.4M965 276.8v-42.2M975 276.8v-27.8M985 276.8v-23M995 276.8v-37.4M1005 276.8v-8.6M1015 276.8v-18.2M1025 276.8v-6.2M1035 276.8v-3.8M1045 276.8v-8.6M1055 276.8v-27.8M1065 276.8v-11M1075 276.8v-15.8M1085 276.8v-6.2M1095 276.8v-6.2M1105 276.8v-1.4M1125 276.8v-3.8M1135 276.8v-6.2M1145 276.8v-1.4M1155 276.8v-8.6M1165 276.8v-3.8M1175 276.8v-15.8M1185 276.8v-18.2M1195 276.8v-3.8M1215 276.8v-1.4"/>
+<path class="tick k-miss" stroke-width="7" d="M5 281.8v37.4M15 281.8v8.6M25 281.8v11M35 281.8v3.8M45 281.8v15.8M55 281.8v13.4M65 281.8v20.6M75 281.8v42.2M85 281.8v8.6M95 281.8v23M105 281.8v32.6M115 281.8v18.2M125 281.8v20.6M135 281.8v11M145 281.8v1.4M155 281.8v80.6M165 281.8v1.4M175 281.8v23M185 281.8v15.8M195 281.8v18.2M205 281.8v18.2M215 281.8v44.6M225 281.8v42.2M235 281.8v37.4M245 281.8v47M255 281.8v13.4M265 281.8v13.4M275 281.8v11M285 281.8v63.8M295 281.8v51.8M305 281.8v27.8M315 281.8v25.4M325 281.8v1.4M335 281.8v39.8M345 281.8v15.8M355 281.8v6.2M365 281.8v15.8M375 281.8v15.8M385 281.8v66.2M405 281.8v37.4M425 281.8v44.6M435 281.8v18.2M445 281.8v63.8M455 281.8v63.8M465 281.8v75.8M475 281.8v6.2M485 281.8v75.8M495 281.8v39.8M505 281.8v32.6M515 281.8v42.2M525 281.8v49.4M535 281.8v56.6M545 281.8v42.2M555 281.8v37.4M565 281.8v75.8M575 281.8v49.4M585 281.8v63.8M595 281.8v92.6M605 281.8v59M615 281.8v59M625 281.8v51.8M635 281.8v39.8M645 281.8v27.8M655 281.8v68.6M665 281.8v51.8M675 281.8v61.4M685 281.8v54.2M695 281.8v73.4M705 281.8v49.4M715 281.8v54.2M725 281.8v39.8M735 281.8v47M745 281.8v47M755 281.8v49.4M765 281.8v47M775 281.8v59M785 281.8v56.6M795 281.8v42.2M805 281.8v68.6M815 281.8v61.4M825 281.8v37.4M835 281.8v61.4M845 281.8v75.8M855 281.8v51.8M865 281.8v49.4M875 281.8v51.8M885 281.8v39.8M895 281.8v68.6M905 281.8v71M915 281.8v42.2M925 281.8v37.4M935 281.8v18.2M945 281.8v11M955 281.8v73.4M965 281.8v37.4M975 281.8v30.2M985 281.8v35M995 281.8v3.8M1005 281.8v13.4M1015 281.8v8.6M1025 281.8v11M1035 281.8v3.8M1045 281.8v3.8M1055 281.8v11M1065 281.8v6.2M1075 281.8v8.6M1085 281.8v6.2M1095 281.8v20.6M1105 281.8v11M1115 281.8v1.4M1125 281.8v6.2M1135 281.8v15.8M1155 281.8v8.6M1165 281.8v6.2M1175 281.8v15.8M1215 281.8v6.2"/>
+<path class="k-line" d="M0 279.3H1440"/>
+</svg>
+<div class="cursor" id="day-cursor"></div>
 </div>
+<div class="months" aria-hidden="true"><span class=m0 style="left:0%">Jul</span><span style="left:8.33%">Aug</span><span style="left:29.86%">Sep</span><span style="left:50.69%">Oct</span><span style="left:72.22%">Nov</span><span style="left:93.06%">Dec</span></div>
+<div class="wrap">
+<p class="readout" id="day-out" aria-live="polite"></p>
+<dl class="key"><div><dt><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 8h14" stroke="#fff" stroke-width="1"/><path d="M7 6.2v-5.4M7 9.8v5.4" stroke="#fff" stroke-width="8" stroke-dasharray="1.4 1"/></svg>Sealed</dt><dd class="num">6,230</dd></div><div><dt><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 8h14" stroke="#fff" stroke-width="1"/><path d="M7 6.2v-5.4" stroke="#fff" stroke-width="8" stroke-dasharray="1.4 1"/></svg>Hits</dt><dd class="num">1,548</dd></div><div><dt><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 8h14" stroke="#fff" stroke-width="1"/><path d="M7 9.8v5.4" stroke="#fff" stroke-width="8" stroke-dasharray="1.4 1"/></svg>Misses</dt><dd class="num">1,740</dd></div><div><dt><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 8h14" stroke="#fff" stroke-width="1"/><path d="M7 6.2v-5.4" stroke="rgba(255,255,255,.3)" stroke-width="8" stroke-dasharray="1.4 1"/></svg>Open</dt><dd class="num">2,846</dd></div><div><dt><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 8h14" stroke="#fff" stroke-width="1"/><path d="M7 6.2v-5.4" stroke="rgba(255,255,255,.55)" stroke-width="3.5" stroke-dasharray="1.4 1"/></svg>Void</dt><dd class="num">96</dd></div></dl>
+<div class="asof">
+<p>Record as of <time datetime="2026-12-10T17:24:48Z">10 Dec 2026, 17:24 UTC</time>, day 144.</p>
+<p class="cap" id="cap">Each day's forecasts, stacked on the day they were sealed. Above the line, the hits. Below it, the misses, in the same ink. The fog over both is everything still open. The thin spike in mid-September is 64 rows voided after a lane was pasted twice: printed, not tidied.</p>
+</div>
+</div>
+</figure>
 </section>
 
-<section id="record" class="sec">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">§ 2</span>
-<h2 style="margin: 0; font-size: clamp(26px, 2.4cqi, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15">The record</h2>
-<p style="margin: 0; font-size: 15px; color: #c4c7cc">Each forecaster is scored on its own claims. No pooled score exists (RPAS 5.04). Under thirty resolved, a score prints as noise.</p>
+<section class="sec" id="start">
+<div class="wrap grid">
+<div class="rail"><h2>Start here</h2></div>
+<div>
+<p class="what">A method for telling foresight from arithmetic. The name of the method is Retro-Prescient Audit. The desk is where it is run in public, on its own forecasts.</p>
+<div class="doors">
+<a class="door" href="ledger.html"><b>Read the record</b><span>Every forecast the desk has sealed, open and resolved, hits and misses alike.</span></a>
+<a class="door" href="verify.html"><b>Run the check</b><span>Two reference verifiers return a verdict on the whole record from the public files. No account, no trust in the publisher.</span></a>
+<a class="door" href="findings.html"><b>Read the findings</b><span>The desk's printed defects: findings against its own machinery and output.</span></a>
+<a class="door" href="about.html"><b>About the desk</b><span>What the desk is, what it is not, and how to check its record without trusting whoever keeps it.</span></a>
 </div>
-<div style="display: flex; flex-direction: column; gap: clamp(36px, 5cqi, 56px); min-width: 0">
-<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
-<h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">By forecaster</h3>
-<div class="ftab" id="ftab">
-<div class="frow fhead" style="min-height: 36px"><span>Forecaster</span><span style="text-align: right">Resolved</span><span style="text-align: right">Hit</span><span style="text-align: right">Miss</span><span style="text-align: right">Brier</span></div>
-<div class="frow" style="min-height: 44px; border-top: 1px solid rgba(255,255,255,0.14)"><span>control/baserate</span><span style="text-align: right">477</span><span style="text-align: right">273</span><span style="text-align: right">204</span><span style="text-align: right">0.300</span></div><div class="frow" style="min-height: 44px; border-top: 1px solid rgba(255,255,255,0.14)"><span>lmstudio/auto</span><span style="text-align: right">319</span><span style="text-align: right">89</span><span style="text-align: right">230</span><span style="text-align: right">0.202</span></div><div class="frow" style="min-height: 44px; border-top: 1px solid rgba(255,255,255,0.14)"><span>manual/sonnet-5/unattested</span><span style="text-align: right">196</span><span style="text-align: right">98</span><span style="text-align: right">98</span><span style="text-align: right">0.245</span></div><div class="frow" style="min-height: 44px; border-top: 1px solid rgba(255,255,255,0.14)"><span>lmstudio/realist</span><span style="text-align: right">119</span><span style="text-align: right">66</span><span style="text-align: right">53</span><span style="text-align: right">0.317</span></div><div class="frow" style="min-height: 44px; border-top: 1px solid rgba(255,255,255,0.14)"><span>manual/fable-5.1/unattested</span><span style="text-align: right">107</span><span style="text-align: right">61</span><span style="text-align: right">46</span><span style="text-align: right">0.211</span></div><div class="frow" style="min-height: 44px; border-top: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 1px solid rgba(255, 255, 255, 0.14);"><span>manual/opus-5.5/unattested</span><span style="text-align: right">14</span><span style="text-align: right">8</span><span style="text-align: right">6</span><span style="text-align: right; color: rgb(141, 146, 155);">noise, n&lt;30</span></div></div>
-<p style="margin: 0; color: #c4c7cc; font-size: 15px" data-live="ftab-note">6 of 21 forecasters shown: the five with the most resolved rows, and one still under the floor.</p>
-<a class="arrow" href="kalibrierwarte.html" style="align-self: flex-start">Every forecaster →</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 20px; min-width: 0">
-<h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Latest verdicts</h3>
-<div class="vgrid" id="verdicts"><div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.14)">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.04em"><span style="color: #8d929b">KKR-20261016-04</span><span style="padding: 3px 8px; background: #fff; color: #000; font-weight: 500">HIT @ 30%</span></div>
-<p style="margin: 0; color: #c4c7cc; font-size: 16px; line-height: 1.5">On 2026-10-17, a drone strike targeting a military installation in Kyiv, Ukraine, results in at least one confirmed casualty, as reported by two…</p>
-</div><div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.14)">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.04em"><span style="color: #8d929b">KKR-20261015-17</span><span style="padding: 3px 8px; background: #fff; color: #000; font-weight: 500">HIT @ 40%</span></div>
-<p style="margin: 0; color: #c4c7cc; font-size: 16px; line-height: 1.5">A magnitude 6.0 or greater earthquake occurs between 2026-10-16 and 2026-10-23.</p>
-</div><div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.14)">
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.04em"><span style="color: #8d929b">KKR-20261014-05</span><span style="padding: 2px 7px; border: 1px solid #fff; color: #fff; font-weight: 500">MISS @ 40%</span></div>
-<p style="margin: 0; color: #c4c7cc; font-size: 16px; line-height: 1.5">On 2026-10-20, the 10-year U.S. Treasury yield exceeds 5.3% at the close of trading, as reported by FRED.</p>
-</div></div>
-<a class="arrow" href="ledger.html" style="align-self: flex-start">Every verdict, permanently →</a>
 </div>
 </div>
 </section>
 
-<section id="method" class="sec">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">§ 3</span>
-<h2 style="margin: 0; font-size: clamp(26px, 2.4cqi, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15">The method</h2>
-<a class="arrow" href="https://github.com/OccultusTheoretician/netz/blob/main/RETRO_PRESCIENT_AUDIT.md" style="align-self: flex-start">The sealed definition →</a>
+<section class="sec" id="method">
+<div class="wrap grid">
+<div class="rail"><h2>The method</h2>
+<p>Most prediction claims are told after the fact, from memory, by the person who benefits from the telling. The audit removes every one of those outs.</p>
+<a class="tl" href="https://github.com/OccultusTheoretician/netz/blob/main/RETRO_PRESCIENT_AUDIT.md">The sealed definition</a></div>
+<ol class="rules">
+<li><h3>Sealed before the outcome.</h3><p>Every projection is hashed into a commitment the day it is issued.</p></li>
+<li><h3>Falsifiable as written.</h3><p>A stranger reading only the statement must be able to say happened or didn't.</p></li>
+<li><h3>Blind adjudication.</h3><p>The adjudicator sees neither forecaster nor stated probability, must cite evidence, and may return ambiguous.</p></li>
+<li><h3>The record keeps its misses.</h3><p>Hits and misses publish together, permanently.</p></li>
+<li><h3>Under thirty resolutions, the score is noise.</h3><p>The ledger says so on its own face until the record is deep enough to mean something.</p></li>
+</ol>
 </div>
-<div style="display: flex; flex-direction: column; gap: clamp(28px, 4cqi, 48px); min-width: 0">
-<p style="margin: 0; max-width: 23em; font-size: clamp(24px, 2.9cqi, 40px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 400; color: #fff">Most prediction claims are told after the fact, from memory, by the person who benefits from the telling. The audit removes every one of those outs.</p>
-<div style="display: flex; flex-direction: column">
-<div class="mrow"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">01</span><h3 style="margin: 0; font-size: clamp(19px, 1.8cqi, 23px); font-weight: 500; line-height: 1.3">Sealed before the outcome.</h3><p class="mx" style="margin: 0; font-size: 16px; color: #c4c7cc">Every projection is hashed into a commitment the day it is issued.</p></div>
-<div class="mrow"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">02</span><h3 style="margin: 0; font-size: clamp(19px, 1.8cqi, 23px); font-weight: 500; line-height: 1.3">Falsifiable as written.</h3><p class="mx" style="margin: 0; font-size: 16px; color: #c4c7cc">A stranger reading only the statement must be able to say happened or didn't.</p></div>
-<div class="mrow"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">03</span><h3 style="margin: 0; font-size: clamp(19px, 1.8cqi, 23px); font-weight: 500; line-height: 1.3">Blind adjudication.</h3><p class="mx" style="margin: 0; font-size: 16px; color: #c4c7cc">The adjudicator sees neither forecaster nor stated probability, must cite evidence, and may return ambiguous.</p></div>
-<div class="mrow"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">04</span><h3 style="margin: 0; font-size: clamp(19px, 1.8cqi, 23px); font-weight: 500; line-height: 1.3">The record keeps its misses.</h3><p class="mx" style="margin: 0; font-size: 16px; color: #c4c7cc">Hits and misses publish together, permanently.</p></div>
-<div class="mrow" style="border-bottom: 1px solid rgba(255,255,255,0.14)"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">05</span><h3 style="margin: 0; font-size: clamp(19px, 1.8cqi, 23px); font-weight: 500; line-height: 1.3">Under thirty resolutions, the score is noise.</h3><p class="mx" style="margin: 0; font-size: 16px; color: #c4c7cc">The ledger says so on its own face until the record is deep enough to mean something.</p></div>
+</section>
+
+<section class="sec" id="docket">
+<div class="wrap grid">
+<div class="rail"><h2>The docket</h2>
+<p>2,846 open. 554 come due in the next fourteen days. 1,397 are past deadline and await a verdict.</p></div>
+<div>
+<table class="dk">
+<caption class="note" style="caption-side:bottom;text-align:left">Next to come due: the nearest deadline in each subject area.</caption>
+<thead><tr><th scope="col">Due</th><th scope="col">Forecast</th><th scope="col" class="r">Stated</th></tr></thead>
+<tbody><tr><td class="due num">11 Dec</td><td class="stm"><p>The CISA Known Exploited Vulnerabilities catalog adds an entry for the SAP kernel vulnerability publicly designated OVERPASS, with a dateAdded value between 2026-09-08 and 2026-12-08.</p><span><span class="mono" translate="no">KKR-20260908-37</span>, sealed 8 Sep by <span class="mono" translate="no">manual/fable-5/unattested</span></span></td><td class="prob r num">25<small>%</small></td></tr><tr><td class="due num">11 Dec</td><td class="stm"><p>A ceasefire or cessation of hostilities covering the current United States and Iran conflict is publicly announced between 2026-09-09 and 2026-12-08 and confirmed by named officials of both governments.</p><span><span class="mono" translate="no">KKR-20260908-40</span>, sealed 8 Sep by <span class="mono" translate="no">manual/fable-5/unattested</span></span></td><td class="prob r num">30<small>%</small></td></tr><tr><td class="due num">11 Dec</td><td class="stm"><p>Democrats win at least 218 seats in the US House of Representatives in the general election held 2026-11-03.</p><span><span class="mono" translate="no">KKR-20260922-33</span>, sealed 22 Sep by <span class="mono" translate="no">manual/opus-5/unattested</span></span></td><td class="prob r num">70<small>%</small></td></tr><tr><td class="due num">11 Dec</td><td class="stm"><p>After the scheduled FOMC decisions of 2026-10-28 and 2026-12-09, the upper bound of the federal funds target range stands at or above 4.25 percent (Reference: 4.00 percent upper bound at packet seal).</p><span><span class="mono" translate="no">KKR-20261002-24</span>, sealed 2 Oct by <span class="mono" translate="no">manual/opus-5.5/unattested</span></span></td><td class="prob r num">62<small>%</small></td></tr><tr><td class="due num">14 Dec</td><td class="stm"><p>The NOAA Climate Prediction Center ENSO diagnostic discussion scheduled for 2026-12-10 carries an active El Nino Advisory status.</p><span><span class="mono" translate="no">KKR-20260820-11</span>, sealed 20 Aug by <span class="mono" translate="no">manual/fable-5/unattested</span></span></td><td class="prob r num">88<small>%</small></td></tr></tbody>
+</table>
+<p class="more"><a class="tl" href="kkr.html">The full docket</a></p>
 </div>
 </div>
 </section>
 
-<section id="check" class="sec">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">§ 4</span>
-<h2 style="margin: 0; font-size: clamp(26px, 2.4cqi, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15">The check</h2>
-<p style="margin: 0; font-size: 15px; color: #c4c7cc">Don't take the desk's word. A NONCONFORMANT verdict against this desk publishes like any other finding.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: clamp(28px, 4cqi, 48px); min-width: 0">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Commitment seal · SHA-256 of ledger.json</h3>
-<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: clamp(15px, 2.5cqi, 34px); line-height: 1.3; color: #fff" data-live="seal" translate="no">cf88aaa5 01330a91 9eaf9359 11165623 fd2da531 af277029 904995b9 bf4b63ad</p>
-<p data-live="seal-asof" style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b">Ledger as of 2026-11-10 16:35Z</p>
-<p style="margin: 0; max-width: 40em; color: #c4c7cc">Editing, softening, or deleting a forecast breaks the seal for the entire set.</p>
-</div>
-<div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
-<h3 style="margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #8d929b; line-height: 1.05">Two reference verifiers · Python standard library · no account</h3>
-<div translate="no" style="border: 1px solid rgba(255,255,255,0.28); padding: 20px 22px; overflow-x: auto; font-family: 'IBM Plex Mono', monospace; font-size: 13px; line-height: 1.7; color: #fff">
-<code style="display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding: 4px 0">python rpas_verify.py https://raw.githubusercontent.com/OccultusTheoretician/netz/main/docs/ledger.json</code>
-<code style="display: block; white-space: pre-wrap; overflow-wrap: anywhere; padding: 4px 0">python knp_verify.py https://raw.githubusercontent.com/OccultusTheoretician/netz/main/docs/kalls_hashlog.json</code>
-</div>
-<a class="arrow" href="verify.html" style="align-self: flex-start">Verify page →</a>
+<section class="sec" id="record">
+<div class="wrap grid">
+<div class="rail"><h2>The record</h2>
+<p>Each forecaster is scored on its own claims. No pooled score exists (RPAS 5.04). Under thirty resolved, a score prints as noise.</p></div>
+<div>
+<table class="fc">
+<thead><tr><th scope="col">Forecaster</th><th scope="col">Kind</th><th scope="col" class="r">Resolved</th><th scope="col" class="r">Hit</th><th scope="col" class="r">Miss</th><th scope="col" class="r b">Brier</th></tr></thead>
+<tbody><tr><td><span class="mono tag" translate="no">control/baserate</span></td><td class="kind">Baseline, by rule</td><td class="r num">1,058</td><td class="r num">541</td><td class="r num">517</td><td class="r b num">0.288</td></tr><tr><td><span class="mono tag" translate="no">lmstudio/auto</span></td><td class="kind">Local model</td><td class="r num">394</td><td class="r num">102</td><td class="r num">292</td><td class="r b num">0.198</td></tr><tr><td><span class="mono tag" translate="no">manual/fable-5.1/unattested</span></td><td class="kind">Frontier model</td><td class="r num">280</td><td class="r num">129</td><td class="r num">151</td><td class="r b num">0.202</td></tr><tr><td><span class="mono tag" translate="no">manual/sonnet-5/unattested</span></td><td class="kind">Frontier model</td><td class="r num">250</td><td class="r num">113</td><td class="r num">137</td><td class="r b num">0.227</td></tr><tr><td><span class="mono tag" translate="no">manual/opus-5/unattested</span></td><td class="kind">Frontier model</td><td class="r num">181</td><td class="r num">116</td><td class="r num">65</td><td class="r b num">0.211</td></tr><tr><td><span class="mono tag" translate="no">control/trailing</span></td><td class="kind">Baseline, by rule</td><td class="r num">14</td><td class="r num">12</td><td class="r num">2</td><td class="r b quiet">noise, n&lt;30</td></tr></tbody>
+</table>
+<p class="note">6 of 21 forecasters shown: the five with the most resolved rows, and one still under the floor.</p>
+<p class="more"><a class="tl" href="kalibrierwarte.html">Every forecaster</a></p>
+<h3 class="sub">Latest verdicts</h3>
+<ul class="verd"><li><span class="chip hit">Hit at 25%</span><p>The USGS Significant Quakes catalog records an earthquake of magnitude 6.0 or greater between 2026-11-20 and 2026-11-24.</p><span class="mono" translate="no">KKR-20261118-14</span></li><li><span class="chip miss">Miss at 20%</span><p>The ICJ issues a ruling on the Rohingya genocide case against Myanmar between 2026-11-20 and 2026-11-24.</p><span class="mono" translate="no">KKR-20261118-13</span></li><li><span class="chip miss">Miss at 85%</span><p>Hakeem Jeffries is elected Speaker of the House of Representatives between 2026-11-20 and 2026-11-23.</p><span class="mono" translate="no">KKR-20261118-12</span></li></ul>
+<p class="more"><a class="tl" href="ledger.html">Every verdict, permanently</a></p>
 </div>
 </div>
 </section>
 
-<section id="take-part" class="sec">
-<div style="display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #8d929b">§ 5</span>
-<h2 style="margin: 0; font-size: clamp(26px, 2.4cqi, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15">Take part</h2>
+<section class="sec" id="check">
+<div class="wrap grid">
+<div class="rail"><h2>The check</h2>
+<p>Don't take the desk's word. A NONCONFORMANT verdict against this desk publishes like any other finding.</p>
+<a class="tl" href="verify.html">Verify page</a></div>
+<div>
+<div class="seal">
+<h3>Commitment seal, SHA-256 of ledger.json</h3>
+<p class="hash mono" id="seal-print" translate="no">ee6bfafa f3395d8a d5fe670d 3604f3b7 20362fca a3354d53 757f7017 0d4be291</p>
+<p class="quiet">Ledger as of 2026-12-10 17:24Z. Editing, softening, or deleting a forecast breaks the seal for the entire set.</p>
+<button class="btn" id="seal-btn" type="button">Recompute it in your browser</button>
+<p id="seal-out" aria-live="polite"></p>
 </div>
-<div style="display: flex; flex-direction: column; min-width: 0">
-<div class="prow"><h3 style="margin: 0; font-size: clamp(19px, 1.8cqi, 23px); font-weight: 500; line-height: 1.3">Seal a call of your own.</h3><p style="margin: 0; font-size: 16px; color: #c4c7cc">Sealed under the same standards, misses kept under your name.</p><a class="arrow" href="https://github.com/OccultusTheoretician/netz/issues/new?template=guest_kall.yml" style="justify-self: start">Seal a guest call →</a></div>
-<div class="prow"><h3 style="margin: 0; font-size: clamp(19px, 1.8cqi, 23px); font-weight: 500; line-height: 1.3">Adopt the standard.</h3><p style="margin: 0; font-size: 16px; color: #c4c7cc">Parties on the record with a conformance statement.</p><a class="arrow" href="register.html" style="justify-self: start">The register →</a></div>
-<div class="prow" style="border-bottom: 1px solid rgba(255,255,255,0.14)"><h3 style="margin: 0; font-size: clamp(19px, 1.8cqi, 23px); font-weight: 500; line-height: 1.3">Write to the desk.</h3><p style="margin: 0; font-size: 16px; color: #c4c7cc">Corrections, findings against the desk, and questions about the standards.</p><a class="arrow" href="mailto:audit@retroprescientaudit.com" style="justify-self: start; text-transform: none; letter-spacing: 0; font-size: 15px">audit@retroprescientaudit.com</a></div>
+<div class="cmd">
+<h3>Two reference verifiers. Python standard library, no account.</h3>
+<pre translate="no">python rpas_verify.py https://raw.githubusercontent.com/<wbr>OccultusTheoretician/<wbr>netz/<wbr>main/<wbr>docs/<wbr>ledger.json</pre>
+<pre translate="no">python knp_verify.py https://raw.githubusercontent.com/<wbr>OccultusTheoretician/<wbr>netz/<wbr>main/<wbr>docs/<wbr>kalls_hashlog.json</pre>
+</div>
+</div>
 </div>
 </section>
 
+<section class="sec" id="part">
+<div class="wrap grid">
+<div class="rail"><h2>Take part</h2></div>
+<ul class="part">
+<li><h3>Seal a call of your own.</h3><div><p>Sealed under the same standards, misses kept under your name.</p><a class="tl" href="https://github.com/OccultusTheoretician/netz/issues/new?template=guest_kall.yml">Seal a guest call</a></div></li>
+<li><h3>Adopt the standard.</h3><div><p>Parties on the record with a conformance statement.</p><a class="tl" href="register.html">The register</a></div></li>
+<li><h3>Write to the desk.</h3><div><p>Corrections, findings against the desk, and questions about the standards.</p><a class="tl" href="mailto:audit@retroprescientaudit.com" translate="no">audit@retroprescientaudit.com</a></div></li>
+</ul>
 </div>
+</section>
+</main>
 
-<footer style="border-top: 2px solid #fff">
-<div class="wrap" style="padding-top: clamp(36px, 5cqi, 64px); padding-bottom: 40px; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 48px">
-<p lang="de" style="margin: 0; font-family: 'Cinzel', serif; font-weight: 500; font-size: clamp(18px, 2.4cqi, 30px); letter-spacing: 0.08em; line-height: 1.3; color: #fff">DIE KRÄHE SIEHT DURCH DEN NEBEL</p>
-<p style="margin: 0; font-size: 15px; color: #c4c7cc">The crow sees through the fog.</p>
-</div>
-<nav aria-label="All pages" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 24px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px">
-<a class="flink" href="index.html">Front page</a>
-<a class="flink" href="ledger.html">Ledger</a>
-<a class="flink" href="kkr.html">Daily forecasts<span class="ftag" translate="no">KKR</span></a>
-<a class="flink" href="report.html">Daily report<span class="ftag" translate="no">Netz</span></a>
-<a class="flink" href="kalibrierwarte.html">Calibration<span class="ftag" translate="no">Warte</span></a>
-<a class="flink" href="findings.html">Findings</a>
-<a class="flink" href="about.html">About</a>
-<a class="flink" href="standards.html">Standards</a>
-<a class="flink" href="conformance.html">Conformance</a>
-<a class="flink" href="register.html">Conformance register<span class="ftag" translate="no">Register</span></a>
-<a class="flink" href="verify.html">Verify</a>
-<a class="flink" href="decc.html">Disclosure verifier<span class="ftag" translate="no">DECC-26</span></a>
-<a class="flink" href="urteil.html">Verdict audit<span class="ftag" translate="no">Urteil</span></a>
-<a class="flink" href="luecke.html">Completeness audit<span class="ftag" translate="no">Luecke</span></a>
-<a class="flink" href="instruments.html">All instruments</a>
-<a class="flink" href="health.html">Desk health</a>
-<a class="flink" href="spion.html">Standards watch<span class="ftag" translate="no">Spion</span></a>
-<a class="flink" href="ohrwurm.html">Phrase tracking<span class="ftag" translate="no">Ohrwurm</span></a>
-<a class="flink" href="versprechen.html">Promise book<span class="ftag" translate="no">Versprechen</span></a>
-<a class="flink" href="kraehes_kalls.html">Sealed calls<span class="ftag" translate="no">Kalls</span></a>
-<a class="flink" href="nest.html">Federation reader<span class="ftag" translate="no">Nest</span></a>
-<a class="flink" href="fogsim.html">Sealed scenario runs<span class="ftag" translate="no">FogSim</span></a>
-<a class="flink" href="fogwar.html">Auditable wargame<span class="ftag" translate="no">Fogwar</span></a>
-<a class="flink" href="konsole.html">Console<span class="ftag" translate="no">Konsole</span></a>
-<a class="flink" href="KriegForeKaster.html">Order of battle<span class="ftag" translate="no">ForeKaster</span></a>
-<a class="flink" href="KriegForeKaster_compendium.html">Compendium</a>
-<a class="flink" href="kfk_map.html">Map<span class="ftag" translate="no">Overlay</span></a>
-<a class="flink" href="okk.html">Command view<span class="ftag" translate="no">OberKommando</span></a>
-<a class="flink" href="globalkaster.html">Board, simulated<span class="ftag" translate="no">GlobalKaster</span></a>
-</nav>
-<p style="margin: 0; max-width: 52em; font-size: 15px; color: #c4c7cc; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 24px">Machine-collated open sources. Deterministic grading. Model-drafted synthesis under citation audit. Resolution and publication are the operator's. Nothing classified or privileged.</p>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 40px; font-size: 13.5px; color: #8d929b">
-<span>© 2026 NebelKrähe · <a href="https://github.com/OccultusTheoretician/netz/blob/main/LICENSE" style="color: #c4c7cc">License</a> · <a href="terms.html" style="color: #c4c7cc">Terms</a> · <a href="privacy.html" style="color: #c4c7cc">Privacy</a> · <a href="https://github.com/OccultusTheoretician/netz" style="color: #c4c7cc">GitHub</a> · <a href="https://github.com/OccultusTheoretician/voidsection" style="color: #c4c7cc">VoidSection</a></span>
-<span>Retro-Prescient Audit™: name first used in dated commit history, anchored by an OpenTimestamps receipt.</span>
+<footer class="foot">
+<div class="wrap">
+<div class="crest"><svg viewBox="0 0 729 300" aria-hidden="true"><path d="M149 4 L258 29 L264 116 L268 125 L475 85 L602 149 L557 168 L609 189 L553 211 L582 234 L570 237 L725 296 L573 296 L456 257 L421 263 L271 219 L268 125 L234 138 L249 169 L202 163 L204 200 L164 159 L170 113 L186 109 L165 92 L4 53 Z" fill="#fff"></path><path d="M269 132 L392 162 L326 188 L388 216 L336 227 L272 226 Z" fill="#000"></path><path d="M271 219 L268 125 L234 138 L249 169 L202 163 L204 200 L164 159 L170 113" fill="none" stroke="#000" stroke-width="40" stroke-linejoin="miter" stroke-miterlimit="12"></path><path d="M139.9 45.7 L160.5 45.3 L173.1 53.3 L156.6 53.5 Z" fill="#000"></path></svg><div><p class="motto" lang="de" translate="no">DIE KR&Auml;HE SIEHT DURCH DEN NEBEL</p><p>The crow sees through the fog.</p></div></div>
+<div class="map"><div><h3>The record</h3><ul><li><a href="ledger.html">Ledger</a></li><li><a href="kkr.html">Daily forecasts</a></li><li><a href="report.html">Daily report</a></li><li><a href="kalibrierwarte.html">Calibration</a></li><li><a href="findings.html">Findings</a></li></ul></div><div><h3>Standards and checks</h3><ul><li><a href="standards.html">Standards</a></li><li><a href="verify.html">Verify</a></li><li><a href="conformance.html">Conformance</a></li><li><a href="register.html">Conformance register</a></li></ul></div><div><h3>The desk</h3><ul><li><a href="about.html">About</a></li><li><a href="health.html">Desk health</a></li><li><a href="instruments.html">All instruments</a></li></ul></div><div><h3>Source and terms</h3><ul><li><a href="https://github.com/OccultusTheoretician/netz/blob/main/LICENSE">License</a></li><li><a href="terms.html">Terms</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="https://github.com/OccultusTheoretician/netz">GitHub</a></li><li><a href="https://github.com/OccultusTheoretician/voidsection">VoidSection</a></li></ul></div></div>
+<div class="fine">
+<p>Machine-collated open sources. Deterministic grading. Model-drafted synthesis under citation audit. Resolution and publication are the operator's. Nothing classified or privileged.</p>
+<p>&copy; 2026 NebelKr&auml;he. Retro-Prescient Audit&trade;: name first used in dated commit history, anchored by an OpenTimestamps receipt.</p>
 </div>
 </div>
 </footer>
-
 </div>
+<script type="application/json" id="day-data">{"first":"2026-07-20","days":[[7,16,0,6],[3,4,0,0],[5,5,3,3],[1,2,0,1],[3,7,0,1],[3,6,1,0],[0,9,10,0],[11,18,6,0],[3,4,3,0],[6,10,4,0],[7,14,9,0],[14,8,7,0],[6,9,11,0],[0,5,3,0],[0,1,0,0],[21,34,9,3],[1,1,0,0],[11,10,14,1],[5,7,7,0],[16,8,0,0],[7,8,2,0],[10,19,6,1],[26,18,16,1],[14,16,8,0],[18,20,0,1],[0,6,0,0],[6,6,14,0],[3,5,0,0],[32,27,15,0],[14,22,4,0],[14,12,20,1],[15,11,6,0],[2,1,0,1],[13,17,15,1],[2,7,0,0],[3,3,0,0],[6,7,10,0],[1,7,0,0],[52,28,42,0],[0,0,0,0],[28,16,34,0],[0,0,0,0],[32,19,41,0],[12,8,4,0],[34,27,20,0],[26,27,31,0],[30,32,10,0],[10,3,2,0],[55,32,32,0],[14,17,37,0],[27,14,24,0],[27,18,20,0],[31,21,20,0],[30,24,17,0],[18,18,25,0],[18,16,22,1],[19,32,19,0],[29,21,37,0],[18,27,30,64],[13,39,22,0],[20,25,16,0],[9,25,12,0],[14,22,17,0],[23,17,17,0],[16,12,29,0],[17,29,10,0],[14,22,21,0],[6,26,20,0],[12,23,20,0],[14,31,12,0],[9,21,22,0],[7,23,27,0],[9,17,38,0],[16,20,21,0],[6,20,26,0],[21,21,10,0],[20,20,26,1],[19,25,26,0],[18,24,31,0],[23,18,37,0],[24,29,35,0],[16,26,36,1],[19,16,42,0],[26,26,23,3],[21,32,26,1],[22,22,36,1],[22,21,25,0],[12,22,46,0],[26,17,33,0],[16,29,42,0],[13,30,32,0],[15,18,33,0],[12,16,56,0],[10,8,39,2],[5,5,12,0],[26,31,66,1],[18,16,36,0],[12,13,33,0],[10,15,35,0],[16,2,38,0],[4,6,23,0],[8,4,26,0],[3,5,31,0],[2,2,18,0],[4,2,24,0],[12,5,14,0],[5,3,21,0],[7,4,22,0],[3,3,35,0],[3,9,33,0],[1,5,6,0],[0,1,40,0],[2,3,46,0],[3,7,58,0],[1,0,54,0],[4,4,47,0],[2,3,12,0],[7,7,33,0],[8,0,32,0],[2,0,10,0],[0,0,18,0],[1,3,19,0],[0,0,17,0],[0,0,17,0],[0,0,14,0],[0,0,13,0],[0,0,22,0],[0,0,10,0],[0,0,14,0],[0,0,20,0],[0,0,16,0],[0,0,18,0],[0,0,16,0],[0,0,20,0],[0,0,14,0],[0,0,20,0],[0,0,14,0],[0,0,15,0],[0,0,18,0],[0,0,19,0],[0,0,22,0],[0,0,13,0],[0,0,17,0],[0,0,21,0]]}</script>
 <script>
-(function () {
-  'use strict';
-  // The figures in this page's markup are a dated snapshot. This block replaces them, in the
-  // reader's browser, from ledger_index.json (the viewer's index of ledger.json) and recomputes
-  // the seal from ledger.json itself. If either read fails the dated snapshot stands.
-  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var LINE = '1px solid rgba(255,255,255,0.14)';
-  function live(k) { return document.querySelector('[data-live="' + k + '"]'); }
-  function set(k, v) { var e = live(k); if (e) e.textContent = v; }
-  function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function dayNo(s) { return Math.round(Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5); }
-  function iso(n) { return new Date(n * 864e5).toISOString().slice(0, 10); }
-  function dm(s) { return (+s.slice(8, 10)) + ' ' + MON[+s.slice(5, 7) - 1]; }
-  function r2(n) { return Math.round(n * 100) / 100; }
-  function clip(s, n) {
-    s = String(s || '');
-    if (s.length <= n) return s;
-    var t = s.slice(0, n), i = t.lastIndexOf(' ');
-    if (i > n * 0.6) t = t.slice(0, i);
-    return t.replace(/[\s,;:.]+$/, '') + '…';
-  }
-
-  function paint(id, p, W, H, y0, label) {
-    var svg = document.getElementById(id);
-    if (!svg) return;
-    var ps = svg.querySelectorAll('path');
-    if (ps.length < 5) return;
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    svg.setAttribute('aria-label', label);
-    ps[0].setAttribute('d', p.o); ps[1].setAttribute('d', p.v);
-    ps[2].setAttribute('d', p.h); ps[3].setAttribute('d', p.m);
-    ps[4].setAttribute('d', 'M0 ' + y0 + 'H' + W);
-  }
-
-  // One column per day sealed. Hits rise from the line, the open rows and the voided ones sit
-  // above them, misses hang below. Wide: one tick per forecast. Narrow: one bar per status.
-  function charts(D, c, first, today) {
-    var maxA = 1, maxB = 1, i;
-    for (i = 0; i < D.length; i++) {
-      maxA = Math.max(maxA, D[i][0] + D[i][2] + D[i][3]);
-      maxB = Math.max(maxB, D[i][1]);
-    }
-    var label = "Each day's sealed forecasts from " + first + ' to ' + today + ': ' + num(c.hit) +
-      ' hits above the line, ' + num(c.miss) + ' misses below it, ' + num(c.open) + ' still open, ' +
-      num(c['void']) + ' void';
-    var w = { o: '', v: '', h: '', m: '' }, n = { o: '', v: '', h: '', m: '' };
-    var wy = r2(8 + maxA * 2.4), ny = 8 + maxA * 4;
-    for (var d = 0; d < D.length; d++) {
-      var h = D[d][0], m = D[d][1], o = D[d][2], v = D[d][3], x = d * 10 + 1.5, k;
-      for (k = 0; k < h; k++) w.h += 'M' + x + ' ' + r2(wy - 3.2 - k * 2.4) + 'h7';
-      for (k = h; k < h + o; k++) w.o += 'M' + x + ' ' + r2(wy - 3.2 - k * 2.4) + 'h7';
-      for (k = h + o; k < h + o + v; k++) w.v += 'M' + (x + 2) + ' ' + r2(wy - 3.2 - k * 2.4) + 'h3';
-      for (k = 0; k < m; k++) w.m += 'M' + x + ' ' + r2(wy + 3.2 + k * 2.4) + 'h7';
-      var bx = d * 6 + 3;
-      if (h) n.h += 'M' + bx + ' ' + (ny - 2) + 'V' + (ny - 2 - h * 4);
-      if (o) n.o += 'M' + bx + ' ' + (ny - 2 - h * 4) + 'V' + (ny - 2 - (h + o) * 4);
-      if (v) n.v += 'M' + bx + ' ' + (ny - 2 - (h + o) * 4) + 'V' + (ny - 2 - (h + o + v) * 4);
-      if (m) n.m += 'M' + bx + ' ' + (ny + 2) + 'V' + (ny + 2 + m * 4);
-    }
-    paint('chart-wide', w, D.length * 10, Math.ceil(wy + maxB * 2.4 + 8), wy, label);
-    paint('chart-narrow', n, D.length * 6, ny + maxB * 4 + 8, ny, label);
-  }
-
-  function months(first, nDays, d0) {
-    var box = document.getElementById('months');
-    if (!box || !box.firstElementChild) return;
-    var tpl = box.firstElementChild.cloneNode(true);
-    box.textContent = '';
-    function add(text, idx) {
-      var s = tpl.cloneNode(true);
-      s.textContent = text;
-      s.style.left = r2(idx / nDays * 100) + '%';
-      box.appendChild(s);
-    }
-    add(MON[+first.slice(5, 7) - 1].toUpperCase(), 0);
-    for (var i = 1; i < nDays; i++) {
-      var s = iso(d0 + i);
-      if (s.slice(8, 10) === '01') add(MON[+s.slice(5, 7) - 1].toUpperCase(), i);
-    }
-  }
-
-  // The docket: among open rows of the frontier arms whose deadline is still ahead, the
-  // nearest deadline in each subject area, earliest five. Ties go to the lower id.
-  function docket(R, today, c) {
-    var t = dayNo(today), late = 0, soon = 0, best = {}, i, r;
-    for (i = 0; i < R.length; i++) {
-      r = R[i];
-      if (r.s !== 'open' || !r.dl) continue;
-      var dl = dayNo(r.dl);
-      if (dl < t) late++; else if (dl > t && dl <= t + 14) soon++;
-      if (dl > t && String(r.a).indexOf('manual/') === 0) {
-        var b = best[r.dom];
-        if (!b || r.dl < b.dl || (r.dl === b.dl && r.i < b.i)) best[r.dom] = r;
-      }
-    }
-    set('docket-note', num(c.open) + ' open. ' + num(soon) + ' come due in the next fourteen days. ' +
-      num(late) + ' are past deadline and await a verdict.');
-    var pick = Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) {
-      return a.dl < b.dl ? -1 : a.dl > b.dl ? 1 : (a.i < b.i ? -1 : 1);
-    }).slice(0, 5);
-    var box = document.getElementById('docket-rows');
-    if (!box || !box.firstElementChild || !pick.length) return;
-    var tpl = box.firstElementChild.cloneNode(true);
-    tpl.style.borderBottom = '';
-    box.textContent = '';
-    pick.forEach(function (r, j) {
-      var row = tpl.cloneNode(true);
-      row.querySelector('.dd').textContent = dm(r.dl).toUpperCase();
-      row.querySelector('.ds p').textContent = r.st;
-      row.querySelector('.ds span').textContent = r.i + ' · ' + r.a + ' · sealed ' + dm(r.d);
-      row.querySelector('.dp').firstChild.nodeValue = String(parseInt(r.p, 10));
-      if (j === pick.length - 1) row.style.borderBottom = LINE;
-      box.appendChild(row);
-    });
-    set('docket-label', 'Next to come due · the nearest deadline in each subject area');
-  }
-
-  // Each forecaster on its own claims; no pooled score is computed anywhere on this page.
-  function forecasters(R) {
-    var A = {}, i, r;
-    for (i = 0; i < R.length; i++) {
-      r = R[i];
-      var a = A[r.a] || (A[r.a] = { tag: r.a, issued: 0, n: 0, h: 0, sq: 0 });
-      a.issued++;
-      if (r.s === 'hit' || r.s === 'miss') {
-        var f = parseInt(r.p, 10) / 100, o = r.s === 'hit' ? 1 : 0;
-        a.n++; a.h += o; a.sq += (f - o) * (f - o);
-      }
-    }
-    var all = Object.keys(A).map(function (k) { return A[k]; });
-    var top = all.filter(function (a) { return a.n >= 30; }).sort(function (x, y) {
-      return y.n - x.n || (x.tag < y.tag ? -1 : 1);
-    }).slice(0, 5);
-    var under = all.filter(function (a) { return a.n > 0 && a.n < 30; }).sort(function (x, y) {
-      return y.issued - x.issued || (x.tag < y.tag ? -1 : 1);
-    })[0];
-    var rows = under ? top.concat([under]) : top;
-    var box = document.getElementById('ftab');
-    if (!box || box.children.length < 2 || !rows.length) return;
-    var tpl = box.children[1].cloneNode(true);
-    tpl.style.borderBottom = '';
-    while (box.children.length > 1) box.removeChild(box.lastChild);
-    rows.forEach(function (a, j) {
-      var row = tpl.cloneNode(true), s = row.querySelectorAll('span');
-      s[0].textContent = a.tag;
-      s[1].textContent = num(a.n);
-      s[2].textContent = num(a.h);
-      s[3].textContent = num(a.n - a.h);
-      if (a.n >= 30) { s[4].textContent = (a.sq / a.n).toFixed(3); s[4].style.color = ''; }
-      else { s[4].textContent = 'noise, n<30'; s[4].style.color = '#8d929b'; }
-      if (j === rows.length - 1) row.style.borderBottom = LINE;
-      box.appendChild(row);
-    });
-    set('ftab-note', rows.length + ' of ' + all.length + ' forecasters shown: the ' +
-      (top.length === 5 ? 'five' : top.length) + ' with the most resolved rows' +
-      (under ? ', and one still under the floor.' : '.'));
-  }
-
-  function verdicts(R) {
-    var res = R.filter(function (r) { return r.s === 'hit' || r.s === 'miss'; }).sort(function (a, b) {
-      var x = a.rd || '', y = b.rd || '';
-      if (x !== y) return x < y ? 1 : -1;
-      return a.i < b.i ? 1 : a.i > b.i ? -1 : 0;
-    }).slice(0, 3);
-    var box = document.getElementById('verdicts');
-    if (!box || !box.firstElementChild || !res.length) return;
-    var tpl = box.firstElementChild.cloneNode(true);
-    tpl.style.borderBottom = '';
-    box.textContent = '';
-    res.forEach(function (r) {
-      var it = tpl.cloneNode(true), sp = it.querySelectorAll('span');
-      sp[0].textContent = r.i;
-      sp[1].textContent = r.s.toUpperCase() + ' @ ' + parseInt(r.p, 10) + '%';
-      sp[1].setAttribute('style', r.s === 'hit'
-        ? 'padding: 3px 8px; background: #fff; color: #000; font-weight: 500'
-        : 'padding: 2px 7px; border: 1px solid #fff; color: #fff; font-weight: 500');
-      it.querySelector('p').textContent = clip(r.st, 150);
-      box.appendChild(it);
-    });
-  }
-
-  function render(d) {
-    var R = d.rows || [];
-    if (!R.length) return;
-    var asof = String(d.as_of || ''), today = asof.slice(0, 10);
-    var first = R[0].d, last = R[0].d, i, r;
-    var c = { open: 0, hit: 0, miss: 0, 'void': 0 };
-    for (i = 0; i < R.length; i++) {
-      r = R[i];
-      if (r.d < first) first = r.d;
-      if (r.d > last) last = r.d;
-      if (c[r.s] !== undefined) c[r.s]++;
-    }
-    if (!today || today < last) today = last;
-    var d0 = dayNo(first), nDays = dayNo(today) - d0 + 1;
-    var D = [], K = { hit: 0, miss: 1, open: 2, 'void': 3 };
-    for (i = 0; i < nDays; i++) D.push([0, 0, 0, 0]);
-    for (i = 0; i < R.length; i++) {
-      r = R[i];
-      var k = K[r.s], x = dayNo(r.d) - d0;
-      if (k !== undefined && D[x]) D[x][k]++;
-    }
-    set('folio', 'Day ' + nDays + ' · ' + dm(today) + ' ' + today.slice(0, 4) +
-      (asof.length >= 16 ? ' · ' + asof.slice(11, 16) + 'Z' : ''));
-    set('n-sealed', num(R.length)); set('n-hit', num(c.hit)); set('n-miss', num(c.miss));
-    set('n-open', num(c.open)); set('n-void', num(c['void']));
-    charts(D, c, first, today);
-    months(first, nDays, d0);
-    docket(R, today, c);
-    forecasters(R);
-    verdicts(R);
-  }
-
-  function seal() {
-    var e = live('seal'), note = live('seal-asof');
-    if (!e || !(window.crypto && crypto.subtle)) return;
-    fetch('ledger.json', { cache: 'no-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('ledger');
-      return r.arrayBuffer();
-    }).then(function (buf) {
-      return crypto.subtle.digest('SHA-256', buf);
-    }).then(function (h) {
-      var hex = Array.prototype.map.call(new Uint8Array(h), function (b) {
-        return ('0' + b.toString(16)).slice(-2);
-      }).join('');
-      e.textContent = hex.match(/.{8}/g).join(' ');
-      if (note) note.textContent = 'Computed in your browser from the ledger you are reading';
-    }).catch(function () {});
-  }
-
-  fetch('ledger_index.json', { cache: 'no-cache' }).then(function (r) {
-    if (!r.ok) throw new Error('index');
-    return r.json();
-  }).then(function (d) { render(d); window.__homeLive = 'done'; })
-    .catch(function () { window.__homeLive = 'snapshot'; });
-
-  var sec = document.getElementById('check');
-  if (sec && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); seal(); }
-    }, { rootMargin: '600px' });
-    io.observe(sec);
-  } else { seal(); }
+(function(){
+'use strict';
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var data=document.getElementById('day-data'),plot=document.getElementById('plot');
+var out=document.getElementById('day-out'),cur=document.getElementById('day-cursor');
+if(data&&plot&&out&&cur){
+  var d=JSON.parse(data.textContent),D=d.days,t0=Date.UTC(+d.first.slice(0,4),+d.first.slice(5,7)-1,+d.first.slice(8,10));
+  var show=function(ev){
+    var b=plot.getBoundingClientRect(),i=Math.floor((ev.clientX-b.left)/b.width*D.length);
+    if(i<0||i>=D.length){hide();return;}
+    var day=new Date(t0+i*864e5),r=D[i],n=r[0]+r[1]+r[2]+r[3];
+    var s='<b>'+day.getUTCDate()+' '+MON[day.getUTCMonth()]+' '+day.getUTCFullYear()+'</b>';
+    s+=n?(n+' sealed: '+r[0]+' hit, '+r[1]+' miss, '+r[2]+' open'+(r[3]?', '+r[3]+' void':'')):'nothing sealed';
+    out.innerHTML=s;
+    cur.style.left=((i+.5)/D.length*100)+'%';cur.style.display='block';
+  };
+  var hide=function(){out.textContent='';cur.style.display='none';};
+  plot.addEventListener('pointermove',show);
+  plot.addEventListener('pointerdown',show);
+  plot.addEventListener('pointerleave',hide);
+}
+var btn=document.getElementById('seal-btn'),so=document.getElementById('seal-out'),pr=document.getElementById('seal-print');
+if(btn&&so&&pr){
+  if(!(window.crypto&&crypto.subtle&&window.fetch)){btn.hidden=true;}
+  btn.addEventListener('click',function(){
+    btn.disabled=true;so.textContent='Reading ledger.json and hashing it here';
+    fetch('ledger.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.arrayBuffer();})
+    .then(function(buf){return crypto.subtle.digest('SHA-256',buf);})
+    .then(function(h){
+      var hex=Array.prototype.map.call(new Uint8Array(h),function(b){return('0'+b.toString(16)).slice(-2);}).join('');
+      var want=pr.textContent.replace(/\s+/g,'');
+      so.textContent=hex===want
+        ?'Match. Your browser computed the same seal from the ledger this site is serving.'
+        :'No match. Your browser computed '+hex.match(/.{8}/g).join(' ')+'. Either a newer ledger is being served than the one this page was built from, or the record changed: run the verifiers below.';
+      btn.disabled=false;
+    }).catch(function(){so.textContent='The ledger could not be read from here. The verifiers below read it from the repository.';btn.disabled=false;});
+  });
+}
 })();
 </script>
-
-
 </body></html>

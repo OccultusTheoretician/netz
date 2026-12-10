@@ -147,3 +147,33 @@ nothing should delete it, but no surface references it after `mark_apply.py`.
 
 Generated faces (`kkr.html`, `ledger.html`, `report.html`) take the mark from
 `netz.py` and pick it up on the next `python kkr.py --score`.
+
+---
+
+## REVISION 2, 2026-12-10: THE SITE'S MARK
+
+*DRAFT tier: written by the desk's assistant (claude-fable-5-2) under the
+operator's direction; the operator's on his rework.*
+
+The site prints one crow: the white silhouette on black that the header has
+carried since 2026-11-11 (`navgen.CROW`: the body, one wing cut, the neck line
+and the eye; straight edges only, on this document's outline). From this
+revision the icons a visitor meets before the page are that same drawing.
+`mark_site.py` reads the four paths out of `navgen.CROW` and renders
+`crow_mark.svg`, `favicon.svg`, `favicon.ico`, `favicon.png`,
+`apple-touch-icon.png`, `crow_mark_512.png` and `og_nebelkraehe.png`. No
+coordinate is repeated anywhere: `python mark_site.py --check` fails when the
+two SVG files and the constant disagree. navgen's icons-ensure writes the same
+three icon links into the head of every stamped page, and `homegen.py` writes
+them into the front page.
+
+The browser tab carries the head alone, cut at the neck line the header already
+draws. The mark is 2.4 times as wide as it is tall, and the whole bird in a
+16-pixel square is fourteen pixels by six: two smudges. From 180 px up the tile
+carries the whole crow. At 16 px the eye is left out. The link-preview card
+carries the crow, the name in Cinzel and the method's name, and no longer the
+retired desk name.
+
+Sections 1 to 5 above describe the July fog mark. `mark_build.py`,
+`mark_package.py` and `docs/brand/` still build and hold it; it is the print
+kit. No served page references a file of that kit after this revision.

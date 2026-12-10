@@ -1,13 +1,13 @@
 # RPAS-26 Conformance Report — ledger.json
-*Generated 2026-11-28. Audits the live ledger against the published standard. Per RPAS 6.04 the desk is bound by its own rule; per 5.03/5.07 gaps are printed, not hidden.*
+*Generated 2026-12-10. Audits the live ledger against the published standard. Per RPAS 6.04 the desk is bound by its own rule; per 5.03/5.07 gaps are printed, not hidden.*
 
-- entries: **6021** · resolved: **3288** · keyless: **459** · keyed: **4238**
+- entries: **6230** · resolved: **3288** · keyless: **459** · keyed: **4238**
 - 5.02 fifty-entry gate: **MET**
 - thirty-resolved noise floor: **cleared**
-- 1.04 keyed/keyless missing: **1324/6021**
-- 4.03 failure condition missing: **27/6021**
+- 1.04 keyed/keyless missing: **1533/6230**
+- 4.03 failure condition missing: **27/6230**
 
-- findings: **1351 FAIL**, **7112 WARN**
+- findings: **1560 FAIL**, **7274 WARN**
 
 ## Findings
 
@@ -8476,3 +8476,374 @@
 | KKR-20261128-17 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
 | KKR-20261128-18 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
 | KKR-20261128-18 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-04 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-06 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-15 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261129-16 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261129-16 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-04 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-06 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-15 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-16 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-16 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-17 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-18 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-18 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-19 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-19 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261130-20 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261130-20 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-06 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261201-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261201-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-04 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-06 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-15 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-16 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-17 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-17 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-18 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-18 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-19 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-19 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261202-20 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261202-20 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-04 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261203-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261203-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-04 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-06 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261204-15 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261204-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261205-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261205-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261205-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261205-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261205-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-16 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261205-16 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-17 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261205-18 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261205-18 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-16 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261206-16 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-17 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-18 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261206-19 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-04 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-06 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-15 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-16 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-16 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-17 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-17 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-18 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-19 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-19 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-20 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-20 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-21 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261207-22 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261207-22 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-04 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-06 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261208-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261208-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-04 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-10 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-11 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-15 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-16 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-16 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261209-17 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261209-17 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-01 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-01 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-02 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-02 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-03 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-03 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-04 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-05 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-05 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-06 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-06 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-07 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-07 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-08 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-08 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-09 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-09 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-10 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-11 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-12 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-12 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-13 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-13 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-14 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-14 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-15 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-16 | WARN | 4.02b | resolution criterion names no concrete source/instrument |
+| KKR-20261210-16 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-17 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-18 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-19 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-20 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |
+| KKR-20261210-21 | FAIL | 4.02f | no keyed/keyless determination (the master law, 1.04) |

@@ -28,7 +28,12 @@ LEDGER_URL = "https://retroprescientaudit.com/ledger.html"
 
 
 def build_post() -> tuple[str, str]:
-    raw = LEDGER.read_bytes()
+    # BEACONLF-2026-12-10 (Finding 21): the beacon commits the bytes the site
+    # serves. This machine writes ledger.json with CRLF line endings and the
+    # repository stores and serves LF, so the working copy's digest is one no
+    # reader can reproduce from a download. LF-normalised here, like every
+    # other digest the desk computes (OTSNORM-2026-09-02).
+    raw = LEDGER.read_bytes().replace(b"\r\n", b"\n")
     sha = hashlib.sha256(raw).hexdigest()
     projs = json.loads(raw)["projections"]
     c = Counter(p.get("status", "open") for p in projs)
@@ -56,7 +61,7 @@ def kalls_line() -> str:
     p = HERE / "docs" / "kalls_hashlog.json"
     if not p.exists():
         return ""
-    raw = p.read_bytes()
+    raw = p.read_bytes().replace(b"\r\n", b"\n")   # BEACONLF-2026-12-10: served bytes
     ksha = hashlib.sha256(raw).hexdigest()
     recs = json.loads(raw).get("records", [])
     c = Counter(r.get("status", "SEALED") for r in recs)

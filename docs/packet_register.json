@@ -1,10 +1,10 @@
 {
  "schema": "packet-register/1.0",
- "generated": "2026-11-28T18:55:03Z",
+ "generated": "2026-12-10T17:27:33Z",
  "what_this_proves": "Each digest fixes the bytes of an elicitation packet a sealed entry names. It proves the input was not rewritten after the outcome was known.",
  "what_this_does_not_prove": "It does not make the input readable. RPAS-26 1.04 asks whether a hit was deducible from the declared priors; a digest does not disclose them, so the keyed/keyless determination on these entries remains uncheckable by a third party. The packet bodies are excluded from this repository by ignore rule. This register closes retrofit, not readability, and the distinction is stated because Amendment 2026-08-04 Part I-E overstated it.",
- "packets": 356,
- "rows_covered": 5924,
+ "packets": 404,
+ "rows_covered": 6133,
  "named_but_absent": [],
  "present_but_unnamed": [
   "kkr_packet_2026-07-20.md",
@@ -34,6 +34,18 @@
   "kkr_packet_2026-11-26_1612.md",
   "kkr_packet_2026-11-27_1612.md",
   "kkr_packet_2026-11-28_1612.md",
+  "kkr_packet_2026-11-29_1614.md",
+  "kkr_packet_2026-11-30_1613.md",
+  "kkr_packet_2026-12-01_1613.md",
+  "kkr_packet_2026-12-02_1613.md",
+  "kkr_packet_2026-12-03_1634.md",
+  "kkr_packet_2026-12-04_1613.md",
+  "kkr_packet_2026-12-05_1613.md",
+  "kkr_packet_2026-12-06_1613.md",
+  "kkr_packet_2026-12-07_1612.md",
+  "kkr_packet_2026-12-08_1614.md",
+  "kkr_packet_2026-12-09_1613.md",
+  "kkr_packet_2026-12-10_1615.md",
   "kkr_packet_frame_realist_2026-09-09_1533.md",
   "kkr_packet_frame_realist_2026-09-14_1517.md",
   "kkr_packet_frame_realist_2026-10-15_1514.md",
@@ -43,7 +55,7 @@
   "kkr_packet_local_qwen36_2026-10-20_1517.md",
   "kkr_packet_local_qwen36_2026-11-24_1612.md"
  ],
- "head": "a4e6407ca8ca7bf52ffcba7eeb429463ff35eae7c36be7afa14e70c46af21307",
+ "head": "359a3beb6903507daea7dfe0dea368e7508061a06729040481140ca79b5b4639",
  "entries": [
   {
    "packet": "kkr_packet_2026-07-20.md",
@@ -9849,6 +9861,731 @@
    ],
    "prev": "78e151b07f1e90a02bb345a496329b05e45d2365f23ca803305a2882f40dfba9",
    "chain": "a4e6407ca8ca7bf52ffcba7eeb429463ff35eae7c36be7afa14e70c46af21307"
+  },
+  {
+   "packet": "kkr_packet_2026-11-29_1614.md",
+   "sha256": "b8093baa7d1df6cd0e953edd565dd5e6f80c88f6f3705d5992ded8fbd76f189c",
+   "bytes": 46723,
+   "mtime_utc": "2026-11-29T16:14:06Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "a4e6407ca8ca7bf52ffcba7eeb429463ff35eae7c36be7afa14e70c46af21307",
+   "chain": "f8a5f6d01a99929c45f3964548481f876bf792dc384c4ffc4ec6700f4d77e3b2"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-11-29_1614.md",
+   "sha256": "b8093baa7d1df6cd0e953edd565dd5e6f80c88f6f3705d5992ded8fbd76f189c",
+   "bytes": 46723,
+   "mtime_utc": "2026-11-29T16:14:36Z",
+   "rows": 5,
+   "row_ids": [
+    "KKR-20261129-01",
+    "KKR-20261129-02",
+    "KKR-20261129-03",
+    "KKR-20261129-04",
+    "KKR-20261129-05"
+   ],
+   "prev": "f8a5f6d01a99929c45f3964548481f876bf792dc384c4ffc4ec6700f4d77e3b2",
+   "chain": "f671d0b8f42cf3d67253b6479a7d34a3ec8f6ddc421b635dd925e3f28755a8a5"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-11-29_1615.md",
+   "sha256": "509caef0ae97086f16a12f268f91bb95e152275abd88bdf4f87c485ff080f95b",
+   "bytes": 47781,
+   "mtime_utc": "2026-11-29T16:15:30Z",
+   "rows": 7,
+   "row_ids": [
+    "KKR-20261129-06",
+    "KKR-20261129-07",
+    "KKR-20261129-08",
+    "KKR-20261129-09",
+    "KKR-20261129-10",
+    "KKR-20261129-11",
+    "KKR-20261129-12"
+   ],
+   "prev": "f671d0b8f42cf3d67253b6479a7d34a3ec8f6ddc421b635dd925e3f28755a8a5",
+   "chain": "a2b3178b290cd81f9a3af8ea9e948de4039d009ec4b82edd947340c07e80a357"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-11-29_1616.md",
+   "sha256": "b8093baa7d1df6cd0e953edd565dd5e6f80c88f6f3705d5992ded8fbd76f189c",
+   "bytes": 46723,
+   "mtime_utc": "2026-11-29T16:16:46Z",
+   "rows": 4,
+   "row_ids": [
+    "KKR-20261129-13",
+    "KKR-20261129-14",
+    "KKR-20261129-15",
+    "KKR-20261129-16"
+   ],
+   "prev": "a2b3178b290cd81f9a3af8ea9e948de4039d009ec4b82edd947340c07e80a357",
+   "chain": "b33323db8a698d7022c05f22e24187e4789da1802aa4a25c6720fe13e8ae3c53"
+  },
+  {
+   "packet": "kkr_packet_2026-11-30_1613.md",
+   "sha256": "8fe6d84d9c2d77503f0a08c3d3b8b2c79da8de4238391bbc1fe2dc3c43ece6ae",
+   "bytes": 49230,
+   "mtime_utc": "2026-11-30T16:13:11Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "b33323db8a698d7022c05f22e24187e4789da1802aa4a25c6720fe13e8ae3c53",
+   "chain": "22bfd1577295cfb715435a682407ba78bc6e45df46b5428bf4af25b0a001eb17"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-11-30_1613.md",
+   "sha256": "8fe6d84d9c2d77503f0a08c3d3b8b2c79da8de4238391bbc1fe2dc3c43ece6ae",
+   "bytes": 49230,
+   "mtime_utc": "2026-11-30T16:13:39Z",
+   "rows": 8,
+   "row_ids": [
+    "KKR-20261130-01",
+    "KKR-20261130-02",
+    "KKR-20261130-03",
+    "KKR-20261130-04",
+    "KKR-20261130-05",
+    "KKR-20261130-06",
+    "KKR-20261130-07",
+    "KKR-20261130-08"
+   ],
+   "prev": "22bfd1577295cfb715435a682407ba78bc6e45df46b5428bf4af25b0a001eb17",
+   "chain": "aeb1a64d854a80f1f135a2567b611c2258137541a56640495f645eecba87f107"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-11-30_1614.md",
+   "sha256": "cb4d9d6723d4d2efc1ad6b8eb4f95b6e6c4f71be62917192e9daa3cde163b7f5",
+   "bytes": 50288,
+   "mtime_utc": "2026-11-30T16:14:31Z",
+   "rows": 8,
+   "row_ids": [
+    "KKR-20261130-09",
+    "KKR-20261130-10",
+    "KKR-20261130-11",
+    "KKR-20261130-12",
+    "KKR-20261130-13",
+    "KKR-20261130-14",
+    "KKR-20261130-15",
+    "KKR-20261130-16"
+   ],
+   "prev": "aeb1a64d854a80f1f135a2567b611c2258137541a56640495f645eecba87f107",
+   "chain": "b958599c5574951abc3d532777ddb6fd03abb1e8968d900a01fe86f73c331fda"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-11-30_1615.md",
+   "sha256": "8fe6d84d9c2d77503f0a08c3d3b8b2c79da8de4238391bbc1fe2dc3c43ece6ae",
+   "bytes": 49230,
+   "mtime_utc": "2026-11-30T16:15:45Z",
+   "rows": 4,
+   "row_ids": [
+    "KKR-20261130-17",
+    "KKR-20261130-18",
+    "KKR-20261130-19",
+    "KKR-20261130-20"
+   ],
+   "prev": "b958599c5574951abc3d532777ddb6fd03abb1e8968d900a01fe86f73c331fda",
+   "chain": "841ec667dbd42002a8a69d49cc88966973ba45d17f3bd42c389b92a24452fc1f"
+  },
+  {
+   "packet": "kkr_packet_2026-12-01_1613.md",
+   "sha256": "d61c11be9cc1ea4a65bd8f5783386bea487ad79043886e754284c7eb1a635eb0",
+   "bytes": 57511,
+   "mtime_utc": "2026-12-01T16:13:25Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "841ec667dbd42002a8a69d49cc88966973ba45d17f3bd42c389b92a24452fc1f",
+   "chain": "50c26a9dcd8bbf87f24e7824f1789536e0b5c47a1bb4924f842b900038afaef9"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-01_1613.md",
+   "sha256": "d61c11be9cc1ea4a65bd8f5783386bea487ad79043886e754284c7eb1a635eb0",
+   "bytes": 57511,
+   "mtime_utc": "2026-12-01T16:13:55Z",
+   "rows": 4,
+   "row_ids": [
+    "KKR-20261201-01",
+    "KKR-20261201-02",
+    "KKR-20261201-03",
+    "KKR-20261201-04"
+   ],
+   "prev": "50c26a9dcd8bbf87f24e7824f1789536e0b5c47a1bb4924f842b900038afaef9",
+   "chain": "7dcd3355140647c1af445e40782fa3cef0c6b6b94e70cb27bcc10931259c2961"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-01_1614.md",
+   "sha256": "0d09f3656d2222f52e9e52d751538ade16be92e21b0c742a7c075dadcc8521b7",
+   "bytes": 58569,
+   "mtime_utc": "2026-12-01T16:14:46Z",
+   "rows": 5,
+   "row_ids": [
+    "KKR-20261201-05",
+    "KKR-20261201-06",
+    "KKR-20261201-07",
+    "KKR-20261201-08",
+    "KKR-20261201-09"
+   ],
+   "prev": "7dcd3355140647c1af445e40782fa3cef0c6b6b94e70cb27bcc10931259c2961",
+   "chain": "90a02a1dc4fcfce442ce829cd5abc969de02c3204a4f8748e0255e0e613b4371"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-01_1616.md",
+   "sha256": "d61c11be9cc1ea4a65bd8f5783386bea487ad79043886e754284c7eb1a635eb0",
+   "bytes": 57511,
+   "mtime_utc": "2026-12-01T16:16:04Z",
+   "rows": 5,
+   "row_ids": [
+    "KKR-20261201-10",
+    "KKR-20261201-11",
+    "KKR-20261201-12",
+    "KKR-20261201-13",
+    "KKR-20261201-14"
+   ],
+   "prev": "90a02a1dc4fcfce442ce829cd5abc969de02c3204a4f8748e0255e0e613b4371",
+   "chain": "06817cc2d26ee51b27e2c0aa1caa4c66ede54eb163f6f67d34dc4557a9186410"
+  },
+  {
+   "packet": "kkr_packet_2026-12-02_1613.md",
+   "sha256": "e920b152180cf53c0fb01454a22587c247f6b31cb163b03fb161c1ea69817a74",
+   "bytes": 54409,
+   "mtime_utc": "2026-12-02T16:13:51Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "06817cc2d26ee51b27e2c0aa1caa4c66ede54eb163f6f67d34dc4557a9186410",
+   "chain": "9bdd41b839115318af2dd356fea008a0cc237f9f1b7fbc028a24effd0dcc7559"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-02_1614.md",
+   "sha256": "e920b152180cf53c0fb01454a22587c247f6b31cb163b03fb161c1ea69817a74",
+   "bytes": 54409,
+   "mtime_utc": "2026-12-02T16:14:17Z",
+   "rows": 7,
+   "row_ids": [
+    "KKR-20261202-01",
+    "KKR-20261202-02",
+    "KKR-20261202-03",
+    "KKR-20261202-04",
+    "KKR-20261202-05",
+    "KKR-20261202-06",
+    "KKR-20261202-07"
+   ],
+   "prev": "9bdd41b839115318af2dd356fea008a0cc237f9f1b7fbc028a24effd0dcc7559",
+   "chain": "8f1e73249d1e2d0aaaae81fc01a07cedd395b3d6849a83cc4376600f2acc5be6"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-02_1615.md",
+   "sha256": "e69846d76ada5610b73808c7bedca7e84a15fbef17e5511c8c6d24b679d14233",
+   "bytes": 55467,
+   "mtime_utc": "2026-12-02T16:15:13Z",
+   "rows": 6,
+   "row_ids": [
+    "KKR-20261202-08",
+    "KKR-20261202-09",
+    "KKR-20261202-10",
+    "KKR-20261202-11",
+    "KKR-20261202-12",
+    "KKR-20261202-13"
+   ],
+   "prev": "8f1e73249d1e2d0aaaae81fc01a07cedd395b3d6849a83cc4376600f2acc5be6",
+   "chain": "bf5be53753be06c099246491b342ca1c1aa3a5e0547afdb0556634064cca3076"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-02_1616.md",
+   "sha256": "e920b152180cf53c0fb01454a22587c247f6b31cb163b03fb161c1ea69817a74",
+   "bytes": 54409,
+   "mtime_utc": "2026-12-02T16:16:31Z",
+   "rows": 7,
+   "row_ids": [
+    "KKR-20261202-14",
+    "KKR-20261202-15",
+    "KKR-20261202-16",
+    "KKR-20261202-17",
+    "KKR-20261202-18",
+    "KKR-20261202-19",
+    "KKR-20261202-20"
+   ],
+   "prev": "bf5be53753be06c099246491b342ca1c1aa3a5e0547afdb0556634064cca3076",
+   "chain": "40a087da9d89a1b5b88fc00b53d424d8c2ebc4f845f3f49005d90a61fb2ee290"
+  },
+  {
+   "packet": "kkr_packet_2026-12-03_1634.md",
+   "sha256": "7519548c35155349c0463cb0b3bf4627aa6d05b5bb9848a03d5c363bfad7f78e",
+   "bytes": 57803,
+   "mtime_utc": "2026-12-03T16:34:39Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "40a087da9d89a1b5b88fc00b53d424d8c2ebc4f845f3f49005d90a61fb2ee290",
+   "chain": "03a1f847162d54269643621ff615103d5ab5f126fc5edeae439f2bfcf0a453fb"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-03_1636.md",
+   "sha256": "7519548c35155349c0463cb0b3bf4627aa6d05b5bb9848a03d5c363bfad7f78e",
+   "bytes": 57803,
+   "mtime_utc": "2026-12-03T16:36:02Z",
+   "rows": 3,
+   "row_ids": [
+    "KKR-20261203-01",
+    "KKR-20261203-02",
+    "KKR-20261203-03"
+   ],
+   "prev": "03a1f847162d54269643621ff615103d5ab5f126fc5edeae439f2bfcf0a453fb",
+   "chain": "b2bd439753d36c0608a334679c968940f1db42dfee19420610e5422adfe3e12c"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-03_1637.md",
+   "sha256": "02f54e6028da93e8910b0c22a9b3b5da72c6b85d9965a08c01220f20d970c395",
+   "bytes": 58861,
+   "mtime_utc": "2026-12-03T16:37:10Z",
+   "rows": 7,
+   "row_ids": [
+    "KKR-20261203-04",
+    "KKR-20261203-05",
+    "KKR-20261203-06",
+    "KKR-20261203-07",
+    "KKR-20261203-08",
+    "KKR-20261203-09",
+    "KKR-20261203-10"
+   ],
+   "prev": "b2bd439753d36c0608a334679c968940f1db42dfee19420610e5422adfe3e12c",
+   "chain": "4635cf24d541e4fdd5f50ce8c747c9c88113164ee87c10074462ac38174d4d40"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-03_1639.md",
+   "sha256": "7519548c35155349c0463cb0b3bf4627aa6d05b5bb9848a03d5c363bfad7f78e",
+   "bytes": 57803,
+   "mtime_utc": "2026-12-03T16:39:06Z",
+   "rows": 4,
+   "row_ids": [
+    "KKR-20261203-11",
+    "KKR-20261203-12",
+    "KKR-20261203-13",
+    "KKR-20261203-14"
+   ],
+   "prev": "4635cf24d541e4fdd5f50ce8c747c9c88113164ee87c10074462ac38174d4d40",
+   "chain": "99c10074af7b59ac7133b8fb01ee51ed591eceb3ded6407a9a4960fd8ade0a79"
+  },
+  {
+   "packet": "kkr_packet_2026-12-04_1613.md",
+   "sha256": "d4a8a4236a98833769a15cf928a0f25c210fb59720555ab2fe5b97bb689d97bb",
+   "bytes": 57093,
+   "mtime_utc": "2026-12-04T16:13:14Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "99c10074af7b59ac7133b8fb01ee51ed591eceb3ded6407a9a4960fd8ade0a79",
+   "chain": "cd16b0eaf292597918b3a8e72f7523305df0eaf0b9feb89f8ea293aecf08c9bd"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-04_1613.md",
+   "sha256": "d4a8a4236a98833769a15cf928a0f25c210fb59720555ab2fe5b97bb689d97bb",
+   "bytes": 57093,
+   "mtime_utc": "2026-12-04T16:13:40Z",
+   "rows": 6,
+   "row_ids": [
+    "KKR-20261204-01",
+    "KKR-20261204-02",
+    "KKR-20261204-03",
+    "KKR-20261204-04",
+    "KKR-20261204-05",
+    "KKR-20261204-06"
+   ],
+   "prev": "cd16b0eaf292597918b3a8e72f7523305df0eaf0b9feb89f8ea293aecf08c9bd",
+   "chain": "ac809e8266ae98439ad203c70372f87c9daa1935cb17747ba7825bb2cdf039f7"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-04_1614.md",
+   "sha256": "53ae0f39cc56acda798944195c6d3a30e1ffb2fe5b578c15cab4366ccbda9741",
+   "bytes": 58151,
+   "mtime_utc": "2026-12-04T16:14:29Z",
+   "rows": 3,
+   "row_ids": [
+    "KKR-20261204-07",
+    "KKR-20261204-08",
+    "KKR-20261204-09"
+   ],
+   "prev": "ac809e8266ae98439ad203c70372f87c9daa1935cb17747ba7825bb2cdf039f7",
+   "chain": "53a77f85f74501e86cd198cdd72129518692bbf0545df3f85677c9afb720bd3b"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-04_1615.md",
+   "sha256": "d4a8a4236a98833769a15cf928a0f25c210fb59720555ab2fe5b97bb689d97bb",
+   "bytes": 57093,
+   "mtime_utc": "2026-12-04T16:15:48Z",
+   "rows": 6,
+   "row_ids": [
+    "KKR-20261204-10",
+    "KKR-20261204-11",
+    "KKR-20261204-12",
+    "KKR-20261204-13",
+    "KKR-20261204-14",
+    "KKR-20261204-15"
+   ],
+   "prev": "53a77f85f74501e86cd198cdd72129518692bbf0545df3f85677c9afb720bd3b",
+   "chain": "27e689892d3d0e4e532d9055e39b62744455bb76ef523261ca206484d40f0e61"
+  },
+  {
+   "packet": "kkr_packet_2026-12-05_1613.md",
+   "sha256": "39ac58ae3cfa621e9947e2c126d6e617d59f36c35c6956f87e3131b6770f087e",
+   "bytes": 57278,
+   "mtime_utc": "2026-12-05T16:13:38Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "27e689892d3d0e4e532d9055e39b62744455bb76ef523261ca206484d40f0e61",
+   "chain": "03f97d74cc5fbbf80dd2b28d7a6ef53ce80cf0e50183830b4f0c1d19a99ed8de"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-05_1614.md",
+   "sha256": "39ac58ae3cfa621e9947e2c126d6e617d59f36c35c6956f87e3131b6770f087e",
+   "bytes": 57278,
+   "mtime_utc": "2026-12-05T16:14:06Z",
+   "rows": 6,
+   "row_ids": [
+    "KKR-20261205-01",
+    "KKR-20261205-02",
+    "KKR-20261205-03",
+    "KKR-20261205-04",
+    "KKR-20261205-05",
+    "KKR-20261205-06"
+   ],
+   "prev": "03f97d74cc5fbbf80dd2b28d7a6ef53ce80cf0e50183830b4f0c1d19a99ed8de",
+   "chain": "d8cb29acb0b82300aa799247adfbc72ab06a08a7adf1d314842d19a23323ad41"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-05_1615.md",
+   "sha256": "53712ef6056f438c62f0106c7c46a1dbe847861b487aa58839aed617be0a3105",
+   "bytes": 58336,
+   "mtime_utc": "2026-12-05T16:15:02Z",
+   "rows": 8,
+   "row_ids": [
+    "KKR-20261205-07",
+    "KKR-20261205-08",
+    "KKR-20261205-09",
+    "KKR-20261205-10",
+    "KKR-20261205-11",
+    "KKR-20261205-12",
+    "KKR-20261205-13",
+    "KKR-20261205-14"
+   ],
+   "prev": "d8cb29acb0b82300aa799247adfbc72ab06a08a7adf1d314842d19a23323ad41",
+   "chain": "a72018b8e8c325383ae3e1d75c57520ad12094b906823c7e4bfb8650d0ad5450"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-05_1616.md",
+   "sha256": "39ac58ae3cfa621e9947e2c126d6e617d59f36c35c6956f87e3131b6770f087e",
+   "bytes": 57278,
+   "mtime_utc": "2026-12-05T16:16:23Z",
+   "rows": 4,
+   "row_ids": [
+    "KKR-20261205-15",
+    "KKR-20261205-16",
+    "KKR-20261205-17",
+    "KKR-20261205-18"
+   ],
+   "prev": "a72018b8e8c325383ae3e1d75c57520ad12094b906823c7e4bfb8650d0ad5450",
+   "chain": "8fd26237dd9b31261035a6408ee1a04c9c5652a89b5d95d44dcc0b4dd5e8aa65"
+  },
+  {
+   "packet": "kkr_packet_2026-12-06_1613.md",
+   "sha256": "0898aeb84003d17decec5804a2cfd1878c7e193767fdb3a3933fb79669b22269",
+   "bytes": 52875,
+   "mtime_utc": "2026-12-06T16:13:14Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "8fd26237dd9b31261035a6408ee1a04c9c5652a89b5d95d44dcc0b4dd5e8aa65",
+   "chain": "9c9f40d6096b91bae92468ac0e54fe2e45eb69aa53e39692aa0d82f9010ae67c"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-06_1613.md",
+   "sha256": "0898aeb84003d17decec5804a2cfd1878c7e193767fdb3a3933fb79669b22269",
+   "bytes": 52875,
+   "mtime_utc": "2026-12-06T16:13:42Z",
+   "rows": 6,
+   "row_ids": [
+    "KKR-20261206-01",
+    "KKR-20261206-02",
+    "KKR-20261206-03",
+    "KKR-20261206-04",
+    "KKR-20261206-05",
+    "KKR-20261206-06"
+   ],
+   "prev": "9c9f40d6096b91bae92468ac0e54fe2e45eb69aa53e39692aa0d82f9010ae67c",
+   "chain": "0564ab442a58bcd4de054d084b18aef0455a07ecebd60335f0730e9fe57e6177"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-06_1614.md",
+   "sha256": "856557c7b814b80a0cbbed069016d8487ead5d74237a2251cca80fb88228f9a1",
+   "bytes": 53933,
+   "mtime_utc": "2026-12-06T16:14:39Z",
+   "rows": 8,
+   "row_ids": [
+    "KKR-20261206-07",
+    "KKR-20261206-08",
+    "KKR-20261206-09",
+    "KKR-20261206-10",
+    "KKR-20261206-11",
+    "KKR-20261206-12",
+    "KKR-20261206-13",
+    "KKR-20261206-14"
+   ],
+   "prev": "0564ab442a58bcd4de054d084b18aef0455a07ecebd60335f0730e9fe57e6177",
+   "chain": "a4166669f05aa942055fc02f29ba4fef048a49bc93d8b9efbbaba9313676f01a"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-06_1616.md",
+   "sha256": "0898aeb84003d17decec5804a2cfd1878c7e193767fdb3a3933fb79669b22269",
+   "bytes": 52875,
+   "mtime_utc": "2026-12-06T16:16:01Z",
+   "rows": 5,
+   "row_ids": [
+    "KKR-20261206-15",
+    "KKR-20261206-16",
+    "KKR-20261206-17",
+    "KKR-20261206-18",
+    "KKR-20261206-19"
+   ],
+   "prev": "a4166669f05aa942055fc02f29ba4fef048a49bc93d8b9efbbaba9313676f01a",
+   "chain": "beb4725451587fe13d60ca9eb5232387e632a2fef168ab77eab0f4fbb6989ae6"
+  },
+  {
+   "packet": "kkr_packet_2026-12-07_1612.md",
+   "sha256": "f1ecb282a7a9647eec45cbf2cc39814947a7b1ecbbde5e45501199d6d06595f4",
+   "bytes": 54977,
+   "mtime_utc": "2026-12-07T16:12:49Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "beb4725451587fe13d60ca9eb5232387e632a2fef168ab77eab0f4fbb6989ae6",
+   "chain": "708f2df31e23d0d3e069d23fbba81208896cdaa6de5a7148c9d1dcbb71ddf1cf"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-07_1613.md",
+   "sha256": "f1ecb282a7a9647eec45cbf2cc39814947a7b1ecbbde5e45501199d6d06595f4",
+   "bytes": 54977,
+   "mtime_utc": "2026-12-07T16:13:16Z",
+   "rows": 7,
+   "row_ids": [
+    "KKR-20261207-01",
+    "KKR-20261207-02",
+    "KKR-20261207-03",
+    "KKR-20261207-04",
+    "KKR-20261207-05",
+    "KKR-20261207-06",
+    "KKR-20261207-07"
+   ],
+   "prev": "708f2df31e23d0d3e069d23fbba81208896cdaa6de5a7148c9d1dcbb71ddf1cf",
+   "chain": "35a30d4b3db0c9151a4297008300ab3fc835290b62fa3dec027b6365dad82e43"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-07_1614.md",
+   "sha256": "a797c1c033e8235be538e301e1adf66afba7a057711db17ad99a8c28746ceb58",
+   "bytes": 56035,
+   "mtime_utc": "2026-12-07T16:14:09Z",
+   "rows": 8,
+   "row_ids": [
+    "KKR-20261207-08",
+    "KKR-20261207-09",
+    "KKR-20261207-10",
+    "KKR-20261207-11",
+    "KKR-20261207-12",
+    "KKR-20261207-13",
+    "KKR-20261207-14",
+    "KKR-20261207-15"
+   ],
+   "prev": "35a30d4b3db0c9151a4297008300ab3fc835290b62fa3dec027b6365dad82e43",
+   "chain": "309632948b0426a17044328fa8e7289f9452c1f48fc92d488f7aeb87e8348923"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-07_1615.md",
+   "sha256": "f1ecb282a7a9647eec45cbf2cc39814947a7b1ecbbde5e45501199d6d06595f4",
+   "bytes": 54977,
+   "mtime_utc": "2026-12-07T16:15:26Z",
+   "rows": 7,
+   "row_ids": [
+    "KKR-20261207-16",
+    "KKR-20261207-17",
+    "KKR-20261207-18",
+    "KKR-20261207-19",
+    "KKR-20261207-20",
+    "KKR-20261207-21",
+    "KKR-20261207-22"
+   ],
+   "prev": "309632948b0426a17044328fa8e7289f9452c1f48fc92d488f7aeb87e8348923",
+   "chain": "2ee3f4d7642fd4627fd2ec6fd7973db8522874735e14c4504c684f360eabf7bd"
+  },
+  {
+   "packet": "kkr_packet_2026-12-08_1614.md",
+   "sha256": "0eba0e2689705c0b74e24505adf49f8f5867a46c5fac75caab37bb4969e4cea5",
+   "bytes": 51345,
+   "mtime_utc": "2026-12-08T16:14:28Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "2ee3f4d7642fd4627fd2ec6fd7973db8522874735e14c4504c684f360eabf7bd",
+   "chain": "dca15753594b221f6768180799313d680fb2c1bd4cdf4697b4f91c92281c4c20"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-08_1614.md",
+   "sha256": "0eba0e2689705c0b74e24505adf49f8f5867a46c5fac75caab37bb4969e4cea5",
+   "bytes": 51345,
+   "mtime_utc": "2026-12-08T16:14:56Z",
+   "rows": 5,
+   "row_ids": [
+    "KKR-20261208-01",
+    "KKR-20261208-02",
+    "KKR-20261208-03",
+    "KKR-20261208-04",
+    "KKR-20261208-05"
+   ],
+   "prev": "dca15753594b221f6768180799313d680fb2c1bd4cdf4697b4f91c92281c4c20",
+   "chain": "10cdc08c9e49761f715a8656dec5f67b4f366e14aa3a7fc6d91eb76bae16d457"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-08_1615.md",
+   "sha256": "1774f2f247a4c666619868e9425169fb7e6a784c1eb8cf8ecf1a3a7f809868d4",
+   "bytes": 52403,
+   "mtime_utc": "2026-12-08T16:15:48Z",
+   "rows": 6,
+   "row_ids": [
+    "KKR-20261208-06",
+    "KKR-20261208-07",
+    "KKR-20261208-08",
+    "KKR-20261208-09",
+    "KKR-20261208-10",
+    "KKR-20261208-11"
+   ],
+   "prev": "10cdc08c9e49761f715a8656dec5f67b4f366e14aa3a7fc6d91eb76bae16d457",
+   "chain": "6222444ba770295ce0cd6fe7227a85edb2e6abdeb3dbae07cf191b593a9cf243"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-08_1617.md",
+   "sha256": "0eba0e2689705c0b74e24505adf49f8f5867a46c5fac75caab37bb4969e4cea5",
+   "bytes": 51345,
+   "mtime_utc": "2026-12-08T16:17:07Z",
+   "rows": 2,
+   "row_ids": [
+    "KKR-20261208-12",
+    "KKR-20261208-13"
+   ],
+   "prev": "6222444ba770295ce0cd6fe7227a85edb2e6abdeb3dbae07cf191b593a9cf243",
+   "chain": "7ab6ee8af1c2452a57eb19bc52c9c2664880de45f9cb676003778f8155de094c"
+  },
+  {
+   "packet": "kkr_packet_2026-12-09_1613.md",
+   "sha256": "f3bcf92852829608a4a104313a4175da796a9d385d65850be5853c30a8973202",
+   "bytes": 54074,
+   "mtime_utc": "2026-12-09T16:13:48Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "7ab6ee8af1c2452a57eb19bc52c9c2664880de45f9cb676003778f8155de094c",
+   "chain": "f919c8e803749ba638afdf3d73c21cc3807923f596e9a2b35023ab0e1184f864"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-09_1614.md",
+   "sha256": "f3bcf92852829608a4a104313a4175da796a9d385d65850be5853c30a8973202",
+   "bytes": 54074,
+   "mtime_utc": "2026-12-09T16:14:18Z",
+   "rows": 5,
+   "row_ids": [
+    "KKR-20261209-01",
+    "KKR-20261209-02",
+    "KKR-20261209-03",
+    "KKR-20261209-04",
+    "KKR-20261209-05"
+   ],
+   "prev": "f919c8e803749ba638afdf3d73c21cc3807923f596e9a2b35023ab0e1184f864",
+   "chain": "a67a0bc418356b4c9440282f12f592e56c7af31462dd7439694d379ca04600ad"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-09_1615.md",
+   "sha256": "557a06bb89acc59756d29e35165afb5a85e5264f31b45bc74db793c6381111c5",
+   "bytes": 55132,
+   "mtime_utc": "2026-12-09T16:15:13Z",
+   "rows": 7,
+   "row_ids": [
+    "KKR-20261209-06",
+    "KKR-20261209-07",
+    "KKR-20261209-08",
+    "KKR-20261209-09",
+    "KKR-20261209-10",
+    "KKR-20261209-11",
+    "KKR-20261209-12"
+   ],
+   "prev": "a67a0bc418356b4c9440282f12f592e56c7af31462dd7439694d379ca04600ad",
+   "chain": "c80dacc1a0c834c2706a56c28565469c41e752193ec2f57bb2881db235f92179"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-09_1616.md",
+   "sha256": "f3bcf92852829608a4a104313a4175da796a9d385d65850be5853c30a8973202",
+   "bytes": 54074,
+   "mtime_utc": "2026-12-09T16:16:29Z",
+   "rows": 5,
+   "row_ids": [
+    "KKR-20261209-13",
+    "KKR-20261209-14",
+    "KKR-20261209-15",
+    "KKR-20261209-16",
+    "KKR-20261209-17"
+   ],
+   "prev": "c80dacc1a0c834c2706a56c28565469c41e752193ec2f57bb2881db235f92179",
+   "chain": "ef64ef8cfc5971cc6523f484cf209cbaa15b966fc16dad1960a220b2b022ea03"
+  },
+  {
+   "packet": "kkr_packet_2026-12-10_1615.md",
+   "sha256": "93c461abce2937089af3ba52f91ea56541a0e58867c6fc6028c5d1223d1a34b0",
+   "bytes": 57933,
+   "mtime_utc": "2026-12-10T16:15:11Z",
+   "rows": 0,
+   "row_ids": [],
+   "prev": "ef64ef8cfc5971cc6523f484cf209cbaa15b966fc16dad1960a220b2b022ea03",
+   "chain": "f713b56d562df0bcdfc830a3c102d81e18bd20d4ec5420facaee086e773a8d8f"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36_2026-12-10_1615.md",
+   "sha256": "93c461abce2937089af3ba52f91ea56541a0e58867c6fc6028c5d1223d1a34b0",
+   "bytes": 57933,
+   "mtime_utc": "2026-12-10T16:15:45Z",
+   "rows": 8,
+   "row_ids": [
+    "KKR-20261210-01",
+    "KKR-20261210-02",
+    "KKR-20261210-03",
+    "KKR-20261210-04",
+    "KKR-20261210-05",
+    "KKR-20261210-06",
+    "KKR-20261210-07",
+    "KKR-20261210-08"
+   ],
+   "prev": "f713b56d562df0bcdfc830a3c102d81e18bd20d4ec5420facaee086e773a8d8f",
+   "chain": "af4d1e80b2d6e425a4c52df760dd036a01720496efc25d8a859f8073de1261ef"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-realist_2026-12-10_1616.md",
+   "sha256": "a3f3cba3eb5f715315bf7ee73fdf5bee928812f072400c0de80d22349a68b027",
+   "bytes": 58991,
+   "mtime_utc": "2026-12-10T16:16:33Z",
+   "rows": 8,
+   "row_ids": [
+    "KKR-20261210-09",
+    "KKR-20261210-10",
+    "KKR-20261210-11",
+    "KKR-20261210-12",
+    "KKR-20261210-13",
+    "KKR-20261210-14",
+    "KKR-20261210-15",
+    "KKR-20261210-16"
+   ],
+   "prev": "af4d1e80b2d6e425a4c52df760dd036a01720496efc25d8a859f8073de1261ef",
+   "chain": "b83658566f779483bd2c5ee9c0d9445d9550273110efa562dde0b29d056a525f"
+  },
+  {
+   "packet": "kkr_packet_local_qwen36-abliterated_2026-12-10_1617.md",
+   "sha256": "93c461abce2937089af3ba52f91ea56541a0e58867c6fc6028c5d1223d1a34b0",
+   "bytes": 57933,
+   "mtime_utc": "2026-12-10T16:17:48Z",
+   "rows": 5,
+   "row_ids": [
+    "KKR-20261210-17",
+    "KKR-20261210-18",
+    "KKR-20261210-19",
+    "KKR-20261210-20",
+    "KKR-20261210-21"
+   ],
+   "prev": "b83658566f779483bd2c5ee9c0d9445d9550273110efa562dde0b29d056a525f",
+   "chain": "359a3beb6903507daea7dfe0dea368e7508061a06729040481140ca79b5b4639"
   }
  ]
 }

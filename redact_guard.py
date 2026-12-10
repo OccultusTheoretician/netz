@@ -45,7 +45,12 @@ def _sets():
 
 def redact_line(line: str, terms: set, bigs: set) -> tuple[str, int]:
     """Replace every configured token (and both halves of a configured bigram)
-    in one line. Returns (new_line, hits)."""
+    in one line. Returns (new_line, hits).
+    GUARDCOMPOUND-1128: a token carrying an apostrophe or a hyphen is also read as
+    its parts (three letters or more, identity_guard.PART); a configured term found
+    as a part is masked as that part only (Term's -> [withheld]'s), and a configured
+    phrase is matched across parts too. A line with no such part is masked exactly
+    as before."""
     spans = [(m.start(), m.end(), m.group(0).lower()) for m in IG.TOKEN.finditer(line)]
     kill = set()
     for i, (_s, _e, tok) in enumerate(spans):
@@ -54,13 +59,33 @@ def redact_line(line: str, terms: set, bigs: set) -> tuple[str, int]:
     for i in range(len(spans) - 1):
         if IG.h(f"{spans[i][2]} {spans[i + 1][2]}") in bigs:
             kill.add(i); kill.add(i + 1)
-    if not kill:
+    units = []
+    for i, (s, e, tok) in enumerate(spans):
+        parts = []
+        if "'" in tok or "-" in tok:
+            parts = [(s + m.start(), s + m.end(), m.group(0)) for m in IG.PART.finditer(tok) if len(m.group(0)) >= 3]
+        if parts:
+            units.extend((ps, pe, pt, i) for ps, pe, pt in parts)
+        else:
+            units.append((s, e, tok, i))
+    part_kill = set()
+    for j, (ps, pe, pt, i) in enumerate(units):
+        if (ps, pe) != (spans[i][0], spans[i][1]) and IG.h(pt) in terms:
+            part_kill.add(j)
+    for j in range(len(units) - 1):
+        if IG.h(f"{units[j][2]} {units[j + 1][2]}") in bigs:
+            part_kill.add(j); part_kill.add(j + 1)
+    cuts = {(spans[i][0], spans[i][1]) for i in kill}
+    for j in part_kill:
+        ps, pe, _pt, i = units[j]
+        if i not in kill:
+            cuts.add((ps, pe))
+    if not cuts:
         return line, 0
     out = line
-    for i in sorted(kill, reverse=True):
-        s, e, _ = spans[i]
+    for s, e in sorted(cuts, reverse=True):
         out = out[:s] + MASK + out[e:]
-    return out, len(kill)
+    return out, len(cuts)
 
 
 def redact_text(text: str, terms=None, bigs=None) -> tuple[str, int]:

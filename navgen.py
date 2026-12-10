@@ -10,16 +10,19 @@ tool makes nav_manifest.json the single source of truth and stamps the same
 grouped nav onto every served page: replacing the bar where one exists,
 inserting after <body> where none does.
 
-HEADER-2026-11-11: the stamped nav is the front page's header - the crow and
-NEBELKRAEHE as the home link, a numbered contents line, and one "All pages"
-disclosure (a <details> element, no script) holding the whole map. Links print
-a plain name; the working name rides as a tag when the manifest gives one. A
-group may name the health surface whose last move dates it (asof_path), read
+HEADER-2026-12-10: one slim bar on every page - the crow and NEBELKRAEHE as
+the home link, five plain destinations, the desk's freshness as one dated
+line, one call to run the check, and one "All pages" disclosure (a <details>
+element, no script) holding the whole map in plain names. Working names leave
+the header; they stay on each page's own title and on the instruments page.
+A group may name the health surface whose last move dates it (asof_path), read
 at stamp time and omitted when unreadable. Each link keeps its title tooltip:
 an explicit blurb from instruments_map.json, else the first docstring line of
 the mapped module - the legend is sourced from the tools themselves, never
-hand-copied. Every stamped page also loads fonts/fonts.css (fonts-ensure), so
-the header's faces resolve on pages that never linked them.
+hand-copied. Every stamped page also loads fonts/fonts.css (fonts-ensure) and
+carries the desk's icon links (icons-ensure), so the header's faces resolve
+and one mark shows in every tab. The front page is built by homegen.py, which
+calls render_nav() for this same header (index.html stays on the skip list).
 
 MIRROR DISCIPLINE (why this cannot break desk verify)
 desk.py asserts docs/kkr.html == forecasts/KKR_latest.html and
@@ -27,7 +30,7 @@ docs/ledger.html == forecasts/ledger.html. Whatever this tool does to a
 mirrored docs page it does identically to its forecasts twin, so the mirror
 invariant holds by construction.
 
-Idempotent: its own output carries data-navgen="3" and is matched and replaced
+Idempotent: its own output carries data-navgen="4" and is matched and replaced
 whole on re-run (an older stamp is matched by the same pattern). Zero external
 assets; the wordmark and the working-name tags carry translate="no".
 
@@ -68,11 +71,12 @@ BODY_RE = re.compile(r"<body[^>]*>", re.I)
 # manifest nav is the only site nav regardless of what any generator emits
 LEGACY_NAV_RE = re.compile(r'<nav class="desknav">.*?</nav>', re.S)
 
-# HEADER-2026-11-11: the stamped nav is the front page's header on every page -
-# nameplate, numbered contents, and one "All pages" disclosure holding the whole
-# map (plain names, working names as tags). CSS only. Every property a host page
-# could leak into the nav through a bare element rule (nav, a, summary, details)
-# is set here, so the header reads the same on all of them.
+# HEADER-2026-12-10: one slim bar on every page - nameplate, five plain
+# destinations, the freshness line, the call to run the check, and one "All
+# pages" disclosure holding the whole map in plain names. CSS only. Every
+# property a host page could leak into the nav through a bare element rule
+# (nav, a, summary, details) is set here, so the header reads the same on all
+# of them.
 CROW = ('<svg class="ng-crow" viewBox="0 0 729 300" aria-hidden="true">'
         '<path d="M149 4 L258 29 L264 116 L268 125 L475 85 L602 149 L557 168 '
         'L609 189 L553 211 L582 234 L570 237 L725 296 L573 296 L456 257 L421 263 '
@@ -92,10 +96,21 @@ DEFAULT_CONTENTS = [
     {"href": "index.html#method", "text": "Method"},
     {"href": "findings.html", "text": "Findings"},
     {"href": "standards.html", "text": "Standards"},
-    {"href": "instruments.html", "text": "Instruments"},
     {"href": "about.html", "text": "About"},
-    {"href": "verify.html", "text": "Run the check"},
 ]
+# The one call to action when the manifest carries none.
+DEFAULT_CTA = {"href": "verify.html", "text": "Run the check"}
+
+# icons-ensure (HEADER-2026-12-10): the links every stamped page carries in its
+# head, so the same white-on-black crow shows in every tab and on every home
+# screen. A page that already links an icon has those links replaced. The files
+# are rendered by mark_site.py from the CROW constant above.
+ICON_LINKS = ('<link rel="icon" href="favicon.ico" sizes="32x32">\n'
+              '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n'
+              '<link rel="apple-touch-icon" href="apple-touch-icon.png">')
+ICON_RE = re.compile(
+    r'[ \t]*<link\b[^>]*\brel="(?:shortcut icon|alternate icon|icon|apple-touch-icon)"[^>]*>[ \t]*\n?',
+    re.I)
 
 _N = ".desknav-unified"
 STYLE = (
@@ -107,7 +122,7 @@ STYLE = (
     'letter-spacing:0;text-transform:none;-webkit-font-smoothing:antialiased}'
     + _N + ' *{box-sizing:border-box}'
     + _N + ' a,' + _N + ' summary,' + _N + ' details,' + _N + ' span,'
-    + _N + ' div{margin:0;padding:0;border:0;background:none;float:none;'
+    + _N + ' div,' + _N + ' i{margin:0;padding:0;border:0;background:none;float:none;'
     'font:inherit;letter-spacing:inherit;text-transform:inherit;'
     'text-decoration:none;clip-path:none}'
     + _N + ' a:focus-visible,' + _N + ' summary:focus-visible'
@@ -116,90 +131,119 @@ STYLE = (
     # taken off the nav's own, so the header lines up with the page under it
     + _N + ' .ng-in{max-width:1240px;margin:0 auto;padding:0 max(0px,'
     'calc(clamp(16px,5cqi,72px) - (100vw - 100cqi)/2))}'
-    + _N + ' .ng-top{display:flex;flex-wrap:wrap;align-items:center;'
-    'justify-content:space-between;gap:2px 24px;padding:14px 0 10px}'
-    + _N + ' .ng-brand{display:inline-flex;align-items:center;gap:14px;'
+    # FRESHLINE-2026-09-02: one freshness line per page, from docs/health.json -
+    # a quiet strip above the bar, in words
+    + _N + ' .ng-util{display:flex;justify-content:flex-end;align-items:center;'
+    'min-height:32px;border-bottom:1px solid rgba(255,255,255,.12)}'
+    + _N + ' .ng-fresh{display:inline-flex;align-items:center;gap:9px;'
+    'min-height:32px;white-space:nowrap;'
+    "font:400 11.5px/1.2 'IBM Plex Mono',monospace;color:#8d929b}"
+    + _N + ' .ng-fresh i{display:block;flex:none;width:7px;height:7px;'
+    'border-radius:50%;background:#8d929b}'
+    + _N + ' .ng-fresh.ok i{background:#4E9E71}'
+    + _N + ' .ng-fresh.late i{background:#c9a04a}'
+    + _N + ' .ng-fresh.stale i{background:#C05149}'
+    + _N + ' .ng-fresh .ng-fc{color:#6b7079}'
+    + _N + ' .ng-fresh:hover,' + _N + ' .ng-fresh:hover .ng-fc{color:#fff}'
+    + _N + ' .ng-bar{position:relative;display:flex;align-items:center;'
+    'gap:0 28px;min-height:92px;border-bottom:1px solid rgba(255,255,255,.22)}'
+    + _N + ' .ng-brand{display:inline-flex;flex:none;align-items:center;gap:18px;'
     'min-height:44px;color:#fff}'
     + _N + ' svg,' + _N + ' b{margin:0;padding:0;border:0;background:none;'
     'min-width:0;max-width:none;float:none}'
-    + _N + ' .ng-crow{display:block;flex:none;width:58px;height:auto}'
-    + _N + " .ng-word{font:500 17px/1 'Cinzel',serif;letter-spacing:.24em;"
+    # the crow at a size where its eye and its cuts resolve on a 1x screen
+    + _N + ' .ng-crow{display:block;flex:none;width:124px;height:auto}'
+    + _N + " .ng-word{font:500 20px/1 'Cinzel',serif;letter-spacing:.22em;"
     'color:#fff}'
-    # FRESHLINE-2026-09-02: one freshness line per page, from docs/health.json
-    + _N + ' .ng-fresh{display:flex;flex-wrap:wrap;gap:2px 12px;'
-    "align-items:baseline;font:500 11px/1.5 'IBM Plex Mono',monospace;"
-    'letter-spacing:.06em;text-transform:uppercase;color:#8d929b}'
-    + _N + ' .ng-fresh b{font-weight:500;color:#c4c7cc}'
-    + _N + ' .ng-fresh.ok b{color:#4E9E71}'
-    + _N + ' .ng-fresh.late b{color:#c9a04a}'
-    + _N + ' .ng-fresh.stale b{color:#C05149}'
-    + _N + ' .ng-fresh a{color:#c4c7cc;text-decoration:underline;'
-    'text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px}'
-    + _N + ' .ng-fresh a:hover{color:#fff}'
-    + _N + ' .ng-bar{position:relative;display:flex;flex-wrap:wrap;'
-    'align-items:center;justify-content:space-between;gap:0 28px;'
-    'border-top:2px solid #fff;border-bottom:1px solid rgba(255,255,255,.28)}'
-    + _N + ' .ng-toc{display:flex;flex-wrap:wrap;gap:0 26px}'
-    + _N + ' .ng-toc a{display:inline-flex;align-items:center;gap:8px;'
-    'min-height:44px;color:#fff;font-size:13px;font-weight:500;'
-    'letter-spacing:.04em;text-transform:uppercase}'
-    + _N + " .ng-tn{font:400 11.5px 'IBM Plex Mono',monospace;color:#8d929b;"
-    'letter-spacing:.04em}'
-    + _N + ' .ng-toc a:hover{text-decoration:underline;text-underline-offset:6px}'
-    + _N + ' .ng-toc a[aria-current="page"]{box-shadow:inset 0 -2px 0 #fff}'
-    + _N + ' .ng-all>summary{display:inline-flex;align-items:center;gap:10px;'
+    + _N + ' .ng-toc{display:flex;flex:none;gap:0 28px;margin-left:14px}'
+    + _N + ' .ng-toc a{display:inline-flex;align-items:center;min-height:44px;'
+    'color:#c4c7cc;font-size:15px;font-weight:500}'
+    + _N + ' .ng-toc a:hover{color:#fff}'
+    + _N + ' .ng-toc a[aria-current="page"]{color:#fff;'
+    'box-shadow:inset 0 -2px 0 #fff}'
+    + _N + ' .ng-cta{display:inline-flex;flex:none;align-items:center;'
+    'min-height:40px;margin-left:auto;padding:0 18px;border:1px solid #fff;'
+    'color:#fff;font-size:14px;font-weight:500;white-space:nowrap}'
+    + _N + ' .ng-cta:hover,' + _N + ' .ng-cta[aria-current="page"]'
+    '{background:#fff;color:#000}'
+    + _N + ' .ng-all{flex:none}'
+    + _N + ' .ng-all>summary{display:inline-flex;align-items:center;gap:11px;'
     'min-height:44px;list-style:none;cursor:pointer;user-select:none;'
-    'color:#fff;font-size:13px;font-weight:500;letter-spacing:.04em;'
-    'text-transform:uppercase}'
+    'color:#fff;font-size:14px;font-weight:500;white-space:nowrap}'
     + _N + ' .ng-all>summary::-webkit-details-marker{display:none}'
     + _N + ' .ng-all>summary::before{content:none}'
-    + _N + ' .ng-all>summary>span{display:inline-flex;align-items:baseline;gap:10px}'
-    + _N + " .ng-all>summary::after{content:'+';"
-    "font:400 16px/1 'IBM Plex Mono',monospace;color:#8d929b}"
-    + _N + " .ng-all[open]>summary::after{content:'\\2212'}"
+    # two rules for a menu, one when it is open
+    + _N + " .ng-all>summary::after{content:'';display:block;width:18px;"
+    'height:8px;border-top:1.5px solid #fff;border-bottom:1.5px solid #fff}'
+    + _N + ' .ng-all[open]>summary::after{height:0;border-bottom:0}'
     + _N + ' .ng-all>summary:hover{text-decoration:underline;'
     'text-underline-offset:6px}'
+    + _N + ' .ng-s2{display:none}'
     + _N + ' .ng-map{position:absolute;left:0;right:0;top:100%;z-index:41;'
-    'display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 28px;'
-    'padding:18px 0 26px;background:#000;'
-    'border-bottom:1px solid rgba(255,255,255,.28)}'
-    + _N + " .ng-gl{display:block;padding:8px 0 8px;font:500 11px/1.4 "
-    "'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;"
-    'color:#8d929b}'
-    + _N + ' .ng-gd{display:block;color:#8d929b}'
-    + _N + ' .ng-map a{display:flex;align-items:baseline;'
-    'justify-content:space-between;gap:10px;padding:8px 0;color:#fff;'
-    'font-size:14.5px;line-height:1.3;'
-    'border-top:1px solid rgba(255,255,255,.14)}'
-    + _N + ' .ng-map a:hover .ng-nm{text-decoration:underline;'
+    'display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 32px;'
+    'padding:28px 0 26px;background:#000}'
+    # the open map's ground runs the full width of the header, gutters included,
+    # so nothing on the page shows beside it
+    + _N + " .ng-map::before{content:'';position:absolute;z-index:-1;top:0;"
+    'bottom:0;left:50%;width:100cqi;transform:translateX(-50%);background:#000;'
+    'border-bottom:1px solid rgba(255,255,255,.22)}'
+    + _N + ' .ng-prim{display:none}'
+    + _N + ' .ng-gl{display:block;padding:0 0 10px;font-size:13px;'
+    'font-weight:500;line-height:1.4;color:#8d929b}'
+    + _N + ' .ng-gd{display:block;padding-top:10px;font-size:13px;'
+    'line-height:1.4;color:#8d929b;border-top:1px solid rgba(255,255,255,.12)}'
+    + _N + ' .ng-grp a{display:block;padding:9px 0;color:#fff;font-size:15px;'
+    'line-height:1.3;border-top:1px solid rgba(255,255,255,.12)}'
+    + _N + ' .ng-grp a:hover{text-decoration:underline;'
     'text-underline-offset:4px}'
-    + _N + ' .ng-map a[aria-current="page"] .ng-nm{font-weight:500;'
-    'box-shadow:inset 0 -1px 0 #fff}'
-    + _N + " .ng-tg{flex:none;font:400 10.5px 'IBM Plex Mono',monospace;"
-    'letter-spacing:.06em;text-transform:uppercase;color:#8d929b}'
-    + _N + ' .ng-ext{display:inline-flex;align-items:center;min-height:34px;'
-    'margin-top:10px;color:#c4c7cc;font-size:13px;text-decoration:underline;'
+    + _N + ' .ng-grp a[aria-current="page"]{font-weight:600;'
+    'box-shadow:inset 2px 0 0 #fff;padding-left:12px}'
+    + _N + ' .ng-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;'
+    'gap:6px 28px;margin-top:10px;padding-top:16px;'
+    'border-top:1px solid rgba(255,255,255,.12);font-size:13px;'
+    'line-height:1.5;color:#8d929b}'
+    + _N + ' .ng-foot a{color:#c4c7cc;text-decoration:underline;'
     'text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}'
-    '@container (max-width:1040px){'
-    + _N + ' .ng-toc{gap:0 20px}'
-    + _N + ' .ng-map{grid-template-columns:repeat(3,minmax(0,1fr))}}'
-    '@container (max-width:880px){'
-    + _N + ' .ng-toc{flex:1 1 100%;min-width:0;flex-wrap:nowrap;overflow-x:auto;'
-    'scrollbar-width:none;gap:0 22px}'
-    + _N + ' .ng-toc::-webkit-scrollbar{display:none}'
-    + _N + ' .ng-toc a{flex:none}'
-    + _N + ' .ng-all{flex:1 1 100%;border-top:1px solid rgba(255,255,255,.14)}'
-    + _N + ' .ng-all>summary{display:flex;justify-content:space-between}'
-    + _N + ' .ng-map{position:static;grid-template-columns:repeat(2,minmax(0,1fr));'
-    'padding:4px 0 18px;border-bottom:0}}'
+    + _N + ' .ng-foot a:hover{color:#fff}'
+    '@container (max-width:1240px){'
+    + _N + ' .ng-bar{gap:0 22px}'
+    + _N + ' .ng-crow{width:104px}'
+    + _N + ' .ng-word{font-size:18px}'
+    + _N + ' .ng-toc{gap:0 22px;margin-left:4px}}'
+    '@container (max-width:1060px){'
+    + _N + ' .ng-fresh .ng-fc{display:none}'
+    + _N + ' .ng-toc{gap:0 18px;margin-left:0}'
+    + _N + ' .ng-cta{padding:0 14px}}'
+    '@container (max-width:1000px){'
+    + _N + ' .ng-bar{gap:0 18px;min-height:80px}'
+    + _N + ' .ng-crow{width:112px}'
+    + _N + ' .ng-word{font-size:19px}'
+    + _N + ' .ng-toc,' + _N + ' .ng-cta{display:none}'
+    + _N + ' .ng-fresh .ng-fc{display:none}'
+    + _N + ' .ng-all{margin-left:auto}'
+    + _N + ' .ng-s1{display:none}'
+    + _N + ' .ng-s2{display:inline}'
+    + _N + ' .ng-map{grid-template-columns:repeat(2,minmax(0,1fr));'
+    'gap:26px 32px;padding:8px 0 26px}'
+    + _N + ' .ng-prim{display:block;grid-column:1/-1;padding-bottom:14px}'
+    + _N + ' .ng-prim a{display:flex;align-items:center;min-height:52px;'
+    'color:#fff;font-size:19px;font-weight:500;'
+    'border-bottom:1px solid rgba(255,255,255,.12)}'
+    + _N + ' .ng-prim a[aria-current="page"]{box-shadow:inset 2px 0 0 #fff;'
+    'padding-left:12px}}'
     '@container (max-width:600px){'
-    + _N + ' .ng-top{padding:10px 0 8px}'
-    + _N + ' .ng-crow{width:50px}'
+    + _N + ' .ng-bar{min-height:72px}'
+    + _N + ' .ng-crow{width:96px}'
+    + _N + ' .ng-brand{gap:12px}'
     + _N + ' .ng-word{font-size:15px;letter-spacing:.2em}'
-    + _N + ' .ng-fresh span:nth-child(2){display:none}'
     + _N + ' .ng-map{grid-template-columns:minmax(0,1fr)}'
-    + _N + ' .ng-map a{padding:12px 0}}'
-    '@media print{' + _N + ' .ng-bar,' + _N + ' .ng-fresh{display:none}}'
+    + _N + ' .ng-grp a{padding:12px 0}}'
+    '@container (max-width:372px){'
+    + _N + ' .ng-crow{width:78px}'
+    + _N + ' .ng-brand{gap:10px}'
+    + _N + ' .ng-word{font-size:13.5px;letter-spacing:.16em}}'
+    '@media print{' + _N + ' .ng-toc,' + _N + ' .ng-cta,' + _N + ' .ng-all,'
+    + _N + ' .ng-util{display:none}}'
     '</style>')
 
 
@@ -260,48 +304,48 @@ def _asof(health, path):
 def render_nav(manifest, active):
     titles = render_nav.titles
     health = render_nav.health
+    contents = manifest.get("contents") or DEFAULT_CONTENTS
+    cta = manifest.get("cta") or DEFAULT_CTA
     parts = [STYLE,
              # GRID-2026-11-11: a page the manifest lists under as_built keeps its
              # own layout; brand.css reads the mark.
-             '<nav class="desknav-unified" data-navgen="3"'
+             '<nav class="desknav-unified" data-navgen="4"'
              + (' data-grid="off"' if active in set(manifest.get("as_built", [])) else '')
              + ' aria-label="site">',
-             '<div class="ng-in"><div class="ng-top">',
+             '<div class="ng-in">' + render_fresh(health)   # FRESHLINE-2026-09-02
+             + '<div class="ng-bar">',
              '<a class="ng-brand" href="index.html" translate="no">' + CROW +
-             '<span class="ng-word">NEBELKR&Auml;HE</span></a>']
-    fresh = render_fresh(health)   # FRESHLINE-2026-09-02
-    if fresh:
-        parts.append(fresh)
-    parts.append('</div><div class="ng-bar"><div class="ng-toc">')
-    for i, ln in enumerate(manifest.get("contents") or DEFAULT_CONTENTS, 1):
+             '<span class="ng-word">NEBELKR&Auml;HE</span></a>',
+             '<div class="ng-toc">']
+    for ln in contents:
         cur = ' aria-current="page"' if ln["href"] == active else ""
-        parts.append(f'<a{cur} href="{ln["href"]}">'
-                     f'<span class="ng-tn">{i:02d}</span>{ln["text"]}</a>')
-    npages = sum(len(g.get("links", [])) for g in manifest.get("groups", []))
-    parts.append('</div><details class="ng-all"><summary><span>All pages '
-                 f'<span class="ng-tn">{npages}</span></span></summary>'
-                 '<div class="ng-map">')
-    ext = manifest.get("external", [])
-    groups = manifest.get("groups", [])
-    for gi, g in enumerate(groups):
+        parts.append(f'<a{cur} href="{ln["href"]}">{ln["text"]}</a>')
+    parts.append('</div>')
+    cur = ' aria-current="page"' if cta["href"] == active else ""
+    parts.append(f'<a class="ng-cta"{cur} href="{cta["href"]}">{cta["text"]}</a>')
+    parts.append('<details class="ng-all"><summary><span class="ng-s1">All pages'
+                 '</span><span class="ng-s2">Menu</span></summary>'
+                 '<div class="ng-map"><div class="ng-prim">')
+    # the bar's own links again, shown only where the bar has no room for them
+    for ln in list(contents) + [cta]:
+        cur = ' aria-current="page"' if ln["href"] == active else ""
+        parts.append(f'<a{cur} href="{ln["href"]}">{ln["text"]}</a>')
+    parts.append('</div>')
+    for g in manifest.get("groups", []):
         date = _asof(health, g["asof_path"]) if g.get("asof_path") else ""
         note = g.get("asof_note", "as of")
         gd = f'<span class="ng-gd">{_esc(note)} {date}</span>' if date else ""
-        parts.append(f'<div class="ng-grp"><span class="ng-gl">{g["label"]}'
-                     f'{gd}</span>')
+        parts.append(f'<div class="ng-grp"><span class="ng-gl">{g["label"]}</span>')
         for ln in g.get("links", []):
             cur = ' aria-current="page"' if ln["href"] == active else ""
             tip = titles.get(ln["href"])
             t = f' title="{_esc(tip)}"' if tip else ""
-            tag = (f'<span class="ng-tg" translate="no">{ln["tag"]}</span>'
-                   if ln.get("tag") else "")
-            parts.append(f'<a{cur}{t} href="{ln["href"]}">'
-                         f'<span class="ng-nm">{ln["text"]}</span>{tag}</a>')
-        if gi == len(groups) - 1:
-            for ln in ext:
-                parts.append(f'<a class="ng-ext" href="{ln["href"]}">'
-                             f'{ln["text"]}</a>')
-        parts.append("</div>")
+            parts.append(f'<a{cur}{t} href="{ln["href"]}">{ln["text"]}</a>')
+        parts.append(gd + "</div>")
+    foot = [f'<a href="{ln["href"]}">{ln["text"]}</a>'
+            for ln in manifest.get("external", [])]
+    if foot:
+        parts.append('<div class="ng-foot">' + "".join(foot) + '</div>')
     parts.append("</div></details></div></div></nav>")
     return "".join(parts)
 
@@ -330,26 +374,25 @@ def load_health():
 
 
 def render_fresh(h):
-    """FRESHLINE-2026-09-02: the line itself. Worst state names the colour;
-    the counts ride in the text and the tooltip; the link opens the face."""
+    """FRESHLINE-2026-09-02: the line itself, in words, as a quiet strip above
+    the bar. The worst state names the dot's colour; the whole line opens the
+    health face. Unreadable health -> '' and the strip is omitted."""
     if not h:
         return ""
     s = h.get("summary") or {}
     worst = str(h.get("worst") or "").upper()
     cls = {"OK": "ok", "LATE": "late", "STALE": "stale"}.get(worst, "")
     asof = str(h.get("as_of"))[:16].replace("T", " ") + "Z"
-    counts = " ".join(f"{int(s.get(k, 0) or 0)} {k}"
-                      for k in ("OK", "LATE", "STALE", "EVENT") if k in s)
-    nodate = int(s.get("NO-DATE", 0) or 0)
-    tip = _esc(f"desk health as of {asof}: {counts}"
-               + (f" {nodate} NO-DATE" if nodate else "")
-               + f"; worst {worst or '-'}. health.py grades every served surface "
-               "against the cadence the desk committed to in health_expect.json.")
-    return (f'<span class="ng-fresh {cls}" title="{tip}">'
-            f'<span>desk as of <b>{_esc(asof)}</b></span>'
-            f'<span>{_esc(counts)}</span>'
-            f'<span>worst <b>{_esc(worst or "-")}</b></span>'
-            '<a href="health.html">health</a></span>')
+    n = {k: int(s.get(k, 0) or 0) for k in ("OK", "LATE", "STALE", "EVENT", "NO-DATE")}
+    counts = (f"{n['OK']} on schedule, {n['LATE']} late, {n['STALE']} stale, "
+              f"{n['EVENT']} event-driven"
+              + (f", {n['NO-DATE']} undated" if n["NO-DATE"] else ""))
+    tip = _esc(f"Desk health as of {asof}: {counts}. health.py grades every "
+               "served surface against the cadence the desk committed to in "
+               "health_expect.json.")
+    return (f'<div class="ng-util"><a class="ng-fresh {cls}" href="health.html" '
+            f'title="{tip}"><i></i><span>Desk as of {_esc(asof)}</span>'
+            f'<span class="ng-fc">{_esc(counts)}</span></a></div>')
 
 
 def tracked_docs_pages():
@@ -503,6 +546,22 @@ def main():
             new = base
         elif new is not None:
             new = base
+        # icons-ensure (HEADER-2026-12-10): one mark in every tab. Whatever icon
+        # links a page's head carries are replaced by the desk's three. A page
+        # with no closing head tag takes them just above its body tag, or above
+        # the stamp where it has neither.
+        _he = base.find("</head>")
+        if _he < 0:
+            _bm = BODY_RE.search(base) or NAV_RE.search(base)
+            _he = _bm.start() if _bm else -1
+        if _he >= 0:
+            want_head = (ICON_RE.sub("", base[:_he]).rstrip("\n")
+                         + "\n" + ICON_LINKS + "\n")
+            if want_head != base[:_he]:
+                base = want_head + base[_he:]
+                if action == "current":
+                    action = "inserted"
+                new = base
         rel = path.relative_to(HERE)
         if a.check:
             if action != "current":
@@ -527,6 +586,21 @@ def main():
     print(f"NAV · {wrote} page(s) stamped, {len(targets)-wrote} already current")
     if skip:
         print(f"NAV · skipped by manifest: {', '.join(sorted(skip))}")
+    # HOME-2026-12-10: the front page is a build product of the same run, so
+    # every path that stamps the nav (publish.bat, desk.py ship, a ledger
+    # render) also rebuilds it from docs/ledger.json. A failed build keeps the
+    # page on disk and never fails the stamp.
+    _hg = HERE / "homegen.py"
+    if "index.html" in skip and _hg.exists():
+        try:
+            _r = subprocess.run([sys.executable, str(_hg)], cwd=str(HERE),
+                                capture_output=True, text=True,
+                                errors="replace", timeout=120)
+            print((_r.stdout + _r.stderr).strip()
+                  or "HOME - homegen.py printed nothing; index.html as on disk")
+        except Exception as _ex:
+            print(f"HOME - homegen.py did not run ({type(_ex).__name__}); "
+                  "index.html as on disk")
     return 0
 
 

@@ -1,6 +1,6 @@
 # The forgetting curve - resolution lag (LAG-1016)
 
-As of 2026-11-28. Ledger rows: 6021. Scored with a deadline and a resolved date: 3288. Open past deadline: 740.
+As of 2026-12-10. Ledger rows: 6230. Scored with a deadline and a resolved date: 3288. Open past deadline: 1397.
 
 Lag = resolved_date minus deadline, in days. A row the desk forgets sits in the right-hand buckets. No pooled score is printed (RPAS 5.04: a Brier belongs to one forecaster); the lag table carries counts and hit share only, and Brier appears per arm below.
 
@@ -43,23 +43,23 @@ Median lag 11 d; 90th percentile 30 d; max 87 d; share resolved on or before dea
 
 | overdue age | rows | arms |
 |---|---|---|
-| 1-3 d | 77 | lmstudio/qwen36-abliterated 23, lmstudio/qwen36-realist 19, control/baserate 9 |
-| 4-7 d | 48 | control/baserate 12, manual/opus-5.5/unattested 6, manual/fable-5.1/unattested 5 |
-| 8-14 d | 102 | control/baserate 32, lmstudio/qwen36-realist 16, manual/sonnet-5/unattested 15 |
-| 15-30 d | 242 | control/baserate 69, lmstudio/auto 23, lmstudio/qwen36 21 |
-| over 30 d | 271 | lmstudio/auto 65, control/baserate 63, lmstudio/realist 49 |
+| 1-3 d | 177 | lmstudio/qwen36 45, lmstudio/qwen36-abliterated 29, control/baserate 22 |
+| 4-7 d | 221 | control/baserate 91, manual/opus-5.5/unattested 26, manual/opus-5/unattested 25 |
+| 8-14 d | 307 | control/baserate 74, lmstudio/qwen36-realist 48, manual/fable-5.1/unattested 39 |
+| 15-30 d | 224 | control/baserate 64, lmstudio/qwen36-abliterated 31, lmstudio/qwen36-realist 26 |
+| over 30 d | 468 | control/baserate 119, lmstudio/auto 87, lmstudio/realist 60 |
 
 Ten oldest open rows:
 
-- KKR-20260817-36 deadline 2026-08-26 (94 d) lmstudio/auto - Between 2026-08-21 and 2026-08-24, a drone strike will be reported in Dnipro with at least
-- KKR-20260827-65 deadline 2026-09-07 (82 d) lmstudio/auto - Between 2026-08-27 and 2026-09-03, a confirmed political statement by Trump regarding Iran
-- KKR-20260822-05 deadline 2026-09-08 (81 d) manual/sonnet-5/unattested - At the sentencing hearing scheduled for 2026-09-04 at Preston Crown Court, at least one of
-- KKR-20260811-27 deadline 2026-09-10 (79 d) manual/sonnet-5/unattested - A US water or energy utility beyond those in items 33, 34, and 37 will publicly disclose a
-- KKR-20260811-53 deadline 2026-09-10 (79 d) control/baserate - A US water or energy utility beyond those in items 33, 34, and 37 will publicly disclose a
-- KKR-20260831-03 deadline 2026-09-14 (75 d) lmstudio/auto - Airstrikes on Gaza City, Gaza Strip, result in at least five confirmed civilian casualties
-- KKR-20260727-03 deadline 2026-09-15 (74 d) kfk/halflife - Major General John W. Lubas will no longer be named as commanding officer of the 3rd Infan
-- KKR-20260829-07 deadline 2026-09-17 (72 d) lmstudio/auto - A drone strike on Gaza City will be confirmed by Al Jazeera and BBC World between 2026-09-
-- KKR-20260902-50 deadline 2026-09-18 (71 d) manual/fable-5/unattested - A major US grid operator among PJM, MISO, ERCOT, SPP, NYISO, ISO-NE, CAISO declares an Ene
-- KKR-20260902-69 deadline 2026-09-18 (71 d) control/baserate - A major US grid operator among PJM, MISO, ERCOT, SPP, NYISO, ISO-NE, CAISO declares an Ene
+- KKR-20260817-36 deadline 2026-08-26 (106 d) lmstudio/auto - Between 2026-08-21 and 2026-08-24, a drone strike will be reported in Dnipro with at least
+- KKR-20260827-65 deadline 2026-09-07 (94 d) lmstudio/auto - Between 2026-08-27 and 2026-09-03, a confirmed political statement by Trump regarding Iran
+- KKR-20260822-05 deadline 2026-09-08 (93 d) manual/sonnet-5/unattested - At the sentencing hearing scheduled for 2026-09-04 at Preston Crown Court, at least one of
+- KKR-20260811-27 deadline 2026-09-10 (91 d) manual/sonnet-5/unattested - A US water or energy utility beyond those in items 33, 34, and 37 will publicly disclose a
+- KKR-20260811-53 deadline 2026-09-10 (91 d) control/baserate - A US water or energy utility beyond those in items 33, 34, and 37 will publicly disclose a
+- KKR-20260831-03 deadline 2026-09-14 (87 d) lmstudio/auto - Airstrikes on Gaza City, Gaza Strip, result in at least five confirmed civilian casualties
+- KKR-20260727-03 deadline 2026-09-15 (86 d) kfk/halflife - Major General John W. Lubas will no longer be named as commanding officer of the 3rd Infan
+- KKR-20260829-07 deadline 2026-09-17 (84 d) lmstudio/auto - A drone strike on Gaza City will be confirmed by Al Jazeera and BBC World between 2026-09-
+- KKR-20260902-50 deadline 2026-09-18 (83 d) manual/fable-5/unattested - A major US grid operator among PJM, MISO, ERCOT, SPP, NYISO, ISO-NE, CAISO declares an Ene
+- KKR-20260902-69 deadline 2026-09-18 (83 d) control/baserate - A major US grid operator among PJM, MISO, ERCOT, SPP, NYISO, ISO-NE, CAISO declares an Ene
 
 Reading rule: compare each arm's over-14-day count with its row count; an arm whose late rows cluster is an arm whose claims the desk cannot look up, and that is a property of the claims, not of the lateness. Either way the queue table is the to-do list; the keys pass runs before each sitting and the overdue rows are the sitting.
