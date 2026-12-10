@@ -177,3 +177,19 @@ retired desk name.
 Sections 1 to 5 above describe the July fog mark. `mark_build.py`,
 `mark_package.py` and `docs/brand/` still build and hold it; it is the print
 kit. No served page references a file of that kit after this revision.
+
+---
+
+## REVISION 3, 2026-12-10: THE CREST AS DRAWN
+
+*DRAFT tier: written by the desk's assistant (claude-fable-5-2) under the
+operator's direction; the operator's on his rework.*
+
+Revision 2 rendered every icon from the header's November drawing. That drawing
+stroked a thick line along the throat (the July small variant's widened collar,
+turned into a cut) and left a sliver at the neck. The operator flagged the neck
+on the live header on 2026-12-10. Shown four renderings, he picked the crest as
+drawn: the thirty-vertex outline of section 3 and its eye, one colour, white on
+black, nothing else cut. `navgen.CROW` is now that one path, the eye a real
+hole, and `mark_site.py` renders the same seven files from it. The tab still
+carries the head, cut where the outline touches itself at the neck.

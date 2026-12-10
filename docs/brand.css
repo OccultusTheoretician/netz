@@ -335,3 +335,14 @@ section{padding:3rem 0}
   /* a long hash or address inside a sentence breaks instead of widening the page */
   html:root .desknav-unified:not([data-grid="off"])~* :is(p,li,em,dd){overflow-wrap:anywhere}
 }
+
+/* ===== DISPLAY-2026-12-10 - the operator's pick of 2026-12-10: page titles are set
+   in Inter Tight, semibold and tight, as on the front page and in the header. Reading
+   stays IBM Plex Sans and data IBM Plex Mono. Screen only. ===== */
+@media screen{
+  html:root .desknav-unified:not([data-grid="off"])~h1,
+  html:root .desknav-unified:not([data-grid="off"])~* h1,
+  html:root .desknav-unified:not([data-grid="off"])~#spion h1{
+    font-family:'Inter Tight','IBM Plex Sans',system-ui,sans-serif;font-weight:600;
+    letter-spacing:-.032em;line-height:1.06}
+}

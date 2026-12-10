@@ -67,6 +67,10 @@ SHEETS = [
     "&family=IBM+Plex+Mono:wght@400;500&display=swap",
     # the compendium
     "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap",
+    # the display and interface face (DISPLAY-2026-12-10). The patch that added it
+    # placed Fontsource's copies under the names this script writes, so a run here
+    # keeps them and fetches only the subsets that are missing
+    "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap",
 ]
 
 KEEP_SUBSETS = {"latin", "latin-ext", "cyrillic", "cyrillic-ext"}
@@ -169,7 +173,12 @@ def main() -> int:
         "Self-hosted rather than requested from fonts.googleapis.com so that loading\n"
         "a page on this site does not transmit a visitor's IP address to a third\n"
         "party as a side effect of rendering.\n\n"
-        "The full OFL text should be placed alongside this file as OFL.txt.\n",
+        "The full OFL text should be placed alongside this file as OFL.txt.\n"
+        "\nAdded 2026-12-10: Inter Tight (weights 400, 500 and 600 in latin, and 400 in\n"
+        "latin-ext), SIL Open Font License 1.1, as packaged by Fontsource (npm\n"
+        "@fontsource/inter-tight 5.3.1) from the Google Fonts release. Its licence text\n"
+        "is OFL-InterTight.txt. fontlocal.py lists the family, so a regeneration keeps\n"
+        "it and fetches the subsets not placed here.\n",
         encoding="utf-8")
 
     print(f"\nok — {downloaded} file(s) downloaded, {len(out_rules)} @font-face rule(s) written")

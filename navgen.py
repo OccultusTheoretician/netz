@@ -21,8 +21,18 @@ an explicit blurb from instruments_map.json, else the first docstring line of
 the mapped module - the legend is sourced from the tools themselves, never
 hand-copied. Every stamped page also loads fonts/fonts.css (fonts-ensure) and
 carries the desk's icon links (icons-ensure), so the header's faces resolve
-and one mark shows in every tab. The front page is built by homegen.py, which
-calls render_nav() for this same header (index.html stays on the skip list).
+and one mark shows in every tab. The header is set in Inter Tight (DISPLAY-
+2026-12-10, the operator's pick); the freshness strip stays IBM Plex Mono.
+The front page is built by homegen.py, which calls render_nav() for this same
+header (index.html stays on the skip list).
+
+CACHE-2026-12-10: the site's edge tells a browser to keep a stylesheet or an
+icon for four hours and a page for ten minutes, so a reader who came back
+inside that time was given the new page with the old brand.css, fonts.css and
+tab icon. Every stamped page now asks for those files by name and by content:
+?v= and the first eight hex digits of the file's SHA-256 (version-ensure, and
+the icon links). A changed file is a new address; an unchanged one stays
+cached. A reference that drifts from its file is drift under --check.
 
 MIRROR DISCIPLINE (why this cannot break desk verify)
 desk.py asserts docs/kkr.html == forecasts/KKR_latest.html and
@@ -30,7 +40,7 @@ docs/ledger.html == forecasts/ledger.html. Whatever this tool does to a
 mirrored docs page it does identically to its forecasts twin, so the mirror
 invariant holds by construction.
 
-Idempotent: its own output carries data-navgen="4" and is matched and replaced
+Idempotent: its own output carries data-navgen="5" and is matched and replaced
 whole on re-run (an older stamp is matched by the same pattern). Zero external
 assets; the wordmark and the working-name tags carry translate="no".
 
@@ -40,6 +50,7 @@ assets; the wordmark and the working-name tags carry translate="no".
 import argparse
 import ast
 import glob
+import hashlib
 import json
 import re
 import subprocess
@@ -77,18 +88,17 @@ LEGACY_NAV_RE = re.compile(r'<nav class="desknav">.*?</nav>', re.S)
 # property a host page could leak into the nav through a bare element rule
 # (nav, a, summary, details) is set here, so the header reads the same on all
 # of them.
+# MARK-2026-12-10b (the operator's pick, 2026-12-10): the crest as drawn -
+# mark_build.py's thirty-vertex outline and its eye, one path, white, the eye a
+# real hole. The thick line the header drew along the throat from 2026-11-11
+# left a sliver at the neck and is withdrawn, with the wing cut.
 CROW = ('<svg class="ng-crow" viewBox="0 0 729 300" aria-hidden="true">'
-        '<path d="M149 4 L258 29 L264 116 L268 125 L475 85 L602 149 L557 168 '
-        'L609 189 L553 211 L582 234 L570 237 L725 296 L573 296 L456 257 L421 263 '
-        'L271 219 L268 125 L234 138 L249 169 L202 163 L204 200 L164 159 L170 113 '
-        'L186 109 L165 92 L4 53 Z" fill="#fff"></path>'
-        '<path d="M269 132 L392 162 L326 188 L388 216 L336 227 L272 226 Z" '
-        'fill="#000"></path>'
-        '<path d="M271 219 L268 125 L234 138 L249 169 L202 163 L204 200 L164 159 '
-        'L170 113" fill="none" stroke="#000" stroke-width="40" '
-        'stroke-linejoin="miter" stroke-miterlimit="12"></path>'
-        '<path d="M139.9 45.7 L160.5 45.3 L173.1 53.3 L156.6 53.5 Z" '
-        'fill="#000"></path></svg>')
+        '<path fill="#fff" fill-rule="evenodd" d="M149 4 L258 29 L264 116 '
+        'L268 125 L475 85 L486 88 L602 149 L557 168 L609 189 L553 211 L582 234 '
+        'L570 237 L571 240 L725 296 L573 296 L456 257 L421 263 L271 219 L268 125 '
+        'L234 138 L249 169 L202 163 L204 200 L164 159 L170 113 L186 109 L185 106 '
+        'L165 92 L137 80 L4 53 Z M139.9 45.7 L160.5 45.3 L173.1 53.3 L156.6 53.5 Z">'
+        '</path></svg>')
 
 # The contents line when the manifest carries none.
 DEFAULT_CONTENTS = [
@@ -105,11 +115,48 @@ DEFAULT_CTA = {"href": "verify.html", "text": "Run the check"}
 # head, so the same white-on-black crow shows in every tab and on every home
 # screen. A page that already links an icon has those links replaced. The files
 # are rendered by mark_site.py from the CROW constant above.
-ICON_LINKS = ('<link rel="icon" href="favicon.ico" sizes="32x32">\n'
-              '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n'
-              '<link rel="apple-touch-icon" href="apple-touch-icon.png">')
+# CACHE-2026-12-10: a served file's address carries its content, so a browser
+# that still holds the last version asks again when the file changes.
+_TEXT_ASSET = (".css", ".js", ".svg", ".txt", ".json", ".html", ".xml")
+
+
+def asset_version(name):
+    """'?v=' and eight hex digits of the SHA-256 of docs/<name>, or '' when the
+    file cannot be read. Text is hashed LF-normalised: the bytes the site
+    serves, whatever line endings the working copy was checked out with."""
+    try:
+        b = (DOCS / name).read_bytes()
+    except OSError:
+        return ""
+    if name.endswith(_TEXT_ASSET):
+        b = b.replace(b"\r\n", b"\n")
+    return "?v=" + hashlib.sha256(b).hexdigest()[:8]
+
+
+def _versioned_re(name):
+    return re.compile(r'''((?:href=|url\()["']?)''' + re.escape(name)
+                      + r'''(?:\?v=[0-9a-f]{8})?(?=["')])''')
+
+
+# version-ensure: the two shared stylesheets, wherever a page links or imports them
+VERSIONED = tuple((n, _versioned_re(n)) for n in ("fonts/fonts.css", "brand.css"))
+
+
+def icon_links():
+    return ('<link rel="icon" href="favicon.ico%s" sizes="32x32">\n'
+            '<link rel="icon" type="image/svg+xml" href="favicon.svg%s">\n'
+            '<link rel="apple-touch-icon" href="apple-touch-icon.png%s">'
+            % (asset_version("favicon.ico"), asset_version("favicon.svg"),
+               asset_version("apple-touch-icon.png")))
+
+
+ICON_LINKS = icon_links()
+# ICONQUOTE-2026-12-10: the rel may be quoted either way. The first cut matched
+# double quotes only, so four generated pages (fogsim, kkr, ledger_full, report)
+# kept their template's own two icon links (the whole bird, from crow_mark.svg)
+# beside the desk's three.
 ICON_RE = re.compile(
-    r'[ \t]*<link\b[^>]*\brel="(?:shortcut icon|alternate icon|icon|apple-touch-icon)"[^>]*>[ \t]*\n?',
+    r'''[ \t]*<link\b[^>]*\brel=(["']?)(?:shortcut icon|alternate icon|icon|apple-touch-icon)\1(?=[\s>/])[^>]*>[ \t]*\n?''',
     re.I)
 
 _N = ".desknav-unified"
@@ -118,7 +165,7 @@ STYLE = (
     + _N + '{display:block;position:relative;z-index:40;margin:0;padding:0;'
     'border:0;background:#000;color:#fff;text-align:left;'
     'container-type:inline-size;'
-    "font:400 15px/1.3 'IBM Plex Sans',system-ui,sans-serif;"
+    "font:400 15px/1.3 'Inter Tight','IBM Plex Sans',system-ui,sans-serif;"
     'letter-spacing:0;text-transform:none;-webkit-font-smoothing:antialiased}'
     + _N + ' *{box-sizing:border-box}'
     + _N + ' a,' + _N + ' summary,' + _N + ' details,' + _N + ' span,'
@@ -309,7 +356,7 @@ def render_nav(manifest, active):
     parts = [STYLE,
              # GRID-2026-11-11: a page the manifest lists under as_built keeps its
              # own layout; brand.css reads the mark.
-             '<nav class="desknav-unified" data-navgen="4"'
+             '<nav class="desknav-unified" data-navgen="5"'
              + (' data-grid="off"' if active in set(manifest.get("as_built", [])) else '')
              + ' aria-label="site">',
              '<div class="ng-in">' + render_fresh(health)   # FRESHLINE-2026-09-02
@@ -384,8 +431,15 @@ def render_fresh(h):
     cls = {"OK": "ok", "LATE": "late", "STALE": "stale"}.get(worst, "")
     asof = str(h.get("as_of"))[:16].replace("T", " ") + "Z"
     n = {k: int(s.get(k, 0) or 0) for k in ("OK", "LATE", "STALE", "EVENT", "NO-DATE")}
-    counts = (f"{n['OK']} on schedule, {n['LATE']} late, {n['STALE']} stale, "
-              f"{n['EVENT']} event-driven"
+    # PENDING (a surface regenerated and not yet committed when health ran) is
+    # not in health.py's summary. It is counted from the rows, so the words
+    # account for every surface the face lists (PENDING-2026-12-10: the first
+    # cut of this line said "11 on schedule" of 26 and left eight out).
+    pend = sum(1 for x in (h.get("surfaces") or [])
+               if str((x or {}).get("state") or "").upper() == "PENDING")
+    counts = (f"{n['OK']} on schedule, "
+              + (f"{pend} pending, " if pend else "")
+              + f"{n['LATE']} late, {n['STALE']} stale, {n['EVENT']} event-driven"
               + (f", {n['NO-DATE']} undated" if n["NO-DATE"] else ""))
     tip = _esc(f"Desk health as of {asof}: {counts}. health.py grades every "
                "served surface against the cadence the desk committed to in "
@@ -534,18 +588,40 @@ def main():
             if action == "current":
                 action = "inserted"
             new = base
+        elif 'fonts/fonts.css' not in base:
+            # FONTS-2026-12-10: a page with no closing head tag never took the
+            # link, so its header was drawn in whatever faces the reader's
+            # machine had. It takes the link where it takes the icon links:
+            # above its body tag, or above the stamp where it has neither.
+            _fm = BODY_RE.search(base) or NAV_RE.search(base)
+            if _fm:
+                base = base[:_fm.start()] + fcss + "\n" + base[_fm.start():]
+                if action == "current":
+                    action = "inserted"
+                new = base
         elif new is not None:
             new = base
         # brand-ensure (KK30): every stamped page loads brand.css at end of
         # head, after its inline styles, so one file governs the palette.
         bcss = '<link rel="stylesheet" href="brand.css">'
-        if 'href="brand.css"' not in base and "</head>" in base:
+        if 'href="brand.css' not in base and "</head>" in base:
             base = base.replace("</head>", bcss + "\n</head>", 1)
             if action == "current":
                 action = "inserted"
             new = base
         elif new is not None:
             new = base
+        # version-ensure (CACHE-2026-12-10): each reference to a shared
+        # stylesheet carries the file's content as ?v=, so a changed stylesheet
+        # reaches a returning reader with the page that needs it.
+        for _an, _are in VERSIONED:
+            _av = asset_version(_an)
+            _vb = _are.sub(lambda _m: _m.group(1) + _an + _av, base)
+            if _vb != base:
+                base = _vb
+                if action == "current":
+                    action = "inserted"
+                new = base
         # icons-ensure (HEADER-2026-12-10): one mark in every tab. Whatever icon
         # links a page's head carries are replaced by the desk's three. A page
         # with no closing head tag takes them just above its body tag, or above

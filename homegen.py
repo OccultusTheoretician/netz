@@ -24,6 +24,8 @@ WHAT IT READS
                          forecaster table, the latest verdicts, the seal
     nav_manifest.json    through navgen.render_nav(), so the front page carries
     docs/health.json     the same header as every stamped page
+    docs/fonts/fonts.css and the three icon files, for the ?v= each link to
+                         them carries (navgen.asset_version)
 
 THE SEAL is SHA-256 over the LF-normalised bytes of docs/ledger.json - the bytes
 the site serves. A working tree checked out through autocrlf is a different
@@ -45,6 +47,13 @@ Standard library only. ASCII source; the page is written as UTF-8.
 Layout and the lines new to the page were drafted by the desk's assistant
 (claude-fable-5-2) under the operator's direction, 2026-12-10. DRAFT tier until
 the operator's adoption, which the landing patch records.
+
+HOME-2026-12-10b: the operator's picks of 2026-12-10, from three first screens
+and two faces shown to him: the statement beside the count (the five figures
+and their date sit in the first screen, each beside the mark the chart draws it
+with), set in Inter Tight; data stays IBM Plex Mono. The public-test line sits
+under the two buttons at every width, and on a touch screen a day's figures
+stay on screen after the tap.
 """
 
 import argparse
@@ -286,7 +295,7 @@ CSS = r"""
 :root{color-scheme:dark;--ink:#fff;--mist:#c4c7cc;--slate:#8d929b;--rule:rgba(255,255,255,.14);--rule2:rgba(255,255,255,.24)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#000;color:var(--ink);font:400 17px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;background:#000;color:var(--ink);font:400 17px/1.55 'Inter Tight','IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
 h1,h2,h3,p,ol,ul,dl,dd,figure,table,pre{margin:0;padding:0}
@@ -298,21 +307,28 @@ ol,ul{list-style:none}
 .quiet{color:var(--slate)}
 .tl{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-decoration-thickness:1px;text-underline-offset:5px}
 .tl:hover{text-decoration-color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid #fff;background:transparent;color:#fff;font:500 16px/1 'IBM Plex Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:1px solid #fff;background:transparent;color:#fff;font:500 16px/1 'Inter Tight','IBM Plex Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:#fff;color:#000}
 .btn.solid{background:#fff;color:#000}
 .btn.solid:hover{background:#000;color:#fff}
 
 /* statement */
-.hero{padding:clamp(48px,8cqi,116px) 0 0}
-.name{font-size:16px;font-weight:500;line-height:1.3;color:var(--mist)}
+.hero{padding:clamp(36px,4cqi,56px) 0 0}
+.hsplit{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0 clamp(32px,5cqi,80px);align-items:end}
+.name{font-size:17px;font-weight:500;line-height:1.3;color:#fff}
 .name sup{font-size:.62em;line-height:0}
-.lede{max-width:17.5em;margin-top:22px;font-size:clamp(33px,5.5cqi,74px);font-weight:400;line-height:1.06;letter-spacing:-.022em;text-wrap:balance}
-.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:clamp(30px,4cqi,48px)}
-.test{margin-left:12px;font-size:14.5px;color:var(--slate)}
+.lede{max-width:12em;margin-top:20px;font-size:clamp(34px,4.5cqi,64px);font-weight:600;line-height:1;letter-spacing:-.034em;text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;margin-top:clamp(28px,3.4cqi,44px)}
+/* the count: the five figures and their date, each beside the mark the chart draws it with */
+.count>p{padding-bottom:12px;font-size:14.5px;line-height:1.4;color:var(--mist);border-bottom:1px solid rgba(255,255,255,.34);text-wrap:balance}
+.count dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.count dt{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mist)}
+.count dt svg{flex:none;width:14px;height:16px}
+.count dd{font-size:clamp(26px,2.9cqi,40px);font-weight:500;line-height:1.05;letter-spacing:-.03em}
+.test{flex-basis:100%;font-size:14.5px;color:var(--slate)}
 
 /* the record, drawn */
-.strip{margin-top:clamp(44px,7cqi,92px)}
+.strip{margin-top:clamp(32px,3.6cqi,48px)}
 .plot{position:relative;width:100%;max-width:2400px;margin:0 auto;touch-action:pan-y}
 .plot svg{display:block;width:100%;height:auto;aspect-ratio:var(--ratio);overflow:visible}
 .plot path{fill:none}
@@ -324,39 +340,32 @@ ol,ul{list-style:none}
 .cursor{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.7);pointer-events:none;display:none}
 .months{position:relative;height:30px;max-width:2400px;margin:0 auto;overflow:hidden;border-top:1px solid var(--rule)}
 .months span{position:absolute;top:8px;padding-left:8px;border-left:1px solid var(--rule2);font-size:12.5px;line-height:1.1;color:var(--slate)}
-.readout{min-height:24px;margin-top:14px;font-size:14.5px;color:var(--mist)}
+.readout{min-height:24px;margin-top:14px;font-size:15px;color:var(--mist)}
 .readout b{margin-right:.7em;font-weight:500;color:#fff}
-.key{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px;margin-top:6px;border-top:1px solid var(--rule2)}
-.key div{padding:18px 0 4px}
-.key dt{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--mist)}
-.key dt svg{flex:none;width:14px;height:16px}
-.key dd{margin-top:4px;font-size:clamp(26px,3.6cqi,46px);font-weight:300;line-height:1.1;letter-spacing:-.02em}
-.asof{display:flex;flex-wrap:wrap;gap:6px 40px;justify-content:space-between;align-items:baseline;margin-top:26px;padding-top:18px;border-top:1px solid var(--rule)}
-.asof p:first-child{font-size:14.5px;color:#fff}
-.cap{max-width:46em;font-size:14.5px;line-height:1.55;color:var(--slate)}
+.cap{max-width:46em;margin-top:10px;padding-top:16px;border-top:1px solid var(--rule);font-size:14.5px;line-height:1.55;color:var(--slate)}
 
 /* sections */
 .sec{padding:clamp(60px,9cqi,128px) 0;border-top:1px solid var(--rule)}
 .strip + .sec,.hero + .sec{border-top:0}
 .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:36px 56px}
-.sec h2{font-size:clamp(27px,3.3cqi,42px);font-weight:400;line-height:1.08;letter-spacing:-.018em}
+.sec h2{font-size:clamp(28px,3.4cqi,44px);font-weight:600;line-height:1.04;letter-spacing:-.032em}
 .rail p{max-width:22em;margin-top:18px;font-size:16px;color:var(--mist)}
 .rail .tl{display:inline-block;margin-top:20px;font-size:15.5px}
 .more{margin-top:26px;font-size:15.5px}
 
 /* start here */
-.what{font-size:clamp(20px,2.1cqi,25px);line-height:1.4;font-weight:400;max-width:30em}
+.what{font-size:clamp(20px,2.1cqi,26px);line-height:1.36;font-weight:500;letter-spacing:-.012em;max-width:30em}
 .what + .what{margin-top:.8em;color:var(--mist)}
 .doors{margin-top:44px;border-top:1px solid var(--rule2)}
 .door{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule);text-decoration:none}
-.door b{font-size:21px;font-weight:500;line-height:1.25}
+.door b{font-size:21px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
 .door span{font-size:16px;color:var(--mist)}
 .door:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 
 /* method */
 .rules{counter-reset:r;border-top:1px solid var(--rule2)}
 .rules li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
-.rules h3{font-size:21px;font-weight:500;line-height:1.25}
+.rules h3{font-size:21px;font-weight:600;letter-spacing:-.012em;line-height:1.25}
 .rules p{font-size:16px;color:var(--mist)}
 
 /* tables */
@@ -367,7 +376,7 @@ td{padding:22px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
 .due{width:104px;font-size:16px;white-space:nowrap}
 .stm p{max-width:40em;font-size:17px;line-height:1.5}
 .stm>span{display:block;margin-top:8px;font-size:13px;color:var(--slate)}
-.prob{width:120px;font-size:30px;font-weight:300;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.prob{width:120px;font-size:30px;font-weight:500;line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .prob small{font-size:.5em;font-weight:400;color:var(--slate);margin-left:2px}
 .fc td{padding:15px 0;vertical-align:baseline;font-size:15px}
 .fc td:first-child{padding-right:16px}
@@ -376,7 +385,7 @@ td{padding:22px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
 .fc th.r,.fc td.r{width:78px}
 .fc th.b,.fc td.b{width:104px}
 .note{margin-top:16px;font-size:14.5px;color:var(--slate)}
-.sub{margin:56px 0 18px;font-size:21px;font-weight:500}
+.sub{margin:56px 0 18px;font-size:21px;font-weight:600;letter-spacing:-.012em}
 .verd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--rule2)}
 .verd li{padding:20px 0 0}
 .chip{display:inline-block;padding:4px 10px;border:1px solid #fff;font-size:13.5px;font-weight:500;line-height:1.2}
@@ -397,7 +406,7 @@ pre{margin-top:12px;padding:16px 18px;border:1px solid var(--rule2);white-space:
 /* take part */
 .part{border-top:1px solid var(--rule2)}
 .part li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
-.part h3{font-size:21px;font-weight:500;line-height:1.25;color:#fff}
+.part h3{font-size:21px;font-weight:600;letter-spacing:-.012em;line-height:1.25;color:#fff}
 .part p{font-size:16px;color:var(--mist)}
 .part .tl{display:inline-block;margin-top:12px;font-size:15.5px;overflow-wrap:anywhere}
 
@@ -423,17 +432,16 @@ pre{margin-top:12px;padding:16px 18px;border:1px solid var(--rule2);white-space:
 .grid{grid-template-columns:minmax(0,1fr);gap:28px}
 .rail p{max-width:34em}
 .plot svg{aspect-ratio:auto;height:clamp(210px,62cqi,330px)}
-.key{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hsplit{grid-template-columns:minmax(0,1fr)}
+.lede{max-width:17em}
+.count{margin-top:36px}
 .months .m0{display:none}
 .verd{grid-template-columns:minmax(0,1fr)}
 .verd li{padding:22px 0;border-bottom:1px solid var(--rule)}
 .map{grid-template-columns:repeat(2,minmax(0,1fr))}
-.test{margin-left:0;flex-basis:100%}
 }
 @container (max-width:620px){
 .door,.rules li,.part li{grid-template-columns:minmax(0,1fr)}
-.key{grid-template-columns:repeat(2,minmax(0,1fr))}
-.key div:first-child{grid-column:1/-1}
 .btn{flex:1 1 auto}
 .dk thead{display:none}
 .dk tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:20px 0;border-bottom:1px solid var(--rule)}
@@ -476,7 +484,7 @@ if(data&&plot&&out&&cur){
   var hide=function(){out.textContent='';cur.style.display='none';};
   plot.addEventListener('pointermove',show);
   plot.addEventListener('pointerdown',show);
-  plot.addEventListener('pointerleave',hide);
+  plot.addEventListener('pointerleave',function(ev){if(ev.pointerType!=='touch')hide();});
 }
 var btn=document.getElementById('seal-btn'),so=document.getElementById('seal-out'),pr=document.getElementById('seal-print');
 if(btn&&so&&pr){
@@ -551,7 +559,7 @@ def render(m, nav_html, adopted):
         for k, (i, name) in enumerate(ch["months"]))
     day_data = json.dumps({"first": m["first"], "days": m["D"]}, separators=(",", ":"))
 
-    key = "".join(
+    count = "".join(
         f'<div><dt>{key_mark(k)}{lab}</dt><dd class="num">{num(v)}</dd></div>'
         for k, lab, v in (("sealed", "Sealed", m["n"]), ("hit", "Hits", c["hit"]),
                           ("miss", "Misses", c["miss"]), ("open", "Open", c["open"]),
@@ -598,7 +606,7 @@ def render(m, nav_html, adopted):
 
     crow_big = navgen.CROW.replace(' class="ng-crow"', "")
     head = f"""<!doctype html>
-<!-- HOME-2026-12-10. This page is a build product: homegen.py writes it at every publish from docs/ledger.json, the same file whose seal it prints. No figure on it waits for a script. Layout and the lines new to the page were drafted by the desk's assistant (claude-fable-5-2) under the operator's direction on 2026-12-10; {adopted} -->
+<!-- HOME-2026-12-10b. This page is a build product: homegen.py writes it at every publish from docs/ledger.json, the same file whose seal it prints. No figure on it waits for a script. Layout and the lines new to the page were drafted by the desk's assistant (claude-fable-5-2) under the operator's direction on 2026-12-10; {adopted} -->
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -615,7 +623,8 @@ def render(m, nav_html, adopted):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"Retro-Prescient Audit","alternateName":"NebelKr\\u00e4he","url":"https://retroprescientaudit.com/","description":"{DESC}"}}</script>
 {navgen.ICON_LINKS}
-<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/InterTight-600-latin.woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css{navgen.asset_version("fonts/fonts.css")}">
 <style>{CSS}</style>
 </head>
 <body>
@@ -624,10 +633,16 @@ def render(m, nav_html, adopted):
 <main>
 """
     body = f"""<section class="hero">
-<div class="wrap">
+<div class="wrap hsplit">
+<div>
 <h1 class="name">Retro-Prescient Audit<sup>&trade;</sup></h1>
 <p class="lede">Forecasts sealed before their outcomes, adjudicated blind, and scored on a record that keeps its own misses.</p>
 <div class="acts"><a class="btn solid" href="ledger.html">Read the record</a><a class="btn" href="verify.html">Run the check</a><span class="test">Under public test, not a validated instrument.</span></div>
+</div>
+<aside class="count" aria-label="The record, counted">
+<p>Record as of <time datetime="{esc(asof)}">{asof_h}</time>, day {m['n_days']}.</p>
+<dl>{count}</dl>
+</aside>
 </div>
 <figure class="strip" aria-labelledby="cap">
 <div class="plot" id="plot" style="--ratio:{ch['ratio']}">
@@ -643,11 +658,7 @@ def render(m, nav_html, adopted):
 <div class="months" aria-hidden="true">{months}</div>
 <div class="wrap">
 <p class="readout" id="day-out" aria-live="polite"></p>
-<dl class="key">{key}</dl>
-<div class="asof">
-<p>Record as of <time datetime="{esc(asof)}">{asof_h}</time>, day {m['n_days']}.</p>
 <p class="cap" id="cap">Each day's forecasts, stacked on the day they were sealed. Above the line, the hits. Below it, the misses, in the same ink. The fog over both is everything still open. The thin spike in mid-September is 64 rows voided after a lane was pasted twice: printed, not tidied.</p>
-</div>
 </div>
 </figure>
 </section>
