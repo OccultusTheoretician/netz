@@ -1,6 +1,6 @@
 # CITATION INTEGRITY AUDIT
 
-Generated 2026-12-10T21:19:54Z · ledger `ledger.json` · 6230 rows in scope
+Generated 2026-12-11T22:23:50Z · ledger `ledger.json` · 6230 rows in scope
 
 Read-only. Sealed rows are never edited; a defect found after sealing is a printed finding, not a substitution.
 
